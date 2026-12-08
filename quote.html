@@ -181,6 +181,7 @@
 dialog{border:0;border-radius:var(--r-l);padding:22px;max-width:min(90vw,380px);box-shadow:0 18px 50px rgb(16 24 32/.18);text-align:center;font-family:var(--font)}
 dialog::backdrop{background:rgb(22 35 44/.5)}
 dialog h3{font-size:17px;color:var(--danger)}
+#imgdlg{max-width:min(94vw,460px)}#imgdlg h3{color:var(--ink,#18222a)}#imgdlg p{margin:0 0 14px;font-size:13px}
 dialog p{margin:8px 0 18px;color:var(--ink-soft)}
 dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
 
@@ -214,6 +215,7 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
   <div style="height:48px"></div>
 </main>
 <div class="sbar"><div><span id="scount">예상 견적</span><b id="sum2">0원</b></div><a href="#est">내 견적 보기</a></div>
+<dialog id="imgdlg" aria-label="견적서 이미지"><h3>견적서 이미지</h3><img id="iimg" alt="셀프 견적서" style="display:block;width:100%;max-height:58vh;object-fit:contain;border:1px solid var(--line);border-radius:10px;margin:10px 0"><p id="inote"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn kk" id="ikk" href="#" target="_blank" rel="noopener" style="min-height:42px;display:inline-flex;align-items:center;padding:0 18px">카카오톡 상담 열기</a><button type="button" id="iclose">닫기</button></div></dialog>
 <dialog id="dlg"><h3 id="dt">알림</h3><p id="dm"></p><button type="button" id="dok">확인</button></dialog>
 <script src="site-config.js"></script>
 <script src="site.js"></script>

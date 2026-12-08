@@ -156,7 +156,7 @@
     el.innerHTML=h;el.hidden=!h};
   /* 관리자 화면에서 바꾸는 문구 */
   const T=cfg.texts||{};document.getElementById("qtitle").textContent=T.quoteTitle||"";document.getElementById("qintro").textContent=T.quoteIntro||"";document.getElementById("pnote").textContent=T.planNote||"";
-  const all=()=>{const k=calc();renderPlan(k);renderExtra();renderChips(k);renderPanel(k);renderEst(k);renderInfo(k);const n=k.add.length+k.opts.length+(k.p?1:0);document.getElementById("scount").textContent=`예상 견적 · ${n}개 항목`;save()};
+  const all=()=>{const k=calc();renderPlan(k);renderExtra();renderChips(k);renderPanel(k);renderEst(k);renderInfo(k);const n=k.add.length+k.opts.length+(k.p?1:0);prefetch();document.getElementById("scount").textContent=`예상 견적 · ${n}개 항목`;save()};
 
   /* 팝업 */
   const dlg=document.getElementById("dlg");
@@ -193,9 +193,9 @@
   /* 견적서 이미지 */
   const dataUrl=async src=>{const b=await (await fetch(src)).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})};
   const makeImage=async()=>{const k=calc(),W=1080,pad=56,F=getComputedStyle(document.body).fontFamily;
-    const planSrc=await dataUrl(GN.PLAN.src);
+    const planSrc=planData||(planData=await dataUrl(GN.PLAN.src));
     const svgStr=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${GN.viewBox}" width="${GN.PLAN.w}" height="${GN.PLAN.h}"><style>.pill rect{fill:#fff;stroke:#cfd7dd}.pn{font:700 22px ${F};fill:#18222a}.ps{font:600 16px ${F};fill:#46535c}.hit{fill:none}</style>${GN.defs}<image href="${planSrc}" x="${GN.PLAN.x}" y="${GN.PLAN.y}" width="${GN.PLAN.w}" height="${GN.PLAN.h}"/>${rooms.map(r=>drawRoom(r,k,true)).join("")}</svg>`;
-    const im=new Image();im.src=URL.createObjectURL(new Blob([svgStr],{type:"image/svg+xml"}));await im.decode();
+    const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("svg"));i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgStr)});
     const lines=[];const rn=l=>l.room?` (${R[l.room].n})`:"";
     if(k.p){lines.push(["h","패키지"]);lines.push(["b",k.p.name,won(k.p.price)])}
     if(k.add.length){lines.push(["h",k.p?"추가 품목":"품목"]);k.add.forEach(l=>lines.push(["n",l.n+rn(l),won(l.amt)]))}
@@ -215,12 +215,28 @@
     g.font=`600 24px ${F}`;g.fillText("합계 (부가세 별도)",pad,y);g.font=`800 40px ${F}`;g.textAlign="right";g.fillText(won(k.total),W-pad,y+4);g.textAlign="left";
     g.fillStyle="#74818a";g.font=`500 17px ${F}`;g.fillText("예시 도면 기준 예상 금액이며, 방문 실측 또는 상담을 거쳐 확정됩니다. 기존 회로 사용 기준.",pad,y+50);
     return await new Promise(r=>c.toBlob(r,"image/png"))};
-  const fileName=()=>`공간누리-셀프견적-${new Date().toISOString().slice(0,10)}.png`;
+  const fileName=()=>`gongganuri-quote-${new Date().toISOString().slice(0,10)}.png`;
+  let planData=null,imgCache=null,imgKey="",imgJob=null,preT=0;
+  const stKey=()=>JSON.stringify([pkg,pick,[...on],cnt,[...opt],sw]);
+  const getImage=()=>{const key=stKey();if(imgCache&&imgKey===key)return Promise.resolve(imgCache);if(imgJob&&imgJob.key===key)return imgJob.p;
+    const p=makeImage().then(b=>{if(!b)throw new Error("blob");if(stKey()===key){imgCache=b;imgKey=key}return b});imgJob={key,p};p.catch(()=>{imgJob=null});return p};
+  const prefetch=()=>{clearTimeout(preT);preT=setTimeout(()=>getImage().catch(()=>{}),800)};
+  const UA=navigator.userAgent,inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(UA),mobile=/Android|iPhone|iPad|iPod/i.test(UA)||(navigator.maxTouchPoints>1&&/Macintosh/.test(UA));
+  const idlg=document.getElementById("imgdlg");let iurl="";
+  const showImg=(blob,note)=>{if(iurl)URL.revokeObjectURL(iurl);iurl=URL.createObjectURL(blob);document.getElementById("iimg").src=iurl;document.getElementById("inote").textContent=note;
+    const a=document.getElementById("ikk");a.href=(cfg.support&&cfg.support.kakao)||"#";idlg.showModal()};
+  document.getElementById("iclose").addEventListener("click",()=>idlg.close());
   const download=blob=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fileName();document.body.appendChild(a);a.click();a.remove()};
-  document.getElementById("img").addEventListener("click",async()=>{try{download(await makeImage());msg.textContent="견적서 이미지를 저장했습니다."}catch(e){msg.textContent="이미지를 만들지 못했어요. 글로 복사를 이용해 주세요."}});
-  document.getElementById("share").addEventListener("click",async()=>{try{const blob=await makeImage(),file=new File([blob],fileName(),{type:"image/png"});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"공간누리 셀프 견적",text:`공간누리 셀프 견적 · 합계 ${won(calc().total)} (부가세 별도)`});msg.textContent="공유 창에서 카카오톡을 골라 보내 주세요."}
-      else{download(blob);msg.textContent="이 기기에서는 바로 공유가 안 돼요. 저장된 이미지를 카카오톡 상담창에 올려 주세요."}}
-    catch(e){if(e&&e.name==="AbortError")return;msg.textContent="공유하지 못했어요. 이미지 저장을 이용해 주세요."}});
+  document.getElementById("img").addEventListener("click",async()=>{try{const b=await getImage();
+      if(mobile||inApp){showImg(b,"이미지를 길게 눌러 사진에 저장해 주세요.");msg.textContent=""}else{download(b);msg.textContent="견적서 이미지를 저장했습니다."}}
+    catch(e){msg.textContent="이미지를 만들지 못했어요. 글로 복사를 이용해 주세요."}});
+  const doShare=blob=>{const file=new File([blob],fileName(),{type:"image/png"});
+    if(!inApp&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:"공간누리 셀프 견적",text:`공간누리 셀프 견적 · 합계 ${won(calc().total)} (부가세 별도)`}).then(()=>{msg.textContent="공유 창에서 카카오톡을 골라 보내 주세요."})
+        .catch(e=>{if(e&&e.name==="AbortError")return;showImg(blob,"이미지를 길게 눌러 저장한 뒤, 카카오톡 상담창에 올려 주세요.")})}
+    else showImg(blob,mobile||inApp?"이미지를 길게 눌러 저장한 뒤, 카카오톡 상담창에 올려 주세요.":"이미지를 마우스 오른쪽 버튼으로 저장(또는 복사)한 뒤, 카카오톡 상담창에 올려 주세요.")};
+  /* 공유 창은 누른 순간에 열어야 해서(아이폰 등), 미리 만들어 둔 이미지를 바로 씀 */
+  document.getElementById("share").addEventListener("click",()=>{if(imgCache&&imgKey===stKey()){doShare(imgCache);return}
+    msg.textContent="견적서 이미지를 만드는 중이에요…";getImage().then(b=>{msg.textContent="";doShare(b)}).catch(()=>{msg.textContent="이미지를 만들지 못했어요. 글로 복사를 이용해 주세요."})});
   renderPk();all();
 }
