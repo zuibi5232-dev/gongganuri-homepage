@@ -35,10 +35,10 @@ window.GN=(()=>{
     tv3:{img:"img/tv/tv3.jpg",desc:"매립박스와 하단 간접조명, 선반을 조합한 시공입니다. 수평 선반과 은은한 빛으로 정돈된 거실을 연출합니다. 사운드바가 있다면 추천합니다.",spec:["TV 매립박스 제작 및 설치","전기 배선 및 UTP 통신선 포설","TV 벽면 하단 LED 간접조명","하단 선반 구조 제작 및 설치"]}
   };
   const DEFAULT={
-    ver:3,rev:7,
+    ver:3,rev:8,
     products:[
       P("w-sq","무몰딩 사각 우물조명","well-sq",650000),P("w-rd","무몰딩 라운드 우물조명","well-rd",750000),
-      P("w-film","목공+필름 심플 우물조명","well-sq",600000),P("w-film-rd","목공+필름 라운드 우물조명","well-rd",850000),P("w-pvc","PVC 한방 라운드 우물조명","well-rd",490000),P("w-kitchen","주방 우물조명 (거실 동일 디자인)","well-sq",500000),
+      P("w-film","목공+필름 심플 우물조명","well-sq",600000),P("w-film-rd","목공+필름 라운드 우물조명","well-rd",850000),P("w-pvc","PVC 한방 라운드 우물조명","well-rd",490000),P("w-kitchen","주방 우물조명 (거실 동일 디자인)","well-sq",500000),P("w-kflat","우물천장 평탄화","well-sq",500000),
       P("spot","2인치 집중형 다운라이트","spot",25000,"개"),P("wide","2인치 확산형 다운라이트","wide",25000,"개"),P("multi","사각 멀티도트 일반형 (10구)","multi",80000,"개"),
       P("f-air","에어라트론 실링팬","fan",820000),P("f-radarc","레이더 커넥트","fan",600000),P("f-cessna","세스나 커넥트 CTC","fan",600000),P("f-kotara","루씨에어 코타라 CTC","fan",550000),P("f-radar3","루씨에어 레이더3 실링팬","fan",500000),
       P("f-noble","로슬러 노블리프 실링팬","fan",370000),P("f-prime","로슬러 프라임3 실링팬","fan",280000),P("f-mook","비브르디 무크 실링팬","fan",250000),P("f-basic","비브르디 베이직 실링팬","fan",250000),P("f-egg","비브르디 에그 실링팬","fan",200000),
@@ -61,7 +61,7 @@ window.GN=(()=>{
       F("p-hspot","hall","spot",[[440,616],[516,616]],{label:"집중형 다운라이트 · 복도",pkgOnly:true}),
       /* 주방 */
       C("k-down","kitchen","down",[[850,382],[850,452],[850,527],[599,482],[732,482],[784,482]]),
-      C("k-well","kitchen","well",[[620,400],[810,565]],{only:["w-kitchen"]}),F("k-upper","kitchen","upper",[[688,260],[885,260]]),C("k-line","kitchen","line",[[620,420],[800,420]],{only:["kwing","ktrim"]}),
+      C("k-well","kitchen","well",[[620,400],[810,565]],{only:["w-kitchen","w-kflat"]}),F("k-upper","kitchen","upper",[[688,260],[885,260]]),C("k-line","kitchen","line",[[620,420],[800,420]],{only:["kwing","ktrim"]}),
       /* 안방 */
       C("m-down","master","down",[[1008,593],[1164,593],[1008,799],[1164,799],[1008,628],[1164,628],[1008,761],[1164,761]]),
       C("m-fan","master","fan",[[1086,694]]),F("m-cove","master","cove",[[958,826],[1118,826]]),F("m-dress","master","dress",[[1083,218],[1083,425]]),
@@ -88,7 +88,6 @@ window.GN=(()=>{
       {id:"w5",name:"광폭 우물 (한 면 5m 이상)",price:200000,when:"well",auto:false,rooms:["living"]},
       {id:"shrink",name:"우물 사이즈 축소",price:300000,when:"well",auto:false,rooms:["living"],names:{living:"우물 사이즈 축소 / ㄷ자"}},
       {id:"flat",name:"우물천장 평탄화",price:550000,when:"well",auto:false,rooms:["living"],noPkg:true},
-      {id:"kflat",name:"우물천장 평탄화",price:500000,when:"well",auto:false,rooms:["kitchen"]},
       {id:"boost",name:"실링팬 고강도 보강 설치",price:100000,when:"fan",auto:true},
       {id:"ks",name:"유선스위치 변경 (KS) · 거실 적용",price:100000,when:"pkg",auto:false,pkgs:["A"]},
       {id:"b-silk",name:"우물천장 안쪽 도배 (실크)",price:300000,when:"pkg",auto:false,pkgs:["B"],note:"광폭 우물천장은 현장 확인 후 추가 비용이 발생할 수 있습니다."},
@@ -156,8 +155,11 @@ window.GN=(()=>{
       if(!ps.some(p=>p.id==="w-kitchen"))ps.push(clone(DEFAULT.products.find(p=>p.id==="w-kitchen")));
       (v.placements||[]).forEach(pl=>{if(pl.id==="k-well")pl.only=["w-kitchen"];
         else if(pl.cat==="well"&&(!pl.only||!pl.only.length))pl.only=ps.filter(p=>CAT[p.icon]==="well"&&p.id!=="w-kitchen").map(p=>p.id)});
-      const os=v.options||(v.options=[]);os.forEach(o=>{if(["t3","w38","w5","shrink","flat"].includes(o.id)&&!o.rooms)o.rooms=["living"]});
-      if(!os.some(o=>o.id==="kflat")){const i=os.findIndex(o=>o.id==="flat");os.splice(i<0?os.length:i+1,0,clone(DEFAULT.options.find(o=>o.id==="kflat")))}}
+      const os=v.options||(v.options=[]);os.forEach(o=>{if(["t3","w38","w5","shrink","flat"].includes(o.id)&&!o.rooms)o.rooms=["living"]});}
+    if(!(v.rev>=8)){v.rev=8;const ps=v.products||(v.products=[]);
+      if(!ps.some(p=>p.id==="w-kflat"))ps.push(clone(DEFAULT.products.find(p=>p.id==="w-kflat")));
+      (v.placements||[]).forEach(pl=>{if(pl.id==="k-well")pl.only=["w-kitchen","w-kflat"]});
+      v.options=(v.options||[]).filter(o=>o.id!=="kflat")}
     ["tiers","support","company","showroom","eventIntro","events","cases"].forEach(k=>{if(v[k]==null)v[k]=clone(DEFAULT[k])});
     v.support=Object.assign(clone(DEFAULT.support),v.support);v.showroom=Object.assign(clone(DEFAULT.showroom),v.showroom);v.company=Object.assign(clone(DEFAULT.company),v.company);v.cases=Object.assign(clone(DEFAULT.cases),v.cases);
     v.packages.forEach((k,i)=>{if(!k.img){const d=DEFAULT.packages.find(x=>x.id===k.id);k.img=d?d.img:IMGS[i%IMGS.length]}});return v};
