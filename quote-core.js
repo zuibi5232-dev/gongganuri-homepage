@@ -35,7 +35,7 @@ window.GN=(()=>{
     tv3:{img:"img/tv/tv3.jpg",desc:"매립박스와 하단 간접조명, 선반을 조합한 시공입니다. 수평 선반과 은은한 빛으로 정돈된 거실을 연출합니다. 사운드바가 있다면 추천합니다.",spec:["TV 매립박스 제작 및 설치","전기 배선 및 UTP 통신선 포설","TV 벽면 하단 LED 간접조명","하단 선반 구조 제작 및 설치"]}
   };
   const DEFAULT={
-    ver:3,rev:5,
+    ver:3,rev:6,
     products:[
       P("w-sq","무몰딩 사각 우물조명","well-sq",650000),P("w-rd","무몰딩 라운드 우물조명","well-rd",750000),
       P("w-film","목공+필름 심플 우물조명","well-sq",600000),P("w-film-rd","목공+필름 라운드 우물조명","well-rd",850000),P("w-pvc","PVC 한방 라운드 우물조명","well-rd",490000),
@@ -77,19 +77,22 @@ window.GN=(()=>{
     /* 패키지 구성: 배치 id, 고객 선택형 배치는 "배치id@제품id" */
     packages:[
       {id:"A",img:"img/pkg/a.jpg",name:"A. 실링팬+도배 가성비",price:1100000,note:"실링팬 보강, 거실 스위치 회로 연결, 우물 안 도배 포함",inc:["l-fan@f-prime","pA-wide","pA-spot"]},
-      {id:"B",img:"img/pkg/b.jpg",name:"B. 목공+필름 우물조명",price:1150000,note:"6구 터치 무선 스위치 포함",inc:["l-well@w-film","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]},
-      {id:"C",img:"img/pkg/c.jpg",name:"C. 무몰딩 사각 우물조명",price:1350000,note:"가벽 매립형 유선 스위치 (KS형 기본) 포함",inc:["l-well@w-sq","l-multi-out","l-cove","h-shoe","ba1","ba2","p-hspot"]},
-      {id:"D",img:"img/pkg/d.jpg",name:"D. 무몰딩 라운드 우물조명",price:1350000,note:"가벽 매립형 유선 스위치 (KS형 기본) 포함",inc:["l-well@w-rd","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]}
+      {id:"B",img:"img/pkg/b.jpg",name:"B. 목공+필름 우물조명",price:1150000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-film","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]},
+      {id:"C",img:"img/pkg/c.jpg",name:"C. 무몰딩 사각 우물조명",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-sq","l-multi-out","l-cove","h-shoe","ba1","ba2","p-hspot"]},
+      {id:"D",img:"img/pkg/d.jpg",name:"D. 무몰딩 라운드 우물조명",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-rd","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]}
     ],
     /* when: 그 종류를 골랐을 때 / "pkg": 패키지를 골랐을 때 (pkgs에 적힌 패키지만, 비우면 전부) */
     options:[
       {id:"t3",name:"T3 간접조명 1줄 추가",price:150000,when:"well",auto:false},
       {id:"w38",name:"광폭 우물 (한 면 3.8m 이상)",price:100000,when:"well",auto:false},
       {id:"w5",name:"광폭 우물 (한 면 5m 이상)",price:200000,when:"well",auto:false},
-      {id:"shrink",name:"우물 사이즈 축소",price:300000,when:"well",auto:false},
-      {id:"flat",name:"우물천장 평탄화",price:550000,when:"well",auto:false},
+      {id:"shrink",name:"우물 사이즈 축소",price:300000,when:"well",auto:false,names:{living:"우물 사이즈 축소 / ㄷ자"}},
+      {id:"flat",name:"우물천장 평탄화",price:550000,when:"well",auto:false,noPkg:true},
       {id:"boost",name:"실링팬 고강도 보강 설치",price:100000,when:"fan",auto:true},
-      {id:"ks",name:"유선스위치 변경 (KS) · 거실 적용",price:100000,when:"pkg",auto:false,pkgs:["A","B"]},
+      {id:"ks",name:"유선스위치 변경 (KS) · 거실 적용",price:100000,when:"pkg",auto:false,pkgs:["A"]},
+      {id:"b-silk",name:"우물천장 안쪽 도배 (실크)",price:300000,when:"pkg",auto:false,pkgs:["B"],note:"광폭 우물천장은 현장 확인 후 추가 비용이 발생할 수 있습니다."},
+      {id:"c-rd",name:"우물조명 라운드 변경",price:50000,when:"pkg",auto:false,pkgs:["C"]},
+      {id:"d-sq",name:"우물조명 사각 변경",price:-50000,when:"pkg",auto:false,pkgs:["D"]},
       {id:"tvfilm",name:"필름 마감형 디자인 변경",price:200000,when:"tv",auto:false}
     ],
     /* 다운라이트 구간 단가: 그 공간에서 upto개까지는 제품 단가, 그 다음부터 개당 over원 */
@@ -140,6 +143,14 @@ window.GN=(()=>{
     if(!(v.rev>=5)){v.rev=5;v.products=(v.products||[]).filter(p=>p.id!=="w-line-rd"&&p.id!=="w-film-ext");
       const SW={"sw-remote":[30000,"리모컨"],"sw-wireless":[90000,"무선스위치"],"sw-ks":[150000,"유선스위치 (KS) [가벽]"],"sw-eu":[200000,"유선스위치 (유럽형) [가벽]"]};
       (v.switches||[]).forEach(w=>{const d=SW[w.id];if(d){w.price=d[0];w.name=d[1]}})}
+    if(!(v.rev>=6)){v.rev=6;const dp=id=>DEFAULT.packages.find(x=>x.id===id);
+      (v.packages||[]).forEach(k=>{if((k.id==="C"||k.id==="D")&&k.price===1350000)k.price=1300000;
+        if((k.id==="C"||k.id==="D")&&/유선 스위치/.test(k.note||""))k.note=dp(k.id).note;
+        const d=dp(k.id);if(d&&d.sw&&k.sw==null){k.sw=d.sw;k.swUp=clone(d.swUp)}});
+      const os=v.options||(v.options=[]),fo=id=>os.find(o=>o.id===id);
+      if(fo("ks")&&JSON.stringify(fo("ks").pkgs)==='["A","B"]')fo("ks").pkgs=["A"];
+      if(fo("flat"))fo("flat").noPkg=true;if(fo("shrink")&&!fo("shrink").names)fo("shrink").names={living:"우물 사이즈 축소 / ㄷ자"};
+      ["b-silk","c-rd","d-sq"].forEach(id=>{if(!fo(id)){const d=clone(DEFAULT.options.find(o=>o.id===id));const i=os.findIndex(o=>o.id==="tvfilm");i<0?os.push(d):os.splice(i,0,d)}})}
     ["tiers","support","company","showroom","eventIntro","events","cases"].forEach(k=>{if(v[k]==null)v[k]=clone(DEFAULT[k])});
     v.support=Object.assign(clone(DEFAULT.support),v.support);v.showroom=Object.assign(clone(DEFAULT.showroom),v.showroom);v.company=Object.assign(clone(DEFAULT.company),v.company);v.cases=Object.assign(clone(DEFAULT.cases),v.cases);
     v.packages.forEach((k,i)=>{if(!k.img){const d=DEFAULT.packages.find(x=>x.id===k.id);k.img=d?d.img:IMGS[i%IMGS.length]}});return v};

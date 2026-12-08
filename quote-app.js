@@ -42,6 +42,7 @@
   /* 계산 */
   const nameOf=a=>{const c=a.p.unit==="개"?` ${a.qty}개`:"";return (a.pl.cat?a.p.name:GN.labelOf(a.pl,a.p))+c};
   const swFor=rm=>switches.filter(s=>!s.rooms||!s.rooms.length||s.rooms.includes(rm));
+  const sg=n=>(n<0?"−":"+")+won(Math.abs(n)),optName=(o,rm)=>(o.names&&o.names[rm])||o.name,noP=o=>!!pkg&&!!o.noPkg,upOf=id=>{const p=P();return id&&id.startsWith("pkg:")&&p&&(p.swUp||[]).find(u=>"pkg:"+u.id===id)};
   const optOk=o=>o.when==="pkg"?(!!pkg&&(!o.pkgs||!o.pkgs.length||o.pkgs.includes(pkg))):true;
   const calc=()=>{const A=active(),inc=[],add=[],cats={},incCats={},dIdx={};
     A.forEach(a=>{const c=CAT[a.p.icon];cats[c]=(cats[c]||0)+1;
@@ -51,11 +52,11 @@
         add.push({room:a.pl.room,n:nameOf(a),amt,orig:u!==a.p.price||amt<u*a.qty?a.p.price*a.qty:0})}});
     const opts=[],incOpts=[];
     cfg.options.forEach(o=>{if(o.when==="pkg"){if(optOk(o)&&opt.has(o.id))opts.push({n:o.name,amt:o.price});return}
-      if(!cats[o.when])return;
+      if(!cats[o.when]||noP(o))return;
       if(o.auto){const n=o.when==="fan"?cats.fan:1,ni=o.when==="fan"?(incCats.fan||0):0;
         if(ni)incOpts.push({n:o.name+(ni>1?` ${ni}곳`:""),amt:o.price*ni});if(n-ni>0)opts.push({n:o.name+(n-ni>1?` ${n-ni}곳`:""),amt:o.price*(n-ni)})}
-      else rooms.forEach(r=>{if(opt.has(r.id+"|"+o.id)&&A.some(a=>a.pl.room===r.id&&CAT[a.p.icon]===o.when))opts.push({room:r.id,n:o.name,amt:o.price})})});
-    const sws=[];Object.entries(sw).forEach(([rm,id])=>{if(pkg&&rm==="living")return;const s=switches.find(x=>x.id===id);if(s&&swFor(rm).includes(s))sws.push({room:rm,n:s.name,amt:s.price||0,ask:s.price==null})});
+      else rooms.forEach(r=>{if(opt.has(r.id+"|"+o.id)&&A.some(a=>a.pl.room===r.id&&CAT[a.p.icon]===o.when))opts.push({room:r.id,n:optName(o,r.id),amt:o.price})})});
+    const sws=[];Object.entries(sw).forEach(([rm,id])=>{if(pkg&&rm==="living"){const u=upOf(id);if(u)sws.push({room:rm,n:"거실 스위치 변경 · "+u.name,amt:u.price||0});return}const s=switches.find(x=>x.id===id);if(s&&swFor(rm).includes(s))sws.push({room:rm,n:s.name,amt:s.price||0,ask:s.price==null})});
     opts.push(...sws);
     const p=P(),total=(p?p.price:0)+add.reduce((a,l)=>a+l.amt,0)+opts.reduce((a,l)=>a+l.amt,0);
     return{A,p,inc,incOpts,add,opts,cats,total}};
@@ -82,7 +83,7 @@
   const chk=(attr,id,checked,label,price,radio)=>`<button type="button" class="ch ${radio?"radio":"box"}" role="${radio?"radio":"checkbox"}" ${attr}="${id}" aria-checked="${checked}"><span class="mk"></span><span class="nm">${label}</span>${price!==undefined?`<span class="pr">${price}</span>`:""}</button>`;
   const renderExtra=()=>{let h="";
     if(pkg){const os=cfg.options.filter(o=>o.when==="pkg"&&optOk(o));
-      h=os.length?`<h3>패키지 옵션</h3>`+os.map(o=>chk("data-o",o.id,opt.has(o.id),esc(o.name),"+"+won(o.price))).join(""):""}
+      h=os.length?`<h3>패키지 옵션</h3>`+os.map(o=>chk("data-o",o.id,opt.has(o.id),esc(o.name),sg(o.price))+(o.note?`<small style="flex-basis:100%">※ ${esc(o.note)}</small>`:"")).join(""):""}
     extra.innerHTML=h;extra.hidden=!h};
   extra.addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b)return;
     if(b.dataset.o!==undefined){const id=b.dataset.o;opt.has(id)?opt.delete(id):opt.add(id)}all()});
@@ -124,14 +125,15 @@
         else h+=chk("data-on",pl.id,on.has(pl.id),nm,priceTxt(p,q))});
       h+=`</div></div>`;
       /* 우물 옵션: 우물조명 바로 아래, 작게 펼치기 */
-      if(mineA.length){const os=cfg.options.filter(o=>o.when===c&&!o.auto),key2=cur+"|"+c,n=os.filter(o=>opt.has(cur+"|"+o.id)).length,wo=wopen.has(key2);
-        if(os.length)h+=`<div class="wopt"><button type="button" data-wtog="${key2}" aria-expanded="${wo}">${c==="well"?r.n.split("·")[0]+" 우물":CATN[c]} 옵션${n?` ${n}개 선택`:""}<i class="chev" aria-hidden="true"></i></button>${wo?`<div class="ol">${os.map(o=>chk("data-o",cur+"|"+o.id,opt.has(cur+"|"+o.id),esc(o.name),"+"+won(o.price))).join("")}</div>`:""}</div>`}};
+      if(mineA.length){const os=cfg.options.filter(o=>o.when===c&&!o.auto&&!noP(o)),key2=cur+"|"+c,n=os.filter(o=>opt.has(cur+"|"+o.id)).length,wo=wopen.has(key2);
+        if(os.length)h+=`<div class="wopt"><button type="button" data-wtog="${key2}" aria-expanded="${wo}">${c==="well"?r.n.split("·")[0]+" 우물":CATN[c]} 옵션${n?` ${n}개 선택`:""}<i class="chev" aria-hidden="true"></i></button>${wo?`<div class="ol">${os.map(o=>chk("data-o",cur+"|"+o.id,opt.has(cur+"|"+o.id),esc(optName(o,cur)),sg(o.price))).join("")}</div>`:""}</div>`}};
     CATORDER.filter(c=>c!=="tv").forEach(catBlock);
     /* 스위치: 공간마다 */
     const sl=swFor(cur);
-    if(sl.length&&list.some(pl=>!["bar"].includes(catOf(pl)))){const key=cur+":sw",isOpen=open===key,lockLiving=pkg&&cur==="living",s=switches.find(x=>x.id===sw[cur]);
-      h+=`<div class="it"><button type="button" class="rh" data-acc="${key}" aria-expanded="${isOpen}"><span class="rn">스위치</span><span class="rv${lockLiving||s?" on":""}">${lockLiving?`<span class="pk-in">패키지</span> 포함`:s?esc(s.name):"선택 안 함"}</span><i class="chev" aria-hidden="true"></i></button><div class="rb"${isOpen?"":" hidden"}>`;
-      if(lockLiving)h+=`<div class="ch lock"><span class="mk"></span><span class="nm">${esc(P().note||"패키지 스위치")}</span><span class="pr">패키지 포함</span></div><p class="left">거실 스위치 변경은 위쪽 패키지 옵션에서 고를 수 있어요.</p>`;
+    if(sl.length&&list.some(pl=>!["bar"].includes(catOf(pl)))){const key=cur+":sw",isOpen=open===key,lockLiving=pkg&&cur==="living",pp=P(),ups=lockLiving&&pp&&pp.swUp&&pp.swUp.length?pp.swUp:null,up=ups&&upOf(sw.living),s=switches.find(x=>x.id===sw[cur]);
+      h+=`<div class="it"><button type="button" class="rh" data-acc="${key}" aria-expanded="${isOpen}"><span class="rn">스위치</span><span class="rv${lockLiving||s?" on":""}">${up?esc(up.name)+" (변경)":lockLiving?`<span class="pk-in">패키지</span> 포함`:s?esc(s.name):"선택 안 함"}</span><i class="chev" aria-hidden="true"></i></button><div class="rb"${isOpen?"":" hidden"}>`;
+      if(ups)h+=chk("data-sw","living|",!up,esc(pp.sw||"패키지 스위치"),"패키지 포함",true)+ups.map(u=>chk("data-sw","living|pkg:"+u.id,up===u,esc(u.name)+" 변경",sg(u.price||0),true)).join("")+`<p class="left">패키지에 포함된 스위치 대신 다른 스위치로 바꿀 수 있어요.</p>`;
+      else if(lockLiving)h+=`<div class="ch lock"><span class="mk"></span><span class="nm">${esc(P().note||"패키지 스위치")}</span><span class="pr">패키지 포함</span></div><p class="left">거실 스위치 변경은 위쪽 패키지 옵션에서 고를 수 있어요.</p>`;
       else h+=chk("data-sw",cur+"|",!s,"선택 안 함",undefined,true)+sl.map(x=>chk("data-sw",cur+"|"+x.id,sw[cur]===x.id,esc(x.name),x.price==null?"상담":won(x.price),true)).join("");
       h+=`</div></div>`}
     catBlock("tv");
