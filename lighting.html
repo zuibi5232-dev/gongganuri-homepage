@@ -260,7 +260,7 @@
       <span class="lb" id="lb"></span>
     </div>
     <div class="pn">
-      <div class="r2"><button class="sw pw" type="button" id="bFade">페이드 끄기</button><button class="sw pw alt" type="button" id="bSnap">일반 스위치로 끄기</button></div>
+      <div class="r2"><button class="sw pw" type="button" id="bFade">페이드 아웃 (끄기)</button><button class="sw pw alt" type="button" id="bSnap">일반 스위치로 끄기</button></div>
       <div class="gp">
         <h4>일반 조명 <small>켜기 / 끄기</small></h4>
         <div class="r2"><button class="sw" type="button" data-k="fan" aria-pressed="false" style="grid-column:1/-1">실링팬</button></div>
@@ -271,7 +271,7 @@
         <h4>CCT 조명 <small>밝기 · 색온도</small></h4>
         <label for="br">밝기 <span id="brv"></span></label><input id="br" type="range" min="10" max="100" value="100">
         <label for="tk">색온도 <span id="tkv"></span></label><input id="tk" type="range" min="2700" max="6500" step="100" value="4000"><div class="cct" aria-hidden="true"></div>
-        <p class="hint">페이드는 1.8초 동안 부드럽게, 일반 스위치는 바로 켜지고 꺼집니다.</p>
+        <p class="hint">페이드는 켤 때도 끌 때도 1.8초 동안 부드럽게 밝아지고 어두워집니다. 조명 버튼도 하나씩 서서히 켜지고 꺼집니다. 일반 스위치는 바로 켜지고 꺼집니다.</p>
       </div>
     </div>
   </div>
@@ -470,7 +470,7 @@ document.querySelectorAll("[data-kakao]").forEach(a=>a.href=kakao());
     if(on){ scene.style.filter=`brightness(${(.35+.65*b/100).toFixed(3)})`; tint.style.background=`rgb(${tintColor(k)})`; tint.style.opacity=1; }
     else{ scene.style.filter='brightness(1)'; tint.style.opacity=0; }
     chips.forEach(c=>c.setAttribute('aria-pressed',st[c.dataset.k]));
-    bF.textContent=on?'페이드 끄기':'페이드 켜기'; bS.textContent=on?'일반 스위치로 끄기':'일반 스위치로 켜기';
+    bF.textContent=on?'페이드 아웃 (끄기)':'페이드 인 (켜기)'; bS.textContent=on?'일반 스위치로 끄기':'일반 스위치로 켜기';
     bF.classList.toggle('off',!on);
     document.getElementById('brv').textContent=b+'%'; document.getElementById('tkv').textContent=k+'K';
     lb.textContent=on?`CCT ${k}K · 밝기 ${b}%`:'OFF';
@@ -481,7 +481,7 @@ document.querySelectorAll("[data-kakao]").forEach(a=>a.href=kakao());
     render(ms); }
   bF.addEventListener('click',()=>power(1800));
   bS.addEventListener('click',()=>power(0));
-  chips.forEach(c=>c.addEventListener('click',()=>{ const k=c.dataset.k; st[k]=!st[k]; if(k==='fan'){kick();render(0);return} render(600); }));
+  chips.forEach(c=>c.addEventListener('click',()=>{ const k=c.dataset.k; st[k]=!st[k]; if(k==='fan'){kick();render(0);return} render(1500); }));
   const slide=()=>{ if(!any()) Object.assign(st,mem); render(0); };
   br.addEventListener('input',slide); tk.addEventListener('input',slide);
   render(0);
