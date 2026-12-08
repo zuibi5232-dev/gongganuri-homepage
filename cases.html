@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시공사례 · 공간누리</title>
+<meta name="description" content="공간누리의 실제 시공 사례 모음.">
+<meta name="claude:search" content="공간누리 홈페이지 시공사례 페이지 시안. 공간누리의 실제 시공 사례 모음.">
+<link rel="icon" href="img/logo-mark.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="site.css">
+<style>
+.posts{display:grid;gap:14px}
+.post{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:14px;border:1px solid var(--line);border-radius:4px;background:#fff;transition:border-color .15s,box-shadow .15s}
+@media(min-width:768px){.post{grid-template-columns:252px minmax(0,1fr);gap:30px;padding:24px}}
+.post:hover{border-color:var(--ink);box-shadow:var(--shadow)}
+.post .th{position:relative;aspect-ratio:4/3;border-radius:2px;overflow:hidden;background:var(--soft)}
+.post .th img{width:100%;height:100%;object-fit:cover}
+.post .th .ni{position:absolute;inset:0;display:grid;place-items:center}.post .th .ni img{width:auto;height:42%;object-fit:contain;opacity:.6}
+.post .no{position:absolute;left:0;top:0;background:rgb(21 22 23/.82);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-bottom-right-radius:8px}
+@media(min-width:768px){.post .no{font-size:13px;padding:4px 10px}}
+.post .bd{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.post h3{font-size:16px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:768px){.post h3{font-size:23px;font-weight:800;letter-spacing:-.03em}}
+.post p{display:none;color:var(--muted);font-size:15px;line-height:1.7;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:640px){.post p{display:-webkit-box}}
+.post .mt{font-size:13px;color:var(--muted)}.post .mt b{color:var(--ink-2);font-weight:600}.post .mt b+span::before{content:"·";margin:0 6px;color:var(--line-2)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.top small{color:var(--muted);font-size:13px}
+.more-w{text-align:center;margin-top:28px}
+.empty{text-align:center;padding:48px 16px;border:1px dashed var(--line-2);border-radius:var(--r-l);color:var(--muted)}
+.empty .btn{margin-top:16px}
+.sk{height:120px;border-radius:var(--r-l);background:linear-gradient(90deg,var(--soft),#fff,var(--soft));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.band{background:var(--dark-2);color:#fff;text-align:center}.band h2{font-size:clamp(22px,5.6vw,30px)}.band p{color:#aeb3b7;margin-top:8px}.band .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<section class="ph"><div class="wrap"><span class="eb">Portfolio</span><h1>시공사례</h1><p>공간누리의 현재 시공 사례 이야기입니다. 실제 시공 사진을 통해 완성된 디자인을 보실 수 있습니다.</p></div></section>
+<section class="sec"><div class="wrap"><div class="posts" id="posts"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="more-w"><button class="btn" type="button" id="more" hidden>더 보기</button></div></div></section>
+<section class="sec band"><div class="wrap"><h2>궁금한 점은 편하게 물어보세요</h2><p>사진 몇 장과 평수만 알려 주셔도 충분합니다.</p><div class="acts"><a class="btn kk" href="#kakao" data-kakao>카카오톡 상담</a><a class="btn ghost" href="quote.html">셀프 견적</a></div></div></section>
+</main>
+<script src="site-config.js"></script>
+<script src="site.js"></script>
+<script src="quote-core.js"></script>
+<script>
+const cfg=GN.load(),esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+document.querySelectorAll("[data-kakao]").forEach(a=>a.href=window.SITE.kakao);
+const C=cfg.cases,PER=10;let items=[],shown=PER;
+const strip=h=>{const d=document.createElement("div");d.innerHTML=h||"";return (d.textContent||"").replace(/\s+/g," ").trim()};
+const firstImg=h=>{const m=/<img[^>]+src=["']([^"']+)/i.exec(h||"");return m?m[1]:""};
+const day=s=>{const d=new Date(String(s).replace(" ","T"));return isNaN(d)?String(s||""):d.toISOString().slice(0,10)};
+const render=src=>{const el=document.getElementById("posts");
+  if(!items.length){el.innerHTML=`<div class="empty">시공 사례를 준비하고 있어요.</div>`;document.getElementById("more").hidden=true;return}
+  el.innerHTML=items.slice(0,shown).map((p,i)=>`<a class="post" href="${esc(p.url||C.blog)}" target="_blank" rel="noopener"><span class="th">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ni',innerHTML:'<img src=img/logo-mark.png alt>'}))">`:`<span class="ni"><img src="img/logo-mark.png" alt=""></span>`}<span class="no">#${items.length-i}</span></span><span class="bd"><h3>${esc(p.title)}</h3>${p.excerpt?`<p>${esc(p.excerpt)}</p>`:""}<span class="mt">${p.author?`<b>${esc(p.author)}</b>`:""}${p.date?`<span>${esc(p.date)}</span>`:""}</span></span></a>`).join("");
+  document.getElementById("more").hidden=items.length<=shown};
+document.getElementById("more").addEventListener("click",()=>{shown+=PER;render()});
+const manual=(C.items||[]).filter(p=>p.title).map(p=>({...p,date:p.date?day(p.date):""}));
+/* 블로그 RSS에서 최신 글 불러오기 (막히면 관리자에서 넣은 글을 보여 줌) */
+(async()=>{
+  /* 1순위: 사이트에 함께 올라가는 cases.json (호스팅의 자동 작업이 매일 블로그에서 새로 만듦) */
+  try{const r=await fetch("cases.json",{cache:"no-cache"});if(r.ok){const j=await r.json();if(j.items&&j.items.length){const seen=new Set(j.items.map(x=>x.url));items=j.items.concat(manual.filter(x=>!seen.has(x.url)));render("json");return}}}catch(e){}
+  try{if(!C.rss)throw 0;const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+  const r=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(C.rss),{signal:ctl.signal});const j=await r.json();
+  if(j.status!=="ok"||!j.items||!j.items.length)throw 0;
+  const rss=j.items.map(x=>({title:x.title,url:x.link,date:day(x.pubDate),author:"",img:x.thumbnail||firstImg(x.description)||firstImg(x.content),excerpt:strip(x.description).slice(0,180)}));
+  const seen=new Set(rss.map(x=>x.url));items=rss.concat(manual.filter(x=>!seen.has(x.url)));render("rss")}
+  catch(e){items=manual;render("manual")}})();
+</script>
+</body>
+</html>

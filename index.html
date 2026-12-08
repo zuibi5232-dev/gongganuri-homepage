@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공간누리 · 조명 인테리어와 스마트홈</title>
+<meta name="description" content="공간누리는 우물조명, 간접조명, 다운라이트, 실링팬 같은 조명 인테리어와 스마트홈을 설계하고 시공합니다. 정찰제 조명 패키지와 셀프 견적을 제공합니다.">
+<meta name="claude:search" content="공간누리 홈페이지 메인 시안. 실사 거실에서 실링팬, 우물조명, 다운라이트, 커튼박스, 스마트제어, 스마트홈 휴식모드를 직접 켜보는 첫 화면, 조명 패키지 A~D, 조명설계·스마트홈 안내, 시공사례, 진행과정, 상담 안내.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="img/logo-mark.png">
+<link rel="stylesheet" href="site.css">
+<style>
+/* 첫 화면: 실사 거실 조명 체험 */
+.hero{position:relative;height:min(86svh,820px);min-height:540px;background:#0b0b0c;color:#fff;overflow:hidden;isolation:isolate}
+.stage{position:absolute;left:50%;top:50%;aspect-ratio:4/3;transform:translate(-50%,-50%);}
+.scene{position:absolute;inset:0;transition:filter .5s}
+.lay{position:absolute;inset:0}
+.lay img.l{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.lay.fade{opacity:0}
+.lay.fade.show{opacity:1;transition:opacity .8s ease}
+.fan{position:absolute;left:50.085%;top:32.841%;width:19.591%;aspect-ratio:1;transform:translate(-50%,-50%) scaleY(.315);pointer-events:none}
+.fan .rot{position:absolute;inset:0;will-change:transform}
+.fan img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fan img.m{opacity:0}
+.tint{position:absolute;inset:0;mix-blend-mode:multiply;background:#fff;opacity:0;transition:opacity .5s,background .3s;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 60% at 0 0,rgb(0 0 0/.5),rgb(0 0 0/0) 60%),linear-gradient(180deg,rgb(0 0 0/.4),rgb(0 0 0/0) 30%,rgb(0 0 0/0) 62%,rgb(0 0 0/.7))}
+.cap{position:absolute;z-index:2;left:0;right:0;top:0;padding:26px var(--gut) 0;max-width:var(--wrap);margin:0 auto}
+.cap img{width:44px;height:auto;display:block;margin-bottom:14px;opacity:.95}
+.cap{text-shadow:0 1px 12px rgb(0 0 0/.45)}
+.cap h1{margin:0;font-size:27px;line-height:1.3;font-weight:700;letter-spacing:-.04em}
+.cap p{margin:8px 0 0;font-size:14px;color:rgb(255 255 255/.75)}
+.cap .acts{display:none;gap:8px;margin-top:22px}
+@media(min-width:768px){.cap .acts{display:flex}}
+.ctl{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 var(--gut) 18px;max-width:var(--wrap);margin:0 auto}
+.mhint{display:none;margin:0 0 12px;font-size:13px;color:rgb(255 255 255/.72);letter-spacing:-.02em}
+.hint{font-size:13px;color:rgb(255 255 255/.7);margin:0 0 10px;transition:opacity .4s}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.chips .chip{grid-column:span 2}
+.chips .chip.off{grid-column:1/-1}
+.chips .chip.mode{background:linear-gradient(135deg,rgb(176 135 74/.92),rgb(140 104 52/.92));border-color:transparent;color:#fff}
+.chip.mode i{display:none}
+.chip.mode.run{background:rgb(255 246 228/.95);color:#1a1612}
+.step{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:7px 12px;border-radius:999px;background:rgb(20 20 22/.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:#fff;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.step.show{opacity:1;transform:none}
+.step::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgb(176 135 74/.3)}
+.cv{position:absolute;left:30%;top:37.083%;width:39.5%;height:29.667%;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.cv video{width:100%;height:100%;display:block;object-fit:fill;-webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent)}
+.cv.on{opacity:1}.cv.out{opacity:0;transition:opacity .7s}
+.chip{appearance:none;border:1px solid rgb(255 255 255/.22);background:rgb(20 20 22/.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:12px;min-height:52px;padding:6px 8px;font:600 14px/1.2 var(--font);display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip i{width:8px;height:8px;border-radius:50%;background:rgb(255 255 255/.3);transition:background .2s,box-shadow .2s;flex:none}
+.chip[aria-pressed=true]{background:rgb(255 246 228/.95);color:#1a1612;border-color:transparent}
+.chip[aria-pressed=true] i{background:var(--gold);box-shadow:0 0 0 3px rgb(176 135 74/.25)}
+.chip.off{background:transparent}
+.chip.off i{display:none}
+.cct{display:none;margin-top:10px;background:rgb(20 20 22/.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgb(255 255 255/.16);border-radius:12px;padding:12px 14px}
+.cct.show{display:grid;gap:10px}
+.cct label{display:grid;grid-template-columns:64px 1fr 56px;align-items:center;gap:10px;font-size:13px;color:rgb(255 255 255/.8)}
+.cct output{text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+.cct input{width:100%;accent-color:var(--gold)}
+#tk{background:linear-gradient(90deg,#ffb867,#fff,#bcd4ff);height:6px;border-radius:6px;appearance:none;-webkit-appearance:none;outline:none}
+#tk::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
+#tk::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
+@media(min-width:768px){
+ .cap{padding-top:56px}.cap img{width:56px}.cap h1{font-size:44px}.cap p{font-size:17px}
+ .chips{grid-template-columns:repeat(7,auto);justify-content:start}.chips .chip,.chips .chip.mode,.chips .chip.off{grid-column:auto}.chip{padding:0 18px;min-height:48px;border-radius:999px}
+ .cct{max-width:460px}.ctl{padding-bottom:32px}
+}
+@media(prefers-reduced-motion:reduce){.lay.fade.show{transition:none}}
+/* 모바일: 글 → 사진(4:3) → 버튼 순서로 (조명설계 페이지와 같은 크기) */
+@media(max-width:767px){
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column;padding-bottom:22px}
+ .hero::after{display:none}
+ .cap{position:static;order:-1;padding:26px var(--gut) 0;text-shadow:none}
+ .cap img{width:40px;margin-bottom:12px}
+ .stage{position:relative;left:auto;top:auto;transform:none;width:auto!important;height:auto!important;margin:18px var(--gut) 0;border-radius:var(--r-l);overflow:hidden}
+ .ctl{position:static;padding:14px var(--gut) 0}
+ .step{margin-bottom:8px}
+ .hero{padding-top:16px}
+ .cap{display:none}
+ .stage{margin-top:0}
+ .mhint{display:block}
+ .step:not(.show){display:none}
+ .step.show+.chips,.mhint+.step.show{margin-top:0}
+}
+/* 시공사례: 블로그 대표 사진과 글 */
+.bposts{display:grid;gap:12px}
+@media(min-width:768px){.bposts{grid-template-columns:repeat(3,1fr);gap:16px}}
+.bp{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:#fff}
+.bp .th{aspect-ratio:4/3;background:var(--gold-soft);display:grid;place-items:center;overflow:hidden}
+.bp .th img{width:100%;height:100%;object-fit:cover}
+.bp .th .ni{width:48px;height:auto;opacity:.5}
+.bp .bd{padding:14px 16px 16px}
+.bp h3{font-size:16px;line-height:1.4;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bp p{margin:6px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bp small{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
+@media(max-width:767px){.bp:first-child .th{aspect-ratio:16/10}.bp:not(:first-child){flex-direction:row}.bp:not(:first-child) .th{aspect-ratio:1;width:104px;flex:none}.bp:not(:first-child) .bd{padding:12px 14px}.bp:not(:first-child) p{-webkit-line-clamp:1}}
+/* 빠른 메뉴 */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;margin-top:-1px}
+@media(min-width:768px){.quick{grid-template-columns:repeat(6,1fr)}}
+.quick a{background:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 6px;font-size:14px;font-weight:600;text-align:center}
+.quick a:hover{background:var(--soft)}
+.quick svg{width:30px;height:30px;color:var(--gold)}
+/* 조명설계·스마트홈 */
+.feat{display:grid;gap:16px}
+@media(min-width:768px){.feat{grid-template-columns:1fr 1fr;gap:20px}}
+.feat a{position:relative;border-radius:var(--r-l);overflow:hidden;color:#fff;min-height:260px;display:flex;align-items:flex-end;background:#222}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform .5s}
+.feat a:hover img{transform:scale(1.03)}
+.feat .tx{position:relative;padding:24px;background:linear-gradient(0deg,rgb(0 0 0/.7),transparent);width:100%}
+.feat h3{font-size:22px}
+.feat p{color:#e2e2e2;font-size:14px;margin-top:6px}
+/* 시공사례 */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:768px){.gal{grid-template-columns:repeat(3,1fr);gap:14px}}
+.gal figure{margin:0;border-radius:var(--r);overflow:hidden;position:relative}
+.gal img{aspect-ratio:1;object-fit:cover;width:100%}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(0deg,rgb(0 0 0/.55),transparent)}
+/* 진행과정 */
+.steps{display:grid;gap:12px;margin:0;padding:0}
+@media(min-width:768px){.steps{grid-template-columns:repeat(4,1fr);gap:16px}}
+.steps li{list-style:none;padding:22px;border-radius:var(--r-l);background:#fff;border:1px solid var(--line)}
+.steps b{display:block;font-size:13px;color:var(--gold);letter-spacing:.1em;margin-bottom:10px}
+.steps h3{font-size:18px}
+.steps p{color:var(--muted);font-size:14px;margin-top:6px}
+/* 상담 */
+.cta{background:var(--dark-2);color:#fff;text-align:center}
+.cta h2{font-size:clamp(24px,6vw,34px)}
+.cta p{color:#aeb3b7;margin-top:10px}
+.cta .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-label="조명 체험">
+  <div class="stage" id="stage">
+    <div class="scene" id="scene">
+      <div class="lay" id="imA"><img class="l" src="img/hero/s000.jpg" alt="우물조명과 실링팬이 있는 거실"><div class="fan"><div class="rot"><img class="c" src="img/hero/fan/b000.webp" alt=""><img class="m" src="img/hero/fan/m000.webp" alt=""></div></div></div>
+      <div class="lay fade" id="imB"><img class="l" src="img/hero/s000.jpg" alt=""><div class="fan"><div class="rot"><img class="c" src="img/hero/fan/b000.webp" alt=""><img class="m" src="img/hero/fan/m000.webp" alt=""></div></div></div>
+      <div class="cv" id="cvw"><video id="cv" muted playsinline preload="auto"></video></div>
+      <div class="tint" id="tint"></div>
+    </div>
+  </div>
+  <div class="cap">
+    <img src="img/logo-w.png" alt="공간누리">
+    <h1>빛 하나로<br>공간이 달라집니다</h1>
+    <p>아래 버튼을 눌러 조명과 스마트홈을 직접 켜 보세요</p>
+    <div class="acts"><a class="btn gd" href="quote.html">셀프 견적 시작</a><a class="btn ghost" href="#pkg">조명 패키지 보기</a></div>
+  </div>
+  <div class="ctl">
+    <p class="mhint">아래 버튼을 눌러 조명과 스마트홈을 직접 켜 보세요</p>
+    <div class="step" id="step" aria-live="polite"></div>
+    <div class="chips" role="group" aria-label="조명 켜기">
+      <button class="chip" data-k="fan" aria-pressed="false"><i></i>실링팬</button>
+      <button class="chip" data-k="well" aria-pressed="false"><i></i>우물조명</button>
+      <button class="chip" data-k="down" aria-pressed="false"><i></i>다운라이트</button>
+      <button class="chip" data-k="curtain" aria-pressed="false"><i></i>커튼박스</button>
+      <button class="chip" data-k="smart" aria-pressed="false"><i></i>스마트제어</button>
+      <button class="chip mode" id="mode" type="button">스마트홈 · 휴식모드</button>
+      <button class="chip off" id="alloff" type="button">일괄소등</button>
+    </div>
+    <div class="cct" id="cct" aria-label="스마트제어">
+      <label>밝기<input id="br" type="range" min="25" max="100" value="100"><output id="brv">100%</output></label>
+      <label>색온도<input id="tk" type="range" min="2700" max="6500" step="100" value="4000"><output id="tkv">4000K</output></label>
+    </div>
+  </div>
+</section>
+
+  <div class="wrap">
+    <nav class="quick" aria-label="바로가기">
+      <a href="lighting.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 4a8 8 0 0 0-5 14.2V22h10v-3.8A8 8 0 0 0 16 4zM12 26h8M14 29h4"/></svg>조명설계</a>
+      <a href="smarthome.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 15 16 6l11 9M8 13v13h16V13"/><path d="M13 21a4 4 0 0 1 6 0M11 18a7 7 0 0 1 10 0"/></svg>스마트홈</a>
+      <a href="quote.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="4" width="18" height="24" rx="2"/><path d="M11 9h10M11 14h2M15 14h2M19 14v8M11 18h2M15 18h2M11 22h2M15 22h2"/></svg>셀프견적</a>
+      <a href="cases.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="24" height="18" rx="2"/><path d="m4 21 7-6 6 5 4-3 7 6"/><circle cx="21" cy="12" r="2"/></svg>시공사례</a>
+      <a href="showroom.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 28s9-8.2 9-15a9 9 0 0 0-18 0c0 6.8 9 15 9 15z"/><circle cx="16" cy="13" r="3"/></svg>쇼룸안내</a>
+      <a href="process.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="16" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="25" cy="16" r="3"/><path d="M10 16h3M19 16h3"/></svg>진행과정</a>
+    </nav>
+  </div>
+
+  <section class="sec" id="pkg">
+    <div class="wrap">
+      <div class="sh row"><div><span class="eb">Lighting Package</span><h2>정찰제 조명 패키지</h2><p>구성과 금액을 미리 확인하고 셀프 견적에서 더하거나 바꿔 보세요.</p></div><a class="more" href="quote.html">셀프 견적으로 보기</a></div>
+      <div class="pkgs" id="pkgs"></div>
+    </div>
+  </section>
+
+  <section class="sec soft">
+    <div class="wrap">
+      <div class="sh"><span class="eb">What we do</span><h2>조명과 스마트홈을 함께 설계합니다</h2></div>
+      <div class="feat">
+        <a href="lighting.html"><img src="img/showroom/03.jpg" alt=""><div class="tx"><h3>조명설계</h3><p>우물조명, 간접조명, 다운라이트 배치와 색온도까지 공간에 맞춰 제안합니다.</p></div></a>
+        <a href="smarthome.html"><img src="img/showroom/13.jpg" alt=""><div class="tx"><h3>스마트홈</h3><p>조명, 커튼, 온도를 휴대폰과 스위치로. 영화·공부·취침 장면을 버튼 하나로.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sh row"><div><span class="eb">Portfolio</span><h2>시공사례</h2></div><a class="more" href="cases.html">전체 보기</a></div>
+      <div class="bposts" id="bposts" hidden></div>
+      <div class="gal" id="gal">
+        <figure><img src="img/well-sq.jpg" alt="무몰딩 사각 우물조명 시공" loading="lazy"><figcaption>무몰딩 사각 우물조명</figcaption></figure>
+        <figure><img src="img/well-film.jpg" alt="목공 필름 우물조명 시공" loading="lazy"><figcaption>목공+필름 우물조명</figcaption></figure>
+        <figure><img src="img/multi.jpg" alt="멀티도트 시공" loading="lazy"><figcaption>멀티도트</figcaption></figure>
+        <figure><img src="img/cove.jpg" alt="커튼박스 간접조명 시공" loading="lazy"><figcaption>커튼박스 간접조명</figcaption></figure>
+        <figure><img src="img/line.jpg" alt="라인조명 시공" loading="lazy"><figcaption>라인조명</figcaption></figure>
+        <figure><img src="img/down.jpg" alt="다운라이트 시공" loading="lazy"><figcaption>다운라이트</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec soft">
+    <div class="wrap">
+      <div class="sh row"><div><span class="eb">Process</span><h2>진행과정</h2></div><a class="more" href="process.html">자세히 보기</a></div>
+      <ol class="steps">
+        <li><b>01</b><h3>상담·셀프 견적</h3><p>예상 금액을 확인하고 카카오톡으로 보내 주세요. 유선 상담을 우선합니다.</p></li>
+        <li><b>02</b><h3>상담 및 실측</h3><p>쇼룸·유선·방문 상담과 실측. 치수가 필요한 현장은 현장 미팅이 필수입니다.</p></li>
+        <li><b>03</b><h3>확정 견적·일정</h3><p>배치도와 확정 금액, 시공 일정을 정합니다.</p></li>
+        <li><b>04</b><h3>시공·완료</h3><p>시공 후 함께 점검하고 사후 관리를 시작합니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec cta">
+    <div class="wrap">
+      <h2>우리 집 조명, 상담받아 보세요</h2>
+      <p>평수와 원하는 공간만 알려 주시면 하루 안에 답을 드립니다.</p>
+      <div class="acts"><a class="btn kk" href="#kakao">카카오톡 상담</a><a class="btn ghost" href="showroom.html">쇼룸 방문 예약</a></div>
+    </div>
+  </section>
+</main>
+<script src="site-config.js"></script>
+<script src="site.js"></script>
+<script src="quote-core.js"></script>
+<script>
+{
+  const cfg=GN.load(),esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  /* 패키지 카드: 관리자 화면에서 확정한 구성 그대로 */
+  document.getElementById("pkgs").innerHTML=cfg.packages.map(k=>`<article class="card pkg"><img class="ph-img" src="${esc(k.img)}" alt="" loading="lazy"><div class="bd"><h3>${esc(k.id)} 패키지<small>${esc(k.name.replace(/^[A-Z]\.\s*/,""))}</small></h3><span class="bar"></span><ul>${GN.pkgList(cfg,k).map(t=>`<li>${esc(t)}</li>`).join("")}${k.note?`<li>${esc(k.note)}</li>`:""}</ul><p class="pr">${GN.won(k.price).replace("원","")}<small>원</small></p><a class="btn dk go" href="quote.html?pkg=${encodeURIComponent(k.id)}">이 패키지로 견적 보기</a></div></article>`).join("");
+
+}
+</script>
+<script>
+(()=>{
+  const stage=document.getElementById('stage'),hero=stage.parentElement,scene=document.getElementById('scene');
+  const fit=()=>{if(innerWidth<768){stage.style.width=stage.style.height=stage.style.top='';return}const w=hero.clientWidth,h=hero.clientHeight;let sw=Math.max(w,h*4/3);stage.style.width=sw+'px';stage.style.height=sw*3/4+'px';
+    // 세로 화면에서는 천장과 창이 함께 보이도록 위쪽 기준
+    stage.style.top=(w<h?'46%':'50%');};
+  addEventListener('resize',fit);fit();
+  const st={fan:false,well:false,down:false,curtain:false,smart:false,closed:false};
+  const chips=[...document.querySelectorAll('.chip[data-k]')];
+  const imA=document.getElementById('imA'),imB=document.getElementById('imB');
+  const K=['000','001','010','011','100','101','110','111'];
+  const src=(el,k)=>{const c=k[0]==='c',n=c?k.slice(1):k;el.querySelector('img.l').src='img/hero/'+(c?'c':'s')+n+'.jpg';el.querySelector('img.c').src='img/hero/fan/'+(c?'cb':'b')+n+'.webp';el.querySelector('img.m').src='img/hero/fan/'+(c?'cm':'m')+n+'.webp';};
+  addEventListener('load',()=>K.forEach(k=>{['img/hero/s'+k+'.jpg','img/hero/fan/b'+k+'.webp','img/hero/fan/m'+k+'.webp','img/hero/c'+k+'.jpg','img/hero/fan/cb'+k+'.webp','img/hero/fan/cm'+k+'.webp'].forEach(u=>{const i=new Image();i.src=u;});}));
+  const br=document.getElementById('br'),tk=document.getElementById('tk'),tint=document.getElementById('tint');
+  let curKey='000',tmr=0;
+  function show(key){ if(key===curKey)return; curKey=key; clearTimeout(tmr);
+    imB.classList.remove('show'); src(imB,key);
+    const im=imB.querySelector('img.l');
+    const go=()=>{ if(curKey!==key)return; void imB.offsetWidth; imB.classList.add('show');
+      tmr=setTimeout(()=>{ if(curKey===key){src(imA,key); requestAnimationFrame(()=>imB.classList.remove('show'));} },850);};
+    im.complete?go():im.onload=go; }
+  // 실링팬: 서서히 빨라지고 서서히 멈춤
+  const rots=[...document.querySelectorAll('.fan .rot')],mImgs=[...document.querySelectorAll('.fan img.m')],cImgs=[...document.querySelectorAll('.fan img.c')];
+  const VMAX=480; let ang=0,vel=0,last=0,raf=0,dec=0,stopAt=null;
+  function tick(t){ const dt=last?Math.min(.05,(t-last)/1000):0; last=t;
+    if(st.fan){ stopAt=null; vel=Math.min(VMAX,vel+260*dt); ang-=vel*dt; }
+    else if(vel>0){
+      if(stopAt===null){ const d=vel*vel/(2*150); stopAt=Math.floor((ang-d)/360)*360; dec=vel*vel/(2*Math.max(1,ang-stopAt)); }
+      vel=Math.max(0,vel-dec*dt); ang-=vel*dt;
+      if(vel<=0||ang<=stopAt){ ang=stopAt; vel=0; } }
+    if(Math.abs(ang)>36000){ const r=ang%360; if(stopAt!==null) stopAt-=ang-r; ang=r; }
+    const b=Math.min(1,vel/VMAX);
+    rots.forEach(r=>r.style.transform=`rotate(${ang}deg)`);
+    mImgs.forEach(m=>m.style.opacity=b.toFixed(3)); cImgs.forEach(c=>c.style.opacity=(1-.9*b).toFixed(3));
+    if(vel>0||st.fan) raf=requestAnimationFrame(tick); else {raf=0;last=0;stopAt=null;} }
+  const kick=()=>{ if(!raf) raf=requestAnimationFrame(tick); };
+  function tintColor(k){
+    const w=[255,206,150],c=[196,218,255];
+    if(k<=4000){const t=(4000-k)/1300;return w.map(v=>Math.round(255+(v-255)*t));}
+    const t=(k-4000)/2500;return c.map(v=>Math.round(255+(v-255)*t));}
+  function render(){
+    show(`${st.closed?'c':''}${+st.down}${+st.well}${+st.curtain}`);
+    chips.forEach(c=>c.setAttribute('aria-pressed',st[c.dataset.k]));
+    const anyLit=st.down||st.well||st.curtain;
+    document.getElementById('cct').classList.toggle('show',st.smart);
+    if(st.smart&&anyLit){const b=+br.value/100;scene.style.filter=`brightness(${.35+.65*b})`;tint.style.background=`rgb(${tintColor(+tk.value)})`;tint.style.opacity=1;}
+    else{scene.style.filter='';tint.style.opacity=0;}
+    document.getElementById('brv').textContent=br.value+'%';document.getElementById('tkv').textContent=tk.value+'K';
+  }
+  // 스마트홈 모드: 소등 → 커튼 닫힘 → 실링팬 → 다운라이트 → 우물조명 → 커튼박스 → 밝기 30%
+  const cvw=document.getElementById('cvw'),cv=document.getElementById('cv'),stepEl=document.getElementById('step'),modeBtn=document.getElementById('mode');
+  let tok=0;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const say=t=>{ if(t){stepEl.textContent=t;stepEl.classList.add('show');} else stepEl.classList.remove('show'); };
+  const cancel=()=>{ tok++; modeBtn.classList.remove('run'); say(''); };
+  function curtainMove(close){ return new Promise(res=>{
+    cv.src='img/hero/v/curtain-'+(close?'close':'open')+'.mp4'; cv.playbackRate=1.15;
+    const start=()=>{ cvw.classList.remove('out'); cvw.classList.add('on'); cv.currentTime=0; const p=cv.play(); if(p&&p.catch) p.catch(()=>end()); };
+    let done=false; const end=()=>{ if(done)return; done=true; st.closed=close; render();
+      setTimeout(()=>{ cvw.classList.add('out'); setTimeout(()=>cvw.classList.remove('on','out'),750); },900); setTimeout(res,600); };
+    cv.onended=end; cv.onerror=end;
+    if(cv.readyState>=2) start(); else cv.oncanplay=()=>{cv.oncanplay=null;start();};
+  }); }
+  function lightsOff(){ st.fan=false; st.down=false; st.well=false; st.curtain=false; st.smart=false; br.value=100; kick(); render(); }
+  async function smartMode(){ const t=++tok; modeBtn.classList.add('run');
+    const ok=()=>t===tok;
+    if(st.fan||st.down||st.well||st.curtain||st.smart){ say('전체 소등'); lightsOff(); await wait(1100); if(!ok())return; }
+    if(!st.closed){ say('커튼을 닫는 중'); await curtainMove(true); if(!ok())return; await wait(500); }
+    say('실링팬 켜짐'); st.fan=true; kick(); render(); await wait(1500); if(!ok())return;
+    say('다운라이트 켜짐'); st.down=true; render(); await wait(1500); if(!ok())return;
+    say('우물조명 켜짐'); st.well=true; render(); await wait(1500); if(!ok())return;
+    say('커튼박스 켜짐'); st.curtain=true; render(); await wait(1600); if(!ok())return;
+    say('조도를 30%로 낮추는 중'); st.smart=true; render();
+    const t0=performance.now(); await new Promise(r=>{ const f=n=>{ if(!ok())return r(); const p=Math.min(1,(n-t0)/2200),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; br.value=Math.round(100-70*e); render(); p<1?requestAnimationFrame(f):r(); }; requestAnimationFrame(f); });
+    if(!ok())return; say('휴식모드 완료'); modeBtn.classList.remove('run'); await wait(2600); if(ok()) say('');
+  }
+  modeBtn.addEventListener('click',()=>{ if(modeBtn.classList.contains('run')){cancel();return;} smartMode(); });
+  chips.forEach(c=>c.addEventListener('click',()=>{ cancel(); const k=c.dataset.k;st[k]=!st[k];
+    if(k==='smart'&&st.smart&&!(st.down||st.well||st.curtain)){st.down=true;st.well=true;}
+    if(k==='fan')kick();
+    render();}));
+  br.addEventListener('input',()=>{cancel();render();});tk.addEventListener('input',render);
+  document.getElementById('alloff').addEventListener('click',async()=>{ cancel(); const t=tok;
+    const seq=['fan','curtain','well','down'].filter(k=>st[k]);
+    for(let i=0;i<seq.length;i++){ if(i) await wait(450); if(t!==tok)return; st[seq[i]]=false; if(seq[i]==='fan')kick(); if(i===seq.length-1){st.smart=false;br.value=100;} render(); }
+    if(!seq.length){st.smart=false;br.value=100;render();}
+    if(st.closed){ await wait(seq.length?900:0); if(t!==tok)return; say('커튼을 여는 중'); await curtainMove(false); if(t===tok) say(''); }
+  });
+  render();
+  // 모바일: 조명이 켜진 따뜻한 화면으로 시작
+  if(innerWidth<768){st.well=st.down=st.curtain=true;render();}
+})();
+
+/* 메인 시공사례: 블로그 최신 글 3개 (cases.json → RSS → 관리자 글). 없으면 기본 사진 */
+(async()=>{const el=document.getElementById('bposts');if(!el||!window.GN)return;
+  const C=GN.load().cases||{},esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  const strip=h=>{const d=document.createElement("div");d.innerHTML=h||"";return (d.textContent||"").replace(/\s+/g," ").trim()};
+  const firstImg=h=>{const m=/<img[^>]+src=["']([^"']+)/i.exec(h||"");return m?m[1]:""};
+  const day=s=>{const d=new Date(String(s).replace(" ","T"));return isNaN(d)?String(s||""):d.toISOString().slice(0,10)};
+  let items=[];
+  try{const r=await fetch("cases.json",{cache:"no-cache"});if(r.ok){const j=await r.json();items=j.items||[]}}catch(e){}
+  if(!items.length&&C.rss){try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);const r=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(C.rss),{signal:ctl.signal});const j=await r.json();if(j.status==="ok")items=(j.items||[]).map(x=>({title:x.title,url:x.link,date:day(x.pubDate),img:x.thumbnail||firstImg(x.description)||firstImg(x.content),excerpt:strip(x.description).slice(0,160)}))}catch(e){}}
+  if(!items.length)items=(C.items||[]).filter(p=>p.title);
+  if(!items.length)return;
+  el.innerHTML=items.slice(0,3).map(p=>`<a class="bp" href="${esc(p.url||C.blog)}" target="_blank" rel="noopener"><span class="th">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<img class="ni" src="img/logo-mark.png" alt="">`}</span><span class="bd"><h3>${esc(p.title)}</h3>${p.excerpt?`<p>${esc(p.excerpt)}</p>`:""}${p.date?`<small>${esc(day(p.date))}</small>`:""}</span></a>`).join("");
+  el.hidden=false;document.getElementById('gal').hidden=true;})();
+</script>
+</body>
+</html>
