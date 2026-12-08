@@ -35,7 +35,7 @@ window.GN=(()=>{
     tv3:{img:"img/tv/tv3.jpg",desc:"매립박스와 하단 간접조명, 선반을 조합한 시공입니다. 수평 선반과 은은한 빛으로 정돈된 거실을 연출합니다. 사운드바가 있다면 추천합니다.",spec:["TV 매립박스 제작 및 설치","전기 배선 및 UTP 통신선 포설","TV 벽면 하단 LED 간접조명","하단 선반 구조 제작 및 설치"]}
   };
   const DEFAULT={
-    ver:3,rev:8,
+    ver:3,rev:9,
     products:[
       P("w-sq","무몰딩 사각 우물조명","well-sq",650000),P("w-rd","무몰딩 라운드 우물조명","well-rd",750000),
       P("w-film","목공+필름 심플 우물조명","well-sq",600000),P("w-film-rd","목공+필름 라운드 우물조명","well-rd",850000),P("w-pvc","PVC 한방 라운드 우물조명","well-rd",490000),P("w-kitchen","주방 우물조명 (거실 동일 디자인)","well-sq",500000),P("w-kflat","우물천장 평탄화","well-sq",500000),
@@ -116,7 +116,7 @@ window.GN=(()=>{
   DEFAULT.support={tel:"010-3105-1164",kakao:"https://open.kakao.com/o/sME3cxph",youtube:"https://www.youtube.com/@%EA%B3%B5%EA%B0%84%EB%88%84%EB%A6%AC",hours:"평일·토요일 8:00~20:00",as:"시공 후 1년 무상 점검",intro:"궁금한 점은 카카오톡이 가장 빠릅니다. 자주 묻는 질문도 확인해 보세요.",
     faq:[{q:"셀프 견적 금액이 최종 금액인가요?",a:"예상 금액입니다. 방문 실측 또는 상담을 거쳐 확정됩니다."},{q:"기존 회로를 그대로 쓰나요?",a:"셀프 견적은 기존 회로를 쓰는 기준입니다. 회로 추가가 필요하면 상담 때 안내합니다."},{q:"시공은 며칠 걸리나요?",a:"패키지 기준 보통 하루, 범위가 크면 이틀입니다."},{q:"살면서 시공할 수 있나요?",a:"가능합니다. 다만 먼지가 상당히 발생하여 보양 작업은 필수입니다."},{q:"부가세가 포함된 금액인가요?",a:"모든 금액은 부가세 별도입니다."}]};
   DEFAULT.company={ceo:"지민교",biz:"209-24-65455",extra:"TEAM.NEO 833-11-02796 / 경기-07224",addr:"경기도 화성시 동탄구 동탄영천로 131 코너원스마트타워 706호",hours:"평일 8:00~20:00"};
-  DEFAULT.showroom={addr:"서울시 ○○구 ○○로 00, 1층",map:"",hours:"평일 10:00~18:00 · 토요일 예약제",parking:"주차 가능",note:"쇼룸은 예약제로 운영됩니다. 시공 전에 조명 색온도와 배치, 스위치를 직접 켜 보고 1:1로 상담받아 보세요."};
+  DEFAULT.showroom={addr:"경기도 화성시 동탄구 동탄영천로 131 코너원스마트타워 706호",map:"https://naver.me/52cMduFg",hours:"평일 10:00~18:00 · 토요일 예약제",parking:"주차 가능",note:"쇼룸은 예약제로 운영됩니다. 시공 전에 조명 색온도와 배치, 스위치를 직접 켜 보고 1:1로 상담받아 보세요."};
   DEFAULT.eventIntro="공간누리에서 진행 중인 이벤트입니다. 참여하고 혜택도 받아 가세요.";
   DEFAULT.events=[
     {id:"ev1",on:true,icon:"bouquet",title:"시공 후기 이벤트",period:"상시",img:"",sum:"시공 후 블로그나 카페에 후기를 남겨 주시면 감사 선물을 드립니다.",body:"참여 방법\n1. 시공 후 사진과 함께 후기를 작성해 주세요.\n2. 후기 주소를 카카오톡 채널로 보내 주세요.\n3. 확인 후 선물을 보내 드립니다.\n\n※ 이벤트 내용은 예시입니다. 관리자 화면에서 바꿔 주세요."},
@@ -160,6 +160,7 @@ window.GN=(()=>{
       if(!ps.some(p=>p.id==="w-kflat"))ps.push(clone(DEFAULT.products.find(p=>p.id==="w-kflat")));
       (v.placements||[]).forEach(pl=>{if(pl.id==="k-well")pl.only=["w-kitchen","w-kflat"]});
       v.options=(v.options||[]).filter(o=>o.id!=="kflat")}
+    if(!(v.rev>=9)){v.rev=9;const r=v.showroom;if(r){if(!r.addr||/○○/.test(r.addr))r.addr=DEFAULT.showroom.addr;if(!r.map)r.map=DEFAULT.showroom.map}}
     ["tiers","support","company","showroom","eventIntro","events","cases"].forEach(k=>{if(v[k]==null)v[k]=clone(DEFAULT[k])});
     v.support=Object.assign(clone(DEFAULT.support),v.support);v.showroom=Object.assign(clone(DEFAULT.showroom),v.showroom);v.company=Object.assign(clone(DEFAULT.company),v.company);v.cases=Object.assign(clone(DEFAULT.cases),v.cases);
     v.packages.forEach((k,i)=>{if(!k.img){const d=DEFAULT.packages.find(x=>x.id===k.id);k.img=d?d.img:IMGS[i%IMGS.length]}});return v};
