@@ -343,7 +343,7 @@
   if(!items.length&&C.rss){try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);const r=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(C.rss),{signal:ctl.signal});const j=await r.json();if(j.status==="ok")items=(j.items||[]).map(x=>({title:x.title,url:x.link,date:day(x.pubDate),img:x.thumbnail||firstImg(x.description)||firstImg(x.content),excerpt:strip(x.description).slice(0,160)}))}catch(e){}}
   if(!items.length)items=(C.items||[]).filter(p=>p.title);
   if(!items.length)return;
-  el.innerHTML=items.slice(0,3).map(p=>`<a class="bp" href="${esc(p.url||C.blog)}" target="_blank" rel="noopener"><span class="th">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<img class="ni" src="img/logo-mark.png" alt="">`}</span><span class="bd"><h3>${esc(p.title)}</h3>${p.excerpt?`<p>${esc(p.excerpt)}</p>`:""}${p.date?`<small>${esc(day(p.date))}</small>`:""}</span></a>`).join("");
+  el.innerHTML=items.slice(0,3).map(p=>`<a class="bp" href="${esc(p.url||C.blog)}" target="_blank" rel="noopener"><span class="th">${p.img?`<img src="${esc(p.big||p.img)}" data-alt="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.onerror=null;this.className='ni';this.src='img/logo-mark.png'}">`:`<img class="ni" src="img/logo-mark.png" alt="">`}</span><span class="bd"><h3>${esc(p.title)}</h3>${p.excerpt?`<p>${esc(p.excerpt)}</p>`:""}${p.date?`<small>${esc(day(p.date))}</small>`:""}</span></a>`).join("");
   el.hidden=false;document.getElementById('gal').hidden=true;})();
 </script>
 </body>
