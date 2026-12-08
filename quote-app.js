@@ -42,7 +42,7 @@
   /* 계산 */
   const nameOf=a=>{const c=a.p.unit==="개"?` ${a.qty}개`:"";return (a.pl.cat?a.p.name:GN.labelOf(a.pl,a.p))+c};
   const swFor=rm=>switches.filter(s=>!s.rooms||!s.rooms.length||s.rooms.includes(rm));
-  const sg=n=>(n<0?"−":"+")+won(Math.abs(n)),optName=(o,rm)=>(o.names&&o.names[rm])||o.name,noP=o=>!!pkg&&!!o.noPkg,upOf=id=>{const p=P();return id&&id.startsWith("pkg:")&&p&&(p.swUp||[]).find(u=>"pkg:"+u.id===id)};
+  const sg=n=>(n<0?"−":"+")+won(Math.abs(n)),optName=(o,rm)=>(o.names&&o.names[rm])||o.name,noP=o=>!!pkg&&!!o.noPkg,rmOk=(o,rm)=>!o.rooms||!o.rooms.length||o.rooms.includes(rm),upOf=id=>{const p=P();return id&&id.startsWith("pkg:")&&p&&(p.swUp||[]).find(u=>"pkg:"+u.id===id)};
   const optOk=o=>o.when==="pkg"?(!!pkg&&(!o.pkgs||!o.pkgs.length||o.pkgs.includes(pkg))):true;
   const calc=()=>{const A=active(),inc=[],add=[],cats={},incCats={},dIdx={};
     A.forEach(a=>{const c=CAT[a.p.icon];cats[c]=(cats[c]||0)+1;
@@ -55,7 +55,7 @@
       if(!cats[o.when]||noP(o))return;
       if(o.auto){const n=o.when==="fan"?cats.fan:1,ni=o.when==="fan"?(incCats.fan||0):0;
         if(ni)incOpts.push({n:o.name+(ni>1?` ${ni}곳`:""),amt:o.price*ni});if(n-ni>0)opts.push({n:o.name+(n-ni>1?` ${n-ni}곳`:""),amt:o.price*(n-ni)})}
-      else rooms.forEach(r=>{if(opt.has(r.id+"|"+o.id)&&A.some(a=>a.pl.room===r.id&&CAT[a.p.icon]===o.when))opts.push({room:r.id,n:optName(o,r.id),amt:o.price})})});
+      else rooms.forEach(r=>{if(rmOk(o,r.id)&&opt.has(r.id+"|"+o.id)&&A.some(a=>a.pl.room===r.id&&CAT[a.p.icon]===o.when))opts.push({room:r.id,n:optName(o,r.id),amt:o.price})})});
     const sws=[];Object.entries(sw).forEach(([rm,id])=>{if(pkg&&rm==="living"){const u=upOf(id);if(u)sws.push({room:rm,n:"거실 스위치 변경 · "+u.name,amt:u.price||0});return}const s=switches.find(x=>x.id===id);if(s&&swFor(rm).includes(s))sws.push({room:rm,n:s.name,amt:s.price||0,ask:s.price==null})});
     opts.push(...sws);
     const p=P(),total=(p?p.price:0)+add.reduce((a,l)=>a+l.amt,0)+opts.reduce((a,l)=>a+l.amt,0);
@@ -125,7 +125,7 @@
         else h+=chk("data-on",pl.id,on.has(pl.id),nm,priceTxt(p,q))});
       h+=`</div></div>`;
       /* 우물 옵션: 우물조명 바로 아래, 작게 펼치기 */
-      if(mineA.length){const os=cfg.options.filter(o=>o.when===c&&!o.auto&&!noP(o)),key2=cur+"|"+c,n=os.filter(o=>opt.has(cur+"|"+o.id)).length,wo=wopen.has(key2);
+      if(mineA.length){const os=cfg.options.filter(o=>o.when===c&&!o.auto&&!noP(o)&&rmOk(o,cur)),key2=cur+"|"+c,n=os.filter(o=>opt.has(cur+"|"+o.id)).length,wo=wopen.has(key2);
         if(os.length)h+=`<div class="wopt"><button type="button" data-wtog="${key2}" aria-expanded="${wo}">${c==="well"?r.n.split("·")[0]+" 우물":CATN[c]} 옵션${n?` ${n}개 선택`:""}<i class="chev" aria-hidden="true"></i></button>${wo?`<div class="ol">${os.map(o=>chk("data-o",cur+"|"+o.id,opt.has(cur+"|"+o.id),esc(optName(o,cur)),sg(o.price))).join("")}</div>`:""}</div>`}};
     CATORDER.filter(c=>c!=="tv").forEach(catBlock);
     /* 스위치: 공간마다 */
