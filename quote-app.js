@@ -144,7 +144,7 @@
     if(sl.length&&list.some(pl=>!["bar"].includes(catOf(pl)))){const key=cur+":sw",isOpen=open===key,lockLiving=pkg&&cur==="living",pp=P(),ups=lockLiving&&pp&&pp.swUp&&pp.swUp.length?pp.swUp:null,up=ups&&upOf(sw.living),s=switches.find(x=>x.id===sw[cur]);
       h+=`<div class="it"><button type="button" class="rh" data-acc="${key}" aria-expanded="${isOpen}"><span class="rn">스위치</span><span class="rv${lockLiving||s?" on":""}">${up?esc(up.name)+" (변경)":lockLiving?`<span class="pk-in">패키지</span> 포함`:s?esc(s.name):"선택 안 함"}</span><i class="chev" aria-hidden="true"></i></button><div class="rb"${isOpen?"":" hidden"}>`;
       if(ups)h+=chk("data-sw","living|",!up,esc(pp.sw||"패키지 스위치"),"패키지 포함",true)+ups.map(u=>chk("data-sw","living|pkg:"+u.id,up===u,esc(u.name)+" 변경",sg(u.price||0),true)).join("")+`<p class="left">패키지에 포함된 스위치 대신 다른 스위치로 바꿀 수 있어요.</p>`;
-      else if(lockLiving)h+=`<div class="ch lock"><span class="mk"></span><span class="nm">${esc(P().note||"패키지 스위치")}</span><span class="pr">패키지 포함</span></div><p class="left">거실 스위치 변경은 위쪽 패키지 옵션에서 고를 수 있어요.</p>`;
+      else if(lockLiving)h+=`<div class="ch lock"><span class="mk"></span><span class="nm">${esc(P().sw||"거실 스위치 회로 연결")}</span><span class="pr">패키지 포함</span></div><p class="left">거실 스위치 변경은 위쪽 패키지 옵션에서 고를 수 있어요.</p>`;
       else h+=chk("data-sw",cur+"|",!s,"선택 안 함",undefined,true)+sl.map(x=>chk("data-sw",cur+"|"+x.id,sw[cur]===x.id,esc(x.name),x.price==null?"상담":won(x.price),true)).join("");
       h+=`</div></div>`}
     catBlock("tv");
@@ -173,7 +173,7 @@
   document.getElementById("wpick").addEventListener("click",e=>{if(!e.target.closest("#rewall"))return;wall=null;renderPlanQ();scrollTo({top:0})});
   /* 도면 아래: 고른 패키지 사진과 구성 */
   const renderInfo=k=>{const el=document.getElementById("pinfo"),p=P(),tv=k.A.find(a=>a.p.icon==="tv");let h="";
-    if(p)h+=`<div class="box pcard">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)} 시공 사진" loading="lazy">`:""}<div><h3>${esc(p.code||p.id)} 패키지 구성<small>${esc(p.name.replace(/^[A-Z0-9]+\.\s*/,""))} · ${won(p.price)}</small></h3><span class="bar"></span><ul>${GN.pkgList(cfg,p).map(t=>`<li>${esc(t)}</li>`).join("")}${p.note&&!(()=>{const L=GN.pkgList(cfg,p).join(",");return p.note.split(/,\s*/).every(x=>L.includes(x.trim()))})()?`<li>${esc(p.note)}</li>`:""}</ul></div></div>`;
+    if(p)h+=`<div class="box pcard">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)} 시공 사진" loading="lazy">`:""}<div><h3>${esc(p.code||p.id)} 패키지 구성<small>${esc(p.name.replace(/^[A-Z0-9]+\.\s*/,""))} · ${won(p.price)}</small></h3><span class="bar"></span>${p.note?`<p class="ds">${esc(p.note)}</p>`:""}<ul>${GN.pkgList(cfg,p).map(t=>`<li>${esc(t)}</li>`).join("")}${p.sw?`<li>${esc(p.sw)} 포함</li>`:""}</ul></div></div>`;
     if(tv)h+=`<div class="box pcard tv">${tv.p.img?`<img src="${esc(tv.p.img)}" alt="${esc(tv.p.name)} 사진" loading="lazy">`:""}<div><h3>${esc(tv.p.name)}<small>${R[tv.pl.room].n} · ${tv.inc?"패키지 포함":won(unitOf(tv.p))}</small></h3><span class="bar"></span>${tv.p.desc?`<p class="ds">${esc(tv.p.desc)}</p>`:""}${tv.p.spec&&tv.p.spec.length?`<ul>${tv.p.spec.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div></div>`;
     el.innerHTML=h;el.hidden=!h};
   /* 관리자 화면에서 바꾸는 문구 */

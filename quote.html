@@ -63,11 +63,11 @@
 .pk input{position:absolute;opacity:0;pointer-events:none}
 .pk img,.pk .noimg{aspect-ratio:16/10;object-fit:cover;width:100%;background:var(--soft)}
 .pk .noimg{display:grid;place-items:center;color:var(--muted);font-size:13px}
-.pk .bd{padding:14px 16px 16px;display:grid;gap:2px}
+.pk .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .pk .nm{font-size:16px;font-weight:700}
 .pk .nm i{font-style:normal;color:var(--gold);margin-right:6px}
-.pk small{font-size:13px;color:var(--muted);line-height:1.45}
-.pk .pr{font-size:17px;font-weight:800;margin-top:6px}
+.pk small{font-size:13px;color:var(--muted);line-height:1.45;white-space:pre-line;word-break:keep-all}
+.pk .pr{font-size:17px;font-weight:800;margin-top:auto;padding-top:10px}
 .pk label::after{content:"";position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:rgb(255 255 255/.9);border:1.5px solid var(--line-2)}
 .pk label:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
 .pk label:has(input:checked)::after{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 12.5 3.2 3L17 9' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E") center/18px no-repeat;border-color:var(--ink)}
@@ -98,7 +98,7 @@
 @media(min-width:640px){.pcard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .pcard img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
 .pcard.tv img{aspect-ratio:3/2}
-.pinfo .ds{font-size:14px;color:var(--ink-2);line-height:1.7;margin-bottom:8px}
+.pinfo .ds{font-size:14px;color:var(--ink-2);line-height:1.7;margin-bottom:8px;white-space:pre-line;word-break:keep-all}
 .pk .noimg.logo{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;background:linear-gradient(160deg,#faf7f0,#efe7d8)}
 .pk .noimg.logo img{width:auto;height:44%;aspect-ratio:auto;object-fit:contain;background:none}
 .pk .noimg.logo b{font-size:15px;letter-spacing:.02em;color:var(--gold-2)}
@@ -254,7 +254,7 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
 <dialog id="dlg"><h3 id="dt">알림</h3><p id="dm"></p><button type="button" id="dok">확인</button></dialog>
 <script src="site-config.js"></script>
 <script src="site.js"></script>
-<script src="quote-core.js?v=1215i"></script>
-<script src="quote-app.js?v=1215i"></script>
+<script src="quote-core.js?v=1215j"></script>
+<script src="quote-app.js?v=1215j"></script>
 </body>
 </html>
