@@ -35,7 +35,7 @@ window.GN=(()=>{
     tv3:{img:"img/tv/tv3.jpg",desc:"매립박스와 하단 간접조명, 선반을 조합한 시공입니다. 수평 선반과 은은한 빛으로 정돈된 거실을 연출합니다. 사운드바가 있다면 추천합니다.",spec:["TV 매립박스 제작 및 설치","전기 배선 및 UTP 통신선 포설","TV 벽면 하단 LED 간접조명","하단 선반 구조 제작 및 설치"]}
   };
   const DEFAULT={
-    ver:3,rev:10,
+    ver:3,rev:11,
     products:[
       P("w-sq","무몰딩 사각 우물조명","well-sq",650000),P("w-rd","무몰딩 라운드 우물조명","well-rd",750000),
       P("w-film","목공+필름 심플 우물조명","well-sq",600000),P("w-film-rd","목공+필름 라운드 우물조명","well-rd",850000),P("w-pvc","PVC 한방 라운드 우물조명","well-rd",490000),P("w-kitchen","주방 우물조명 (거실 동일 디자인)","well-sq",500000),P("w-kflat","우물천장 평탄화","well-sq",500000),
@@ -76,10 +76,14 @@ window.GN=(()=>{
     ],
     /* 패키지 구성: 배치 id, 고객 선택형 배치는 "배치id@제품id" */
     packages:[
-      {id:"A",img:"img/pkg/a2.jpg",name:"A. 다운라이트 가성비",price:420000,note:"거실 다운라이트 18구, 거실 스위치 회로 연결 포함",wall:"none",fanProd:"f-prime",fanAdd:380000,inc:["pA-wide","pA-spot"]},
-      {id:"B",img:"img/pkg/b2.jpg",wall:"none",fanProd:"f-prime",fanAdd:380000,name:"B. 목공+필름 우물조명",price:1150000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-film","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]},
-      {id:"C",img:"img/pkg/c2.jpg",wall:"full",fanProd:"f-prime",fanAdd:380000,name:"C. 무몰딩 사각 우물조명",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-sq","l-multi-out","l-cove","h-shoe","ba1","ba2","p-hspot"]},
-      {id:"D",img:"img/pkg/d2.jpg",wall:"full",fanProd:"f-prime",fanAdd:380000,name:"D. 무몰딩 라운드 우물조명",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-rd","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]}
+      {id:"A",img:"img/pkg/a2.jpg",name:"A. 다운라이트 가성비",price:420000,note:"거실 다운라이트 18구, 거실 스위치 회로 연결 포함",wall:"none",inc:["pA-wide","pA-spot"]},
+      {id:"B",img:"img/pkg/b2.jpg",wall:"none",name:"B. 목공+필름 우물조명",price:1150000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-film","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]},
+      {id:"AF",code:"A",img:"img/pkg/a2.jpg",name:"A. 다운라이트 가성비 + 실링팬",price:800000,note:"거실 다운라이트 18구, 거실 스위치 회로 연결 포함, 실링팬(로슬러 프라임3)·천장 보강 포함",wall:"none",inc:["l-fan@f-prime","pA-wide","pA-spot"]},
+      {id:"BF",code:"B",img:"img/pkg/b2.jpg",wall:"none",name:"B. 목공+필름 우물조명 + 실링팬",price:1530000,note:"6구 터치 무선 스위치 포함, 실링팬(로슬러 프라임3)·천장 보강 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-fan@f-prime","l-well@w-film","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]},
+      {id:"C",img:"img/pkg/c2.jpg",wall:"full",name:"C. 무몰딩 사각 우물조명",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-sq","l-multi-out","l-cove","h-shoe","ba1","ba2","p-hspot"]},
+      {id:"D",img:"img/pkg/d2.jpg",wall:"full",name:"D. 무몰딩 라운드 우물조명",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-rd","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]},
+      {id:"CF",code:"C",img:"img/pkg/c2.jpg",wall:"full",name:"C. 무몰딩 사각 우물조명 + 실링팬",price:1680000,note:"6구 터치 무선 스위치 포함, 실링팬(로슬러 프라임3)·천장 보강 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-fan@f-prime","l-well@w-sq","l-multi-out","l-cove","h-shoe","ba1","ba2","p-hspot"]},
+      {id:"DF",code:"D",img:"img/pkg/d2.jpg",wall:"full",name:"D. 무몰딩 라운드 우물조명 + 실링팬",price:1680000,note:"6구 터치 무선 스위치 포함, 실링팬(로슬러 프라임3)·천장 보강 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-fan@f-prime","l-well@w-rd","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]}
     ],
     /* when: 그 종류를 골랐을 때 / "pkg": 패키지를 골랐을 때 (pkgs에 적힌 패키지만, 비우면 전부) */
     options:[
@@ -89,10 +93,10 @@ window.GN=(()=>{
       {id:"shrink",name:"우물 사이즈 축소",price:300000,when:"well",auto:false,rooms:["living"],names:{living:"우물 사이즈 축소 / ㄷ자"}},
       {id:"flat",name:"우물천장 평탄화",price:550000,when:"well",auto:false,rooms:["living"],noPkg:true},
       {id:"boost",name:"실링팬 고강도 보강 설치",price:100000,when:"fan",auto:true},
-      {id:"ks",name:"유선스위치 변경 (KS) · 거실 적용",price:100000,when:"pkg",auto:false,pkgs:["A"]},
-      {id:"b-silk",name:"우물천장 안쪽 도배 (실크)",price:300000,when:"pkg",auto:false,pkgs:["B"],note:"광폭 우물천장은 현장 확인 후 추가 비용이 발생할 수 있습니다."},
-      {id:"c-rd",name:"우물조명 라운드 변경",price:50000,when:"pkg",auto:false,pkgs:["C"]},
-      {id:"d-sq",name:"우물조명 사각 변경",price:-50000,when:"pkg",auto:false,pkgs:["D"]},
+      {id:"ks",name:"유선스위치 변경 (KS) · 거실 적용",price:100000,when:"pkg",auto:false,pkgs:["A","AF"]},
+      {id:"b-silk",name:"우물천장 안쪽 도배 (실크)",price:300000,when:"pkg",auto:false,pkgs:["B","BF"],note:"광폭 우물천장은 현장 확인 후 추가 비용이 발생할 수 있습니다."},
+      {id:"c-rd",name:"우물조명 라운드 변경",price:50000,when:"pkg",auto:false,pkgs:["C","CF"]},
+      {id:"d-sq",name:"우물조명 사각 변경",price:-50000,when:"pkg",auto:false,pkgs:["D","DF"]},
       {id:"tvfilm",name:"필름 마감형 디자인 변경",price:200000,when:"tv",auto:false}
     ],
     /* 다운라이트 구간 단가: 그 공간에서 upto개까지는 제품 단가, 그 다음부터 개당 over원 */
@@ -100,9 +104,8 @@ window.GN=(()=>{
     /* 고객 화면 문구 (관리자 화면의 문구 탭에서 바꿈) */
     texts:{
       quoteTitle:"우리 집 조명, 3분 셀프 견적",
-      quoteIntro:"인테리어 계획에 맞춰 아래 항목을 차례로 골라 주세요. 실링팬 설치 여부와 도배 계획에 맞는 패키지를 보여 드리고, 예상 금액을 바로 계산해 드립니다.",
-      fanQ:"실링팬을 설치하실 건가요?",fanY:"실링팬 설치 원함",fanYd:"패키지에 실링팬(로슬러 프라임3)과 천장 보강 설치를 함께 넣어요.",fanN:"실링팬 설치 안 함",fanNd:"실링팬 없이 조명만 시공해요.",
-      wallQ:"천장 도배 계획이 있나요?",wallN:"도배 안 함",wallNd:"지금 천장은 그대로 두고 조명만 시공해요. (A·B 패키지)",wallF:"전체 도배 예정",wallFd:"인테리어하면서 천장 도배를 새로 해요. (무몰딩 C·D 패키지)",
+      quoteIntro:"인테리어 계획에 맞춰 먼저 천장 도배 여부를 골라 주세요. 계획에 맞는 조명 패키지를 보여 드리고, 예상 금액을 바로 계산해 드립니다.",
+      wallQ:"천장 도배 계획이 있나요?",wallN:"도배 안 함",wallNd:"지금 천장은 그대로 두고 조명만 시공해요.",wallNe:"도배 없이 시공하는 패키지 보기",wallF:"전체 도배 예정",wallFd:"인테리어하면서 천장 도배를 새로 해요. 무몰딩 우물조명도 고를 수 있어요.",wallFe:"도배와 함께 시공하는 패키지 보기",
       wellRule:"※ 우물조명 제작 기준(패키지·셀프 견적 공통): 우물천장 네 면 길이의 합 13m 이하, 우물 깊이 8cm 이상. 기준을 넘으면 현장 확인 후 금액이 달라질 수 있어요.",
       planNote:"예시 도면입니다. 공간별 견적은 기존 회로를 그대로 사용하는 기준입니다. 예상 금액이며, 방문 실측 또는 상담을 거쳐 확정됩니다. 모든 금액은 부가세 별도입니다."
     },
@@ -170,6 +173,12 @@ window.GN=(()=>{
         if(k.wall==null)k.wall=W[k.id];if(k.fanProd==null){k.fanProd=d.fanProd;k.fanAdd=d.fanAdd}
         if(k.img==="img/pkg/"+k.id.toLowerCase()+".jpg")k.img=d.img;
         if(k.id==="A"){k.inc=(k.inc||[]).filter(x=>!/^l-fan@/.test(x));if(k.price===1100000)k.price=d.price;if(k.name==="A. 실링팬+도배 가성비")k.name=d.name;if(/도배 포함/.test(k.note||""))k.note=d.note}})}
+    if(!(v.rev>=11)){v.rev=11;const ps=v.packages||(v.packages=[]);ps.forEach(k=>{delete k.fanProd;delete k.fanAdd});
+      ["AF","BF","CF","DF"].forEach(id=>{if(ps.some(k=>k.id===id))return;const b=ps.find(k=>k.id===id[0]),d=DEFAULT.packages.find(k=>k.id===id);if(!d)return;
+        const n=clone(b||d);Object.assign(n,{id,code:id[0],name:(b?b.name:d.name.replace(/ \+ 실링팬$/,""))+" + 실링팬",price:(b?b.price:d.price-380000)+380000,inc:["l-fan@f-prime"].concat((b||d).inc.filter(x=>!/^l-fan@/.test(x))),note:(b?b.note:"")?b.note+", 실링팬(로슬러 프라임3)·천장 보강 포함":d.note});if(b&&b.img)n.img=b.img;ps.push(n)});
+      const ORD=["A","B","AF","BF","C","D","CF","DF"];ps.sort((x,y)=>{const a=ORD.indexOf(x.id),b=ORD.indexOf(y.id);return (a<0?99:a)-(b<0?99:b)});
+      (v.options||[]).forEach(o=>{if(o.when==="pkg"&&o.pkgs&&o.pkgs.length)["A","B","C","D"].forEach(b=>{if(o.pkgs.includes(b)&&!o.pkgs.includes(b+"F"))o.pkgs.push(b+"F")})});
+      const t=v.texts||{};if(/실링팬 설치 여부와/.test(t.quoteIntro||""))t.quoteIntro=DEFAULT.texts.quoteIntro;if(/\(A·B 패키지\)/.test(t.wallNd||""))t.wallNd=DEFAULT.texts.wallNd;if(/\(무몰딩 C·D 패키지\)/.test(t.wallFd||""))t.wallFd=DEFAULT.texts.wallFd}
     ["tiers","support","company","showroom","eventIntro","events","cases"].forEach(k=>{if(v[k]==null)v[k]=clone(DEFAULT[k])});
     v.support=Object.assign(clone(DEFAULT.support),v.support);v.showroom=Object.assign(clone(DEFAULT.showroom),v.showroom);v.company=Object.assign(clone(DEFAULT.company),v.company);v.cases=Object.assign(clone(DEFAULT.cases),v.cases);
     v.packages.forEach((k,i)=>{if(!k.img){const d=DEFAULT.packages.find(x=>x.id===k.id);k.img=d?d.img:IMGS[i%IMGS.length]}});return v};
