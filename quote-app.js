@@ -177,7 +177,7 @@
     if(tv)h+=`<div class="box pcard tv">${tv.p.img?`<img src="${esc(tv.p.img)}" alt="${esc(tv.p.name)} 사진" loading="lazy">`:""}<div><h3>${esc(tv.p.name)}<small>${R[tv.pl.room].n} · ${tv.inc?"패키지 포함":won(unitOf(tv.p))}</small></h3><span class="bar"></span>${tv.p.desc?`<p class="ds">${esc(tv.p.desc)}</p>`:""}${tv.p.spec&&tv.p.spec.length?`<ul>${tv.p.spec.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div></div>`;
     el.innerHTML=h;el.hidden=!h};
   /* 관리자 화면에서 바꾸는 문구 */
-  const T=cfg.texts||{};document.getElementById("qtitle").textContent=T.quoteTitle||"";document.getElementById("qintro").textContent=T.quoteIntro||"";document.getElementById("pnote").textContent=T.planNote||"";
+  const T=cfg.texts||{};document.getElementById("qtitle").textContent=T.quoteTitle||"";document.getElementById("qintro").textContent=T.quoteIntro||"";document.getElementById("pnote").textContent=T.planNote||"";document.getElementById("pkrule").textContent=T.pkRule||"";
   const all=()=>{const k=calc();renderPlan(k);renderExtra();renderChips(k);renderPanel(k);renderEst(k);renderInfo(k);const n=k.add.length+k.opts.length+(k.p?1:0);prefetch();document.getElementById("scount").textContent=`예상 견적 · ${n}개 항목`;save()};
 
   /* 팝업 */
@@ -210,7 +210,7 @@
   document.getElementById("copy").addEventListener("click",async()=>{if(!guard())return;const k=calc(),rn=l=>l.room?`${R[l.room].n} / `:"";
     const t=["[공간누리 셀프 견적]",...(k.p?[`■ 패키지: ${k.p.name} ${won(k.p.price)}`]:[]),
       ...(k.add.length?[k.p?"■ 추가 품목":"■ 품목",...k.add.map(l=>`- ${rn(l)}${l.n}: ${won(l.amt)}`)]:[]),
-      ...(k.opts.length?["■ 옵션",...k.opts.map(l=>`- ${l.n}: ${l.ask?"상담 후 결정":won(l.amt)}`)]:[]),`합계(부가세 별도): ${won(k.total)}`].join("\n");
+      ...(k.opts.length?["■ 옵션",...k.opts.map(l=>`- ${l.n}: ${l.ask?"상담 후 결정":won(l.amt)}`)]:[]),`합계(부가세 별도): ${won(k.total)}`,...(k.p&&T.pkRule?[T.pkRule]:[])].join("\n");
     try{await navigator.clipboard.writeText(t);msg.textContent="견적서를 복사했습니다."}catch(e){msg.textContent="복사가 막혀 있습니다. 화면의 견적 목록을 캡처해 보내 주세요."}});
 
   /* 보내기 전에 꼭 골라야 하는 것 */
@@ -229,7 +229,7 @@
     if(k.add.length){lines.push(["h",k.p?"추가 품목":"품목"]);k.add.forEach(l=>lines.push(["n",l.n+rn(l),won(l.amt)]))}
     if(k.opts.length){lines.push(["h","옵션 · 스위치"]);k.opts.forEach(l=>lines.push(["n",l.n+rn(l),l.ask?"상담 후 결정":won(l.amt)]))}
     if(!lines.length)lines.push(["s","고른 항목이 없습니다",""]);
-    const ph=Math.round((W-pad*2)*GN.PLAN.h/GN.PLAN.w),lh={h:46,b:40,n:38,s:32},H=pad+70+ph+30+lines.reduce((a,l)=>a+lh[l[0]],0)+150;
+    const ph=Math.round((W-pad*2)*GN.PLAN.h/GN.PLAN.w),lh={h:46,b:40,n:38,s:32},H=pad+70+ph+30+lines.reduce((a,l)=>a+lh[l[0]],0)+178;
     const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
     g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#0f6e7c";g.fillRect(0,0,W,10);
     g.fillStyle="#18222a";g.font=`800 38px ${F}`;g.fillText("공간누리 셀프 견적",pad,pad+40);
@@ -241,7 +241,7 @@
       g.textAlign="right";g.fillStyle=b==="포함"?"#b7700a":t==="s"?"#74818a":"#18222a";g.fillText(b,W-pad,y-12);g.textAlign="left"});
     y+=24;g.fillStyle="#18222a";g.fillRect(pad,y,W-pad*2,3);y+=56;
     g.font=`600 24px ${F}`;g.fillText("합계 (부가세 별도)",pad,y);g.font=`800 40px ${F}`;g.textAlign="right";g.fillText(won(k.total),W-pad,y+4);g.textAlign="left";
-    g.fillStyle="#74818a";g.font=`500 17px ${F}`;g.fillText("예시 도면 기준 예상 금액이며, 방문 실측 또는 상담을 거쳐 확정됩니다. 기존 회로 사용 기준.",pad,y+50);
+    g.fillStyle="#74818a";g.font=`500 17px ${F}`;g.fillText("예시 도면 기준 예상 금액이며, 방문 실측 또는 상담을 거쳐 확정됩니다. 기존 회로 사용 기준.",pad,y+50);if(k.p&&T.pkRule)g.fillText(T.pkRule,pad,y+78);
     return await new Promise(r=>c.toBlob(r,"image/png"))};
   const fileName=()=>`gongganuri-quote-${new Date().toISOString().slice(0,10)}.png`;
   let planData=null,imgCache=null,imgKey="",imgJob=null,preT=0;
