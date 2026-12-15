@@ -174,9 +174,12 @@
     renderPlanQ();renderPk();open=null;all();scrollTo({top:0})});
   document.getElementById("wpick").addEventListener("click",e=>{if(!e.target.closest("#rewall"))return;wall=null;renderPlanQ();scrollTo({top:0})});
   /* 도면 아래: 고른 패키지 사진과 구성 */
+  const fanList=k=>{const m=new Map();k.A.filter(a=>a.p.icon==="fan").forEach(a=>{const e=m.get(a.p.id)||{p:a.p,rooms:[],n:0};e.rooms.push(a.pl.room);e.n++;m.set(a.p.id,e)});return [...m.values()]};
   const renderInfo=k=>{const el=document.getElementById("pinfo"),p=P(),tv=k.A.find(a=>a.p.icon==="tv");let h="";
     if(p)h+=`<div class="box pcard">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)} 시공 사진" loading="lazy">`:""}<div><h3>${esc(p.code||p.id)} 패키지 구성<small>${esc(p.name.replace(/^[A-Z0-9]+\.\s*/,""))} · ${won(p.price)}</small></h3><span class="bar"></span><ul>${GN.pkgList(cfg,p).map(t=>`<li>${esc(t)}</li>`).join("")}${p.sw?`<li>${esc(p.sw)}${/사용|포함/.test(p.sw)?"":" 포함"}</li>`:""}</ul></div></div>`;
     if(tv)h+=`<div class="box pcard tv">${tv.p.img?`<img src="${esc(tv.p.img)}" alt="${esc(tv.p.name)} 사진" loading="lazy">`:""}<div><h3>${esc(tv.p.name)}<small>${R[tv.pl.room].n} · ${tv.inc?"패키지 포함":won(unitOf(tv.p))}</small></h3><span class="bar"></span>${tv.p.desc?`<p class="ds">${esc(tv.p.desc)}</p>`:""}${tv.p.spec&&tv.p.spec.length?`<ul>${tv.p.spec.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div></div>`;
+    const fans=fanList(k);
+    if(fans.length)h+=`<div class="box fancard"><h3>선택한 실링팬</h3><span class="bar"></span><div class="fgrid">${fans.map(f=>`<figure>${f.p.img?`<img src="${esc(f.p.img)}" alt="${esc(f.p.name)} 사진" loading="lazy">`:`<span class="noimg">${f.p.price?"사진 준비 중":"고객 준비"}</span>`}<figcaption><b>${esc(f.p.name)}</b><small>${f.rooms.map(r=>R[r].n).join("·")} · ${f.p.price?won(unitOf(f.p))+(f.n>1?` × ${f.n}`:""):"제품 별도"}</small></figcaption></figure>`).join("")}</div></div>`;
     el.innerHTML=h;el.hidden=!h};
   /* 관리자 화면에서 바꾸는 문구 */
   const T=cfg.texts||{};document.getElementById("qtitle").textContent=T.quoteTitle||"";document.getElementById("qintro").textContent=T.quoteIntro||"";document.getElementById("pnote").textContent=T.planNote||"";
@@ -228,17 +231,29 @@
     const planSrc=planData||(planData=await dataUrl(GN.PLAN.src));
     const svgStr=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${GN.viewBox}" width="${GN.PLAN.w}" height="${GN.PLAN.h}"><style>.pill rect{fill:#fff;stroke:#cfd7dd}.pn{font:700 22px ${F};fill:#18222a}.ps{font:600 16px ${F};fill:#46535c}.hit{fill:none}</style>${GN.defs}<image href="${planSrc}" x="${GN.PLAN.x}" y="${GN.PLAN.y}" width="${GN.PLAN.w}" height="${GN.PLAN.h}"/>${rooms.map(r=>drawRoom(r,k,true)).join("")}</svg>`;
     const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("svg"));i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgStr)});
+    const ld=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+    const pics=[];if(k.p&&k.p.img)pics.push({src:k.p.img,cap:`${k.p.code||k.p.id} 패키지 · ${k.p.name.replace(/^[A-Z0-9]+\.\s*/,"")}`});
+    fanList(k).filter(f=>f.p.img).forEach(f=>pics.push({src:f.p.img,cap:`실링팬 · ${f.p.name}`}));
+    const ph2=(await Promise.all(pics.slice(0,3).map(x=>ld(x.src).then(i=>Object.assign(x,{i})).catch(()=>null)))).filter(Boolean),PH=ph2.length?(ph2.length===1?Math.round((W-pad*2)*.56):420):0;
     const lines=[];const rn=l=>l.room?` (${R[l.room].n})`:"";
     if(k.p){lines.push(["h","패키지"]);lines.push(["b",k.p.name,won(k.p.price)])}
     if(k.add.length){lines.push(["h",k.p?"추가 품목":"품목"]);k.add.forEach(l=>lines.push(["n",l.n+rn(l),won(l.amt)]))}
     if(k.opts.length){lines.push(["h","옵션 · 스위치"]);k.opts.forEach(l=>lines.push(["n",l.n+rn(l),l.ask?"상담 후 결정":won(l.amt)]))}
     if(!lines.length)lines.push(["s","고른 항목이 없습니다",""]);
-    const ph=Math.round((W-pad*2)*GN.PLAN.h/GN.PLAN.w),lh={h:46,b:40,n:38,s:32},H=pad+70+ph+30+lines.reduce((a,l)=>a+lh[l[0]],0)+212;
+    const ph=Math.round((W-pad*2)*GN.PLAN.h/GN.PLAN.w),lh={h:46,b:40,n:38,s:32},H=pad+70+(PH?PH+28:0)+ph+30+lines.reduce((a,l)=>a+lh[l[0]],0)+212;
     const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
     g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#0f6e7c";g.fillRect(0,0,W,10);
     g.fillStyle="#18222a";g.font=`800 38px ${F}`;g.fillText("공간누리 셀프 견적",pad,pad+40);
     g.fillStyle="#74818a";g.font=`500 20px ${F}`;g.textAlign="right";g.fillText(new Date().toLocaleDateString("ko-KR"),W-pad,pad+40);g.textAlign="left";
-    let y=pad+70;g.drawImage(im,pad,y,W-pad*2,ph);y+=ph+30;
+    let y=pad+70;
+    if(PH){const tile=(x,tx,ty,tw,th)=>{g.save();g.beginPath();g.roundRect(tx,ty,tw,th,16);g.clip();const i=x.i,sc=Math.max(tw/i.width,th/i.height),sw=tw/sc,sh=th/sc;g.drawImage(i,(i.width-sw)/2,(i.height-sh)/2,sw,sh,tx,ty,tw,th);
+        const gr=g.createLinearGradient(0,ty+th-70,0,ty+th);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,.6)");g.fillStyle=gr;g.fillRect(tx,ty+th-70,tw,70);
+        g.fillStyle="#fff";g.font=`700 ${tw>500?22:18}px ${F}`;let c=x.cap;while(g.measureText(c).width>tw-36&&c.length>4)c=c.slice(0,-2);if(c!==x.cap)c+="…";g.fillText(c,tx+18,ty+th-20);g.restore()};
+      const IW=W-pad*2;
+      if(ph2.length===1)tile(ph2[0],pad,y,IW,PH);
+      else{const lw=Math.round(IW*.6),rw=IW-lw-12;tile(ph2[0],pad,y,lw,PH);const n=ph2.length-1,rh=(PH-12*(n-1))/n;ph2.slice(1).forEach((x,j)=>tile(x,pad+lw+12,y+j*(rh+12),rw,rh))}
+      y+=PH+28}
+    g.drawImage(im,pad,y,W-pad*2,ph);y+=ph+30;
     lines.forEach(([t,a,b])=>{y+=lh[t];
       if(t==="h"){g.fillStyle="#74818a";g.font=`700 19px ${F}`;g.fillText(a,pad,y-8);g.fillStyle="#e2e7eb";g.fillRect(pad,y,W-pad*2,1);return}
       g.fillStyle=t==="s"?"#74818a":"#18222a";g.font=`${t==="b"?700:500} ${t==="s"?19:22}px ${F}`;g.fillText(a,pad,y-12);

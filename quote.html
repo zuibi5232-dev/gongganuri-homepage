@@ -99,6 +99,13 @@
 @media(min-width:640px){.pcard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .pcard img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
 .pcard.tv img{aspect-ratio:3/2}
+.fancard h3{font-size:17px}
+.fancard .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.fancard figure{margin:0;display:grid;gap:6px}
+.fancard img,.fancard .noimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:var(--soft)}
+.fancard .noimg{display:grid;place-items:center;color:var(--muted);font-size:13px}
+.fancard figcaption b{display:block;font-size:14px}
+.fancard figcaption small{color:var(--muted);font-size:12.5px}
 .pinfo .ds{font-size:14px;color:var(--ink-2);line-height:1.7;margin-bottom:8px;white-space:pre-line;word-break:keep-all}
 .pk .noimg.logo{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;background:linear-gradient(160deg,#faf7f0,#efe7d8)}
 .pk .noimg.logo img{width:auto;height:44%;aspect-ratio:auto;object-fit:contain;background:none}
@@ -257,7 +264,7 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
 <dialog id="dlg"><h3 id="dt">알림</h3><p id="dm"></p><button type="button" id="dok">확인</button></dialog>
 <script src="site-config.js"></script>
 <script src="site.js"></script>
-<script src="quote-core.js?v=1215k"></script>
-<script src="quote-app.js?v=1215l"></script>
+<script src="quote-core.js?v=1216a"></script>
+<script src="quote-app.js?v=1216a"></script>
 </body>
 </html>
