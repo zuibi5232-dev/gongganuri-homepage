@@ -22,7 +22,7 @@
 <link rel="icon" href="img/logo-mark.png">
 <link rel="stylesheet" href="site.css">
 <style>
-/* 셀프 견적: 1 패키지 → 2 공간별 선택 → 3 예상 견적. 모바일은 아래 합계 바 */
+/* 셀프 견적: 1 인테리어 계획 → 2 패키지 → 3 공간별 선택 → 4 예상 견적. 모바일은 아래 합계 바 */
 :root{--brand:#1d1f21;--brand-strong:#000;--brand-soft:#f5f2ea;--brand-line:#ddd3bf;--accent:var(--gold);--accent-soft:var(--gold-soft);--panel:#fff;--panel-soft:var(--soft);--line-strong:var(--line-2);--hover:#f3f2ef;--r-s:6px;--ink-soft:var(--ink-2)}
 .qh{padding:32px 0 8px}
 @media(min-width:768px){.qh{padding:64px 0 16px}}
@@ -34,10 +34,29 @@
 .st b{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.08em}
 .st h2{font-size:clamp(19px,5vw,24px)}
 .st span{margin-left:auto;font-size:13px;color:var(--muted)}
-/* 1. 패키지 */
+/* 1. 인테리어 계획 */
+.ip{display:grid;gap:18px}
+@media(min-width:900px){.ip{grid-template-columns:1fr 1fr;gap:28px}}
+.ip h3{font-size:15px;margin-bottom:10px}
+.ip .ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ip button{position:relative;text-align:left;padding:14px 16px 15px;border:1px solid var(--line);border-radius:var(--r-l);background:#fff;cursor:pointer;display:grid;gap:4px;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.ip button b{font-size:15px;padding-right:26px}
+.ip button small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.ip button::after{content:"";position:absolute;top:13px;right:13px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2)}
+.ip button[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+.ip button[aria-checked="true"]::after{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 12.5 3.2 3L17 9' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") center/15px no-repeat;border-color:var(--ink)}
+.ip .q.off{opacity:.45;pointer-events:none}
+.ip button b,.ip button small{word-break:keep-all}
+@media(max-width:600px){.ip button{padding:12px 12px 13px}.ip button b{font-size:14px;padding-right:20px}.ip button small{font-size:12px}.ip button::after{top:11px;right:10px;width:17px;height:17px;background-size:13px}}
+.pkwait{padding:22px;border:1px dashed var(--line-2);border-radius:var(--r-l);color:var(--muted);font-size:14px;text-align:center}
+.pkhint{margin:-4px 0 12px;padding:10px 14px;border-radius:var(--r);background:var(--gold-soft,#f6efe2);font-size:13px}
+.wrule{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.tomm{margin-left:auto;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);background:#fff;font:600 13px var(--font);cursor:pointer}
+.tomm[hidden]{display:none}
+/* 2. 패키지 */
 .pk{scroll-padding-inline:var(--gut);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut)*-1);padding:2px var(--gut) 10px;scrollbar-width:none}
 .pk::-webkit-scrollbar{display:none}
-@media(min-width:900px){.pk{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;margin:0;padding:2px 0}}
+@media(min-width:900px){.pk{grid-auto-flow:row;grid-template-columns:repeat(var(--n,3),1fr);overflow:visible;margin:0;padding:2px 0}}
 .pk label{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;border-radius:var(--r-l);border:1px solid var(--line);background:#fff;cursor:pointer;overflow:hidden;transition:border-color .15s,box-shadow .15s}
 .pk input{position:absolute;opacity:0;pointer-events:none}
 .pk img,.pk .noimg{aspect-ratio:16/10;object-fit:cover;width:100%;background:var(--soft)}
@@ -193,17 +212,23 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
 <main class="wrap">
   <div class="qh"><span class="eb">Self Estimate</span><h1 id="qtitle">우리 집 조명, 3분 셀프 견적</h1><p id="qintro"></p></div>
 
-  <section class="qs" aria-labelledby="s1"><div class="st"><b>01</b><h2 id="s1">패키지 선택</h2><span>하나만 고를 수 있어요</span></div>
+  <section class="qs" aria-labelledby="s0"><div class="st"><b>01</b><h2 id="s0">인테리어 계획</h2><span>차례로 골라 주세요</span></div>
+    <div class="ip" id="ip"></div>
+  </section>
+
+  <section class="qs" aria-labelledby="s1" id="pksec"><div class="st"><b>02</b><h2 id="s1">패키지 선택</h2><span>하나만 고를 수 있어요</span></div>
+    <p class="pkhint" id="pkhint" hidden></p>
     <div class="pk" id="pk" role="radiogroup" aria-label="조명 패키지"></div>
+    <p class="wrule" id="wrule"></p>
     <div class="extra" id="extra" hidden></div>
   </section>
 
-  <section class="qs" aria-labelledby="s2"><div class="st"><b>02</b><h2 id="s2">공간별로 고르기</h2></div>
+  <section class="qs" aria-labelledby="s2"><div class="st"><b>03</b><h2 id="s2">공간별로 고르기</h2><button type="button" class="tomm" id="tomm" hidden>무몰딩 패키지로 변경</button></div>
     <div class="lay">
       <div class="planbox"><div class="box plan"><svg id="svg" role="group" aria-label="평면도, 공간을 눌러 선택"></svg></div><p class="pnote" id="pnote"></p></div>
       <div class="side">
         <section class="box panel" aria-live="polite"><div class="chips" id="chips" role="group" aria-label="공간 선택"></div><div id="panel"></div></section>
-        <section class="box est" id="est" aria-labelledby="s3"><div class="st" style="margin-bottom:6px"><b>03</b><h2 id="s3">예상 견적</h2></div>
+        <section class="box est" id="est" aria-labelledby="s3"><div class="st" style="margin-bottom:6px"><b>04</b><h2 id="s3">예상 견적</h2></div>
           <div id="lines"></div>
           <div class="total"><span>합계 (부가세 별도)</span><b id="sum">0원</b></div>
           <div class="acts"><button class="btn kk wide" type="button" id="share">카카오톡으로 보내기</button><button class="btn" type="button" id="img">이미지 저장</button><button class="btn" type="button" id="copy">글로 복사</button><button class="btn wide" type="button" id="reset">처음부터 다시</button></div>
@@ -221,7 +246,7 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
 <dialog id="dlg"><h3 id="dt">알림</h3><p id="dm"></p><button type="button" id="dok">확인</button></dialog>
 <script src="site-config.js"></script>
 <script src="site.js"></script>
-<script src="quote-core.js?v=1209c"></script>
-<script src="quote-app.js?v=1209b"></script>
+<script src="quote-core.js?v=1215a"></script>
+<script src="quote-app.js?v=1215a"></script>
 </body>
 </html>
