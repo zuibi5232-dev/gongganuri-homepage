@@ -199,6 +199,8 @@
 .extra h3{font-size:14px;margin-right:4px}
 .extra .ch{width:auto;min-height:38px;border-color:var(--line-strong);border-radius:999px;padding:6px 14px}
 .extra small{color:var(--muted);font-size:12px}
+.extra .rule{flex-basis:100%;font-size:12.5px}
+.extra:not(:has(.ch)){background:none;border:0;padding:4px 2px 0}
 .est h3{margin:14px 0 4px;font-size:12px;color:var(--muted);letter-spacing:.02em}
 .est table{width:100%;border-collapse:collapse;font-size:14px}
 .est td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -225,7 +227,7 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
   <section class="ip" id="ip" aria-label="도배 계획"></section>
 
   <div id="stage2" hidden>
-  <section class="qs" aria-labelledby="s1" id="pksec"><div class="st"><b>01</b><h2 id="s1">패키지 선택</h2><small class="pkrule" id="pkrule"></small><span>하나만 고를 수 있어요</span></div>
+  <section class="qs" aria-labelledby="s1" id="pksec"><div class="st"><b>01</b><h2 id="s1">패키지 선택</h2><span>하나만 고를 수 있어요</span></div>
     <div class="pk" id="pk" role="radiogroup" aria-label="조명 패키지"></div>
     <div class="extra" id="extra" hidden></div>
   </section>
@@ -238,7 +240,7 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
         <section class="box est" id="est" aria-labelledby="s3"><div class="st" style="margin-bottom:6px"><b>03</b><h2 id="s3">예상 견적</h2></div>
           <div id="lines"></div>
           <div class="total"><span>합계 (부가세 별도)</span><b id="sum">0원</b></div>
-          <div class="acts"><button class="btn kk wide" type="button" id="share">카카오톡으로 보내기</button><a class="btn call wide" id="call" href="tel:01031051164"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="#fee500" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>바로 상담 연결 · <span id="tel">010-3105-1164</span></span></a><button class="btn" type="button" id="img">이미지 저장</button><button class="btn" type="button" id="copy">글로 복사</button><button class="btn wide" type="button" id="reset">처음부터 다시</button></div>
+          <div class="acts"><button class="btn kk wide" type="button" id="share">카카오톡으로 보내기</button><a class="btn call wide" id="call" href="tel:01031051164"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="#fee500" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>바로 상담 연결</span></a><button class="btn" type="button" id="img">이미지 저장</button><button class="btn" type="button" id="copy">글로 복사</button><button class="btn wide" type="button" id="reset">처음부터 다시</button></div>
           <p class="msg" id="msg"></p>
           <p class="note">휴대폰에서는 공유 창에서 카카오톡을 고르면 견적서 이미지가 바로 전송돼요.</p>
         </section>
@@ -254,7 +256,7 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
 <dialog id="dlg"><h3 id="dt">알림</h3><p id="dm"></p><button type="button" id="dok">확인</button></dialog>
 <script src="site-config.js"></script>
 <script src="site.js"></script>
-<script src="quote-core.js?v=1215j"></script>
-<script src="quote-app.js?v=1215j"></script>
+<script src="quote-core.js?v=1215k"></script>
+<script src="quote-app.js?v=1215k"></script>
 </body>
 </html>

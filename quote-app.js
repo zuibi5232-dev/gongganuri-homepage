@@ -44,8 +44,9 @@
   const nameOf=a=>{const c=a.p.unit==="개"?` ${a.qty}개`:"";return (a.pl.cat?a.p.name:GN.labelOf(a.pl,a.p))+c};
   const swFor=rm=>switches.filter(s=>!s.rooms||!s.rooms.length||s.rooms.includes(rm));
   const sg=n=>(n<0?"−":"+")+won(Math.abs(n)),optName=(o,rm)=>(o.names&&o.names[rm])||o.name,noP=o=>!!pkg&&!!o.noPkg,rmOk=(o,rm)=>!o.rooms||!o.rooms.length||o.rooms.includes(rm),upOf=id=>{const p=P();return id&&id.startsWith("pkg:")&&p&&(p.swUp||[]).find(u=>"pkg:"+u.id===id)};
-  const PP=cfg.paper||{},paperRooms=()=>wall==="full"?[]:(PP.rooms||[]),fanIn=(A,rm)=>A.find(a=>a.pl.room===rm&&a.p.icon==="fan");
+  const PP=cfg.paper||{},paperRooms=()=>{const r=wall==="full"?[]:(PP.rooms||[]).slice(),p=P();if(p&&p.fanPaper)r.unshift("living");return r},itemsFor=rm=>(rm==="living"?PP.living:PP.items)||[],fanIn=(A,rm)=>A.find(a=>a.pl.room===rm&&a.p.icon==="fan");
   const fanReqHere=rm=>{const p=P();return rm==="living"&&!!p&&!!p.fanReq};
+  const pkOk=o=>o.when==="pkg"||!o.pkgs||!o.pkgs.length||(!!pkg&&o.pkgs.includes(pkg));
   const optOk=o=>o.when==="pkg"?(!!pkg&&(!o.pkgs||!o.pkgs.length||o.pkgs.includes(pkg))):true;
   const calc=()=>{const A=active(),inc=[],add=[],cats={},incCats={},dIdx={};
     A.forEach(a=>{const c=CAT[a.p.icon];cats[c]=(cats[c]||0)+1;
@@ -58,10 +59,10 @@
       if(!cats[o.when]||noP(o))return;
       if(o.auto){const pp=P(),fb=o.when==="fan"&&pp&&pp.fanReq&&A.some(a=>!a.inc&&a.pl.room==="living"&&a.p.icon==="fan")?1:0;const n=o.when==="fan"?cats.fan:1,ni=o.when==="fan"?(incCats.fan||0)+fb:0;
         if(ni)incOpts.push({n:o.name+(ni>1?` ${ni}곳`:""),amt:o.price*ni});if(n-ni>0)opts.push({n:o.name+(n-ni>1?` ${n-ni}곳`:""),amt:o.price*(n-ni)})}
-      else rooms.forEach(r=>{if(rmOk(o,r.id)&&opt.has(r.id+"|"+o.id)&&A.some(a=>a.pl.room===r.id&&CAT[a.p.icon]===o.when))opts.push({room:r.id,n:optName(o,r.id),amt:o.price})})});
-    const sws=[];Object.entries(sw).forEach(([rm,id])=>{if(pkg&&rm==="living"){const u=upOf(id);if(u)sws.push({room:rm,n:"거실 스위치 변경 · "+u.name,amt:u.price||0});return}const s=switches.find(x=>x.id===id);if(s&&swFor(rm).includes(s))sws.push({room:rm,n:s.name,amt:s.price||0,ask:s.price==null})});
+      else rooms.forEach(r=>{if(rmOk(o,r.id)&&pkOk(o)&&opt.has(r.id+"|"+o.id)&&A.some(a=>a.pl.room===r.id&&CAT[a.p.icon]===o.when))opts.push({room:r.id,n:optName(o,r.id),amt:o.price})})});
+    const sws=[];Object.entries(sw).forEach(([rm,id])=>{if(pkg&&rm==="living"){const u=upOf(id);if(u)sws.push({room:rm,n:"거실 스위치 · "+u.name,amt:u.price||0});return}const s=switches.find(x=>x.id===id);if(s&&swFor(rm).includes(s))sws.push({room:rm,n:s.name,amt:s.price||0,ask:s.price==null})});
     opts.push(...sws);
-    paperRooms().forEach(rm=>{if(!fanIn(A,rm))return;const it=(PP.items||[]).find(x=>x.id===paper[rm]);if(it)opts.push({room:rm,n:"도배 · "+it.name,amt:it.price||0})});
+    paperRooms().forEach(rm=>{if(!fanIn(A,rm))return;const it=itemsFor(rm).find(x=>x.id===paper[rm]);if(it)opts.push({room:rm,n:"도배 · "+it.name,amt:it.price||0})});
     const p=P(),total=(p?p.price:0)+add.reduce((a,l)=>a+l.amt,0)+opts.reduce((a,l)=>a+l.amt,0);
     return{A,p,inc,incOpts,add,opts,cats,total}};
 
@@ -89,6 +90,7 @@
     if(pkg){const os=cfg.options.filter(o=>o.when==="pkg"&&optOk(o));
       h=os.length?`<h3>패키지 옵션</h3>`+os.map(o=>chk("data-o",o.id,opt.has(o.id),esc(o.name),sg(o.price))+(o.note?`<small style="flex-basis:100%">※ ${esc(o.note)}</small>`:"")).join(""):""}
     {const p=P();if(p&&p.tip)h+=`<small style="flex-basis:100%">※ ${esc(p.tip)}</small>`}
+    if(T0.pkRule)h+=`<small class="rule">${esc(T0.pkRule)}</small>`;
     extra.innerHTML=h;extra.hidden=!h};
   extra.addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b)return;
     if(b.dataset.o!==undefined){const id=b.dataset.o;opt.has(id)?opt.delete(id):opt.add(id)}all()});
@@ -114,7 +116,7 @@
         else sum=[...incA.map(a=>`<span class="pk-in">패키지</span> ${esc(a.pl.cat?a.p.name:GN.labelOf(a.pl,a.p))}`),...addA.map(a=>esc(a.pl.cat?a.p.name:GN.labelOf(a.pl,a.p)))].join(", ")}
       const fanNeed=c==="fan"&&fanReqHere(cur),paperNeed=c==="fan"&&mineA.length&&paperRooms().includes(cur);
       if(fanNeed&&!mineA.length)sum=`<span class="req">필수 · 골라 주세요</span>`;
-      if(paperNeed){const it=(PP.items||[]).find(x=>x.id===paper[cur]);sum+=it?` · ${esc(it.name)}`:` · <span class="req">도배 선택 필요</span>`}
+      if(paperNeed){const it=itemsFor(cur).find(x=>x.id===paper[cur]);sum+=it?` · ${esc(it.name)}`:` · <span class="req">도배 선택 필요</span>`}
       h+=`<div class="it"><button type="button" class="rh" data-acc="${key}" aria-expanded="${isOpen}"><span class="rn">${c==="well"?r.n.split("·")[0]+" ":""}${CATN[c]}</span><span class="rv${onCls}">${sum}</span><i class="chev" aria-hidden="true"></i></button><div class="rb"${isOpen?"":" hidden"}>`;
       if(c==="down")k.A.filter(a=>a.inc&&a.pl.room===cur&&CAT[a.p.icon]==="down").forEach(a=>h+=`<div class="ch lock"><span class="mk"></span><span class="nm">${esc(GN.labelOf(a.pl,a.p))} ${a.qty}개</span><span class="pr">패키지 포함</span></div>`);
       L.forEach(pl=>{
@@ -132,19 +134,19 @@
         const p=PR[pl.prod];if(!p)return;const q=p.unit==="개"?pl.pts.length:1,nm=esc(GN.labelOf(pl,p))+(p.unit==="개"?` ${q}개`:"");
         if(m[pl.id])h+=`<div class="ch lock"><span class="mk"></span><span class="nm">${nm}</span><span class="pr">패키지 포함</span></div>`;
         else h+=chk("data-on",pl.id,on.has(pl.id),nm,priceTxt(p,q))});
-      if(paperNeed)h+=`<div class="paper"><p class="left"><b>도배 (필수)</b> 실링팬을 달면 이 방 도배도 하나 골라 주세요.</p>${(PP.items||[]).map(x=>chk("data-paper",cur+"|"+x.id,paper[cur]===x.id,esc(x.name),x.price?won(x.price):"0원",true)).join("")}</div>`;
+      if(paperNeed)h+=`<div class="paper"><p class="left"><b>도배 (필수)</b> ${cur==="living"?"실링팬을 달면 우물천장 안쪽 도배를 어떻게 할지 골라 주세요.":"실링팬을 달면 이 방 도배도 하나 골라 주세요."}</p>${itemsFor(cur).map(x=>chk("data-paper",cur+"|"+x.id,paper[cur]===x.id,esc(x.name),x.price?won(x.price):"0원",true)).join("")}</div>`;
       h+=`</div></div>`;
       /* 우물 옵션: 우물조명 바로 아래, 작게 펼치기 */
-      if(mineA.length){const os=cfg.options.filter(o=>o.when===c&&!o.auto&&!noP(o)&&rmOk(o,cur)),key2=cur+"|"+c,n=os.filter(o=>opt.has(cur+"|"+o.id)).length,wo=wopen.has(key2);
+      if(mineA.length){const os=cfg.options.filter(o=>o.when===c&&!o.auto&&!noP(o)&&rmOk(o,cur)&&pkOk(o)),key2=cur+"|"+c,n=os.filter(o=>opt.has(cur+"|"+o.id)).length,wo=wopen.has(key2);
         if(os.length)h+=`<div class="wopt"><button type="button" data-wtog="${key2}" aria-expanded="${wo}">${c==="well"?r.n.split("·")[0]+" 우물":CATN[c]} 옵션${n?` ${n}개 선택`:""}<i class="chev" aria-hidden="true"></i></button>${wo?`<div class="ol">${os.map(o=>chk("data-o",cur+"|"+o.id,opt.has(cur+"|"+o.id),esc(optName(o,cur)),sg(o.price))).join("")}</div>`:""}</div>`}};
     /* 도배 안 함: 실링팬을 맨 위(거실 우물조명 위)에 */
     (wall==="none"?["fan",...CATORDER.filter(c=>c!=="fan")]:CATORDER).filter(c=>c!=="tv").forEach(catBlock);
     /* 스위치: 공간마다 */
     const sl=swFor(cur);
     if(sl.length&&list.some(pl=>!["bar"].includes(catOf(pl)))){const key=cur+":sw",isOpen=open===key,lockLiving=pkg&&cur==="living",pp=P(),ups=lockLiving&&pp&&pp.swUp&&pp.swUp.length?pp.swUp:null,up=ups&&upOf(sw.living),s=switches.find(x=>x.id===sw[cur]);
-      h+=`<div class="it"><button type="button" class="rh" data-acc="${key}" aria-expanded="${isOpen}"><span class="rn">스위치</span><span class="rv${lockLiving||s?" on":""}">${up?esc(up.name)+" (변경)":lockLiving?`<span class="pk-in">패키지</span> 포함`:s?esc(s.name):"선택 안 함"}</span><i class="chev" aria-hidden="true"></i></button><div class="rb"${isOpen?"":" hidden"}>`;
-      if(ups)h+=chk("data-sw","living|",!up,esc(pp.sw||"패키지 스위치"),"패키지 포함",true)+ups.map(u=>chk("data-sw","living|pkg:"+u.id,up===u,esc(u.name)+" 변경",sg(u.price||0),true)).join("")+`<p class="left">패키지에 포함된 스위치 대신 다른 스위치로 바꿀 수 있어요.</p>`;
-      else if(lockLiving)h+=`<div class="ch lock"><span class="mk"></span><span class="nm">${esc(P().sw||"거실 스위치 회로 연결")}</span><span class="pr">패키지 포함</span></div><p class="left">거실 스위치 변경은 위쪽 패키지 옵션에서 고를 수 있어요.</p>`;
+      h+=`<div class="it"><button type="button" class="rh" data-acc="${key}" aria-expanded="${isOpen}"><span class="rn">스위치</span><span class="rv${lockLiving||s?" on":""}">${up?esc(up.name):lockLiving?`<span class="pk-in">패키지</span> 포함`:s?esc(s.name):"선택 안 함"}</span><i class="chev" aria-hidden="true"></i></button><div class="rb"${isOpen?"":" hidden"}>`;
+      if(ups)h+=chk("data-sw","living|",!up,esc(pp.sw||"패키지 스위치"),"패키지 포함",true)+ups.map(u=>chk("data-sw","living|pkg:"+u.id,up===u,esc(u.name),sg(u.price||0),true)).join("")+`<p class="left">패키지에 포함된 스위치 대신 다른 스위치로 바꿀 수 있어요.</p>`;
+      else if(lockLiving)h+=`<div class="ch lock"><span class="mk"></span><span class="nm">${esc(P().sw||"거실 스위치 회로 연결")}</span><span class="pr">패키지 포함</span></div>`;
       else h+=chk("data-sw",cur+"|",!s,"선택 안 함",undefined,true)+sl.map(x=>chk("data-sw",cur+"|"+x.id,sw[cur]===x.id,esc(x.name),x.price==null?"상담":won(x.price),true)).join("");
       h+=`</div></div>`}
     catBlock("tv");
@@ -177,7 +179,7 @@
     if(tv)h+=`<div class="box pcard tv">${tv.p.img?`<img src="${esc(tv.p.img)}" alt="${esc(tv.p.name)} 사진" loading="lazy">`:""}<div><h3>${esc(tv.p.name)}<small>${R[tv.pl.room].n} · ${tv.inc?"패키지 포함":won(unitOf(tv.p))}</small></h3><span class="bar"></span>${tv.p.desc?`<p class="ds">${esc(tv.p.desc)}</p>`:""}${tv.p.spec&&tv.p.spec.length?`<ul>${tv.p.spec.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div></div>`;
     el.innerHTML=h;el.hidden=!h};
   /* 관리자 화면에서 바꾸는 문구 */
-  const T=cfg.texts||{};document.getElementById("qtitle").textContent=T.quoteTitle||"";document.getElementById("qintro").textContent=T.quoteIntro||"";document.getElementById("pnote").textContent=T.planNote||"";document.getElementById("pkrule").textContent=T.pkRule||"";
+  const T=cfg.texts||{};document.getElementById("qtitle").textContent=T.quoteTitle||"";document.getElementById("qintro").textContent=T.quoteIntro||"";document.getElementById("pnote").textContent=T.planNote||"";
   const all=()=>{const k=calc();renderPlan(k);renderExtra();renderChips(k);renderPanel(k);renderEst(k);renderInfo(k);const n=k.add.length+k.opts.length+(k.p?1:0);prefetch();document.getElementById("scount").textContent=`예상 견적 · ${n}개 항목`;save()};
 
   /* 팝업 */
@@ -207,16 +209,17 @@
   const msg=document.getElementById("msg");
   document.getElementById("pk").addEventListener("change",e=>{if(e.target.name!=="pkg")return;reset(e.target.value);cur="living";const np=P();open=np&&np.fanReq?"living:fan":null;msg.textContent="";all()});
   document.getElementById("reset").addEventListener("click",()=>{reset(null);wall=null;renderPlanQ();renderPk();open=null;msg.textContent="";all();scrollTo({top:0})});
-  document.getElementById("copy").addEventListener("click",async()=>{if(!guard())return;const k=calc(),rn=l=>l.room?`${R[l.room].n} / `:"";
-    const t=["[공간누리 셀프 견적]",...(k.p?[`■ 패키지: ${k.p.name} ${won(k.p.price)}`]:[]),
+  const quoteText=()=>{const k=calc(),rn=l=>l.room?`${R[l.room].n} / `:"";
+    return ["[공간누리 셀프 견적]",...(k.p?[`■ 패키지: ${k.p.name} ${won(k.p.price)}`]:[]),
       ...(k.add.length?[k.p?"■ 추가 품목":"■ 품목",...k.add.map(l=>`- ${rn(l)}${l.n}: ${won(l.amt)}`)]:[]),
-      ...(k.opts.length?["■ 옵션",...k.opts.map(l=>`- ${l.n}: ${l.ask?"상담 후 결정":won(l.amt)}`)]:[]),`합계(부가세 별도): ${won(k.total)}`,...(k.p&&T.pkRule?[T.pkRule]:[]),`바로 상담 연결: ${TEL}`].join("\n");
+      ...(k.opts.length?["■ 옵션",...k.opts.map(l=>`- ${l.n}: ${l.ask?"상담 후 결정":won(l.amt)}`)]:[]),`합계(부가세 별도): ${won(k.total)}`,...(k.p&&T.pkRule?[T.pkRule]:[]),`바로 상담 연결: ${TEL}`].join("\n");};
+  document.getElementById("copy").addEventListener("click",async()=>{if(!guard())return;const t=quoteText();
     try{await navigator.clipboard.writeText(t);msg.textContent="견적서를 복사했습니다."}catch(e){msg.textContent="복사가 막혀 있습니다. 화면의 견적 목록을 캡처해 보내 주세요."}});
 
   const TEL=(cfg.support||{}).tel||"010-3105-1164";
   /* 보내기 전에 꼭 골라야 하는 것 */
   const missing=()=>{const A=active(),out=[];if(fanReqHere("living")&&!fanIn(A,"living"))out.push(["living","거실 실링팬 (이 패키지는 실링팬 선택이 필수예요. 직접 준비하시면 '고객 준비'를 골라 주세요.)"]);
-    paperRooms().forEach(rm=>{if(fanIn(A,rm)&&!(PP.items||[]).some(x=>x.id===paper[rm]))out.push([rm,`${R[rm].n} 도배 (실링팬을 달면 도배 보류·부분 도배·방 전체 도배 중 하나를 골라 주세요.)`])});return out};
+    paperRooms().forEach(rm=>{const L=itemsFor(rm);if(fanIn(A,rm)&&!L.some(x=>x.id===paper[rm]))out.push([rm,`${R[rm].n} 도배 (실링팬을 달면 ${L.map(x=>x.name).join("·")} 중 하나를 골라 주세요.)`])});return out};
   const guard=()=>{const m=missing();if(!m.length)return true;cur=m[0][0];open=cur+":fan";all();
     pop("꼭 골라 주세요",m.map(x=>"· "+x[1]).join("\n"));const el=document.getElementById("panel");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return false};
   /* 견적서 이미지 */
@@ -263,13 +266,14 @@
     if(!inApp&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
       navigator.share({files:[file],title:"공간누리 셀프 견적",text:`공간누리 셀프 견적 · 합계 ${won(calc().total)} (부가세 별도)\n바로 상담 연결: ${TEL}`}).then(()=>{msg.textContent="공유 창에서 카카오톡을 골라 보내 주세요."})
         .catch(e=>{if(e&&e.name==="AbortError")return;showImg(blob,"이미지를 길게 눌러 저장한 뒤, 카카오톡 상담창에 올려 주세요.")})}
-    else showImg(blob,mobile||inApp?"이미지를 길게 눌러 저장한 뒤, 카카오톡 상담창에 올려 주세요.":"이미지를 마우스 오른쪽 버튼으로 저장(또는 복사)한 뒤, 카카오톡 상담창에 올려 주세요.")};
+    else{let c=false;try{navigator.clipboard.writeText(quoteText()).then(()=>{document.getElementById("inote").textContent+=" 견적 글(상담 전화번호 포함)도 복사해 두었으니 카톡 창에 붙여 넣어 주세요."}).catch(()=>{})}catch(e){}
+      showImg(blob,mobile||inApp?"이미지를 길게 눌러 저장한 뒤, 카카오톡 상담창에 올려 주세요.":"이미지를 마우스 오른쪽 버튼으로 저장(또는 복사)한 뒤, 카카오톡 상담창에 올려 주세요.")}};
   /* 공유 창은 누른 순간에 열어야 해서(아이폰 등), 미리 만들어 둔 이미지를 바로 씀 */
   const shareNow=()=>{if(!guard())return;if(imgCache&&imgKey===stKey()){doShare(imgCache);return}
     msg.textContent="견적서 이미지를 만드는 중이에요…";getImage().then(b=>{msg.textContent="";doShare(b)}).catch(()=>{msg.textContent="이미지를 만들지 못했어요. 글로 복사를 이용해 주세요."})};
   document.getElementById("share").addEventListener("click",shareNow);
   /* 패키지 아래: 카카오톡 보내기 · 바로 상담 연결 */
-  ["call","icall"].forEach(id=>{const a=document.getElementById(id);if(a)a.href="tel:"+TEL.replace(/[^0-9+]/g,"")});document.getElementById("tel").textContent=TEL;
+  ["call","icall"].forEach(id=>{const a=document.getElementById(id);if(a)a.href="tel:"+TEL.replace(/[^0-9+]/g,"")});
   renderPlanQ();renderPk();all();
   /* 뒤로 가기로 돌아와도 도배 질문부터 */
   window.addEventListener("pageshow",e=>{if(e.persisted&&wall&&!new URLSearchParams(location.search).get("pkg")){wall=null;renderPlanQ();scrollTo({top:0})}});
