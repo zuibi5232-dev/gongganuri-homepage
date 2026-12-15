@@ -11,11 +11,11 @@
   const switches=cfg.switches||[];
 
   /* 상태 */
-  let pkg=null,pick={},on=new Set(),cnt={},opt=new Set(),sw={},cur="living",open=null,wopen=new Set(),wall=null,paper={};
+  let pkg=null,pick={},on=new Set(),cnt={},opt=new Set(),sw={},cur="living",open=null,keep=new Set(),folded=new Set(),wopen=new Set(),wall=null,paper={};
   const P=()=>cfg.packages.find(p=>p.id===pkg)||null;
   const wallOk=p=>!p.wall||!wall||p.wall===wall;
   const pkgMap=()=>{const m={},p=P();if(p)p.inc.forEach(s=>{const[id,pr]=String(s).split("@");if(PL[id])m[id]=pr||PL[id].prod});return m};
-  const reset=id=>{pkg=id||null;pick={};on=new Set();cnt={};opt=new Set();sw={};paper={}};
+  const reset=id=>{pkg=id||null;pick={};on=new Set();cnt={};opt=new Set();sw={};paper={};keep.clear();folded.clear()};
   const SK="gn-quote9";
   try{const v=JSON.parse(localStorage.getItem(SK)||"null");
     if(v&&!preview){pkg=cfg.packages.some(p=>p.id===v.pkg)?v.pkg:null;pick=v.pick||{};on=new Set((v.on||[]).filter(i=>PL[i]&&!PL[i].pkgOnly));cnt=v.cnt||{};opt=new Set(v.opt||[]);sw=v.sw||{};paper=v.paper||{}}
@@ -108,13 +108,16 @@
     if(!list.length){panel.innerHTML=h+`<p class="empty">이 공간은 상담 때 함께 정해요.</p>`;return}
     h+=`<div class="acc">`;
     const catBlock=c=>{const L=list.filter(pl=>catOf(pl)===c);if(!L.length)return;
-      const key=cur+":"+c,isOpen=open===key,mineA=k.A.filter(a=>a.pl.room===cur&&CAT[a.p.icon]===c);
+      const key=cur+":"+c,mineA=k.A.filter(a=>a.pl.room===cur&&CAT[a.p.icon]===c);
       /* 요약 */
       let sum="선택 안 함",onCls="";
       if(mineA.length){onCls=" on";const incA=mineA.filter(a=>a.inc),addA=mineA.filter(a=>!a.inc);
         if(c==="down")sum=mineA.map(a=>`${a.p.name.replace(/^2인치\s*|\s*다운라이트$/g,"")} ${a.qty}${a.inc?" (패키지)":""}`).join(" · ");
         else sum=[...incA.map(a=>`<span class="pk-in">패키지</span> ${esc(a.pl.cat?a.p.name:GN.labelOf(a.pl,a.p))}`),...addA.map(a=>esc(a.pl.cat?a.p.name:GN.labelOf(a.pl,a.p)))].join(", ")}
       const fanNeed=c==="fan"&&fanReqHere(cur),paperNeed=c==="fan"&&mineA.length&&paperRooms().includes(cur);
+      /* 필수로 골라야 하는 항목은 펼쳐 둠 (직접 접기 전까지) */
+      if(((fanNeed&&!mineA.length)||(paperNeed&&!paper[cur]))&&!folded.has(key))keep.add(key);
+      const isOpen=open===key||keep.has(key);
       if(fanNeed&&!mineA.length)sum=`<span class="req">필수 · 골라 주세요</span>`;
       if(paperNeed){const it=itemsFor(cur).find(x=>x.id===paper[cur]);sum+=it?` · ${esc(it.name)}`:` · <span class="req">도배 선택 필요</span>`}
       h+=`<div class="it"><button type="button" class="rh" data-acc="${key}" aria-expanded="${isOpen}"><span class="rn">${c==="well"?r.n.split("·")[0]+" ":""}${CATN[c]}</span><span class="rv${onCls}">${sum}</span><i class="chev" aria-hidden="true"></i></button><div class="rb"${isOpen?"":" hidden"}>`;
@@ -139,8 +142,8 @@
       /* 우물 옵션: 우물조명 바로 아래, 작게 펼치기 */
       if(mineA.length){const os=cfg.options.filter(o=>o.when===c&&!o.auto&&!noP(o)&&rmOk(o,cur)&&pkOk(o)),key2=cur+"|"+c,n=os.filter(o=>opt.has(cur+"|"+o.id)).length,wo=wopen.has(key2);
         if(os.length)h+=`<div class="wopt"><button type="button" data-wtog="${key2}" aria-expanded="${wo}">${c==="well"?r.n.split("·")[0]+" 우물":CATN[c]} 옵션${n?` ${n}개 선택`:""}<i class="chev" aria-hidden="true"></i></button>${wo?`<div class="ol">${os.map(o=>chk("data-o",cur+"|"+o.id,opt.has(cur+"|"+o.id),esc(optName(o,cur)),sg(o.price))).join("")}</div>`:""}</div>`}};
-    /* 도배 안 함: 실링팬을 맨 위(거실 우물조명 위)에 */
-    (wall==="none"?["fan",...CATORDER.filter(c=>c!=="fan")]:CATORDER).filter(c=>c!=="tv").forEach(catBlock);
+    /* 실링팬은 늘 맨 위(거실 우물조명 위)에 */
+    ["fan",...CATORDER.filter(c=>c!=="fan")].filter(c=>c!=="tv").forEach(catBlock);
     /* 스위치: 공간마다 */
     const sl=swFor(cur);
     if(sl.length&&list.some(pl=>!["bar"].includes(catOf(pl)))){const key=cur+":sw",isOpen=open===key,lockLiving=pkg&&cur==="living",pp=P(),ups=lockLiving&&pp&&pp.swUp&&pp.swUp.length?pp.swUp:null,up=ups&&upOf(sw.living),s=switches.find(x=>x.id===sw[cur]);
@@ -192,7 +195,7 @@
 
   /* 고르기 */
   panel.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-    if(d.acc){open=open===d.acc?null:d.acc}
+    if(d.acc){if(keep.has(d.acc)){keep.delete(d.acc);folded.add(d.acc);if(open===d.acc)open=null}else open=open===d.acc?null:d.acc}
     else if(d.wtog){wopen.has(d.wtog)?wopen.delete(d.wtog):wopen.add(d.wtog)}
     else if(d.sw!==undefined){const[rm,id]=d.sw.split("|");if(id)sw[rm]=id;else delete sw[rm]}
     else if(d.o!==undefined){opt.has(d.o)?opt.delete(d.o):opt.add(d.o)}
