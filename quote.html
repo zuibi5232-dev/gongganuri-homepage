@@ -22,7 +22,7 @@
 <link rel="icon" href="img/logo-mark.png">
 <link rel="stylesheet" href="site.css">
 <style>
-/* 셀프 견적: 1 패키지 → 2 공간별 선택 → 3 예상 견적. 모바일은 아래 합계 바 */
+/* 셀프 견적: 첫 화면 도배 계획 → 1 패키지 → 2 공간별 선택 → 3 예상 견적. 모바일은 아래 합계 바 */
 :root{--brand:#1d1f21;--brand-strong:#000;--brand-soft:#f5f2ea;--brand-line:#ddd3bf;--accent:var(--gold);--accent-soft:var(--gold-soft);--panel:#fff;--panel-soft:var(--soft);--line-strong:var(--line-2);--hover:#f3f2ef;--r-s:6px;--ink-soft:var(--ink-2)}
 .qh{padding:32px 0 8px}
 @media(min-width:768px){.qh{padding:64px 0 16px}}
@@ -34,10 +34,28 @@
 .st b{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.08em}
 .st h2{font-size:clamp(19px,5vw,24px)}
 .st span{margin-left:auto;font-size:13px;color:var(--muted)}
-/* 1. 패키지 */
+/* 첫 화면: 도배 계획 */
+.ip{padding:8px 0 40px;max-width:760px}
+.ip h2{font-size:clamp(19px,5vw,24px);margin-bottom:14px}
+.ip .ops{display:grid;gap:12px}
+@media(min-width:700px){.ip .ops{grid-template-columns:1fr 1fr;gap:16px}}
+.ip button{position:relative;text-align:left;padding:22px 22px 24px;border:1px solid var(--line);border-radius:var(--r-l);background:#fff;cursor:pointer;display:grid;gap:6px;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.ip button:hover{border-color:var(--ink)}
+.ip button b{font-size:19px;padding-right:30px;word-break:keep-all}
+.ip button small{font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.ip button em{font-style:normal;font-size:13px;font-weight:700;color:var(--gold);margin-top:6px}
+.ip button::after{content:"";position:absolute;top:22px;right:20px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2)}
+.ip button[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+.ip button[aria-checked="true"]::after{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 12.5 3.2 3L17 9' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--ink)}
+.ip[hidden],.wpick:empty{display:none}
+.wpick{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.wpick b{padding:6px 12px;border-radius:999px;background:var(--soft);font-weight:700}
+.wpick button{border:0;background:none;padding:6px 4px;font:600 13px var(--font);color:var(--gold);text-decoration:underline;cursor:pointer}
+.pkwait{padding:22px;border:1px dashed var(--line-2);border-radius:var(--r-l);color:var(--muted);font-size:14px;text-align:center}
+/* 2. 패키지 */
 .pk{scroll-padding-inline:var(--gut);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut)*-1);padding:2px var(--gut) 10px;scrollbar-width:none}
 .pk::-webkit-scrollbar{display:none}
-@media(min-width:900px){.pk{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;margin:0;padding:2px 0}}
+@media(min-width:900px){.pk{grid-auto-flow:row;grid-template-columns:repeat(var(--n,3),1fr);overflow:visible;margin:0;padding:2px 0}}
 .pk label{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;border-radius:var(--r-l);border:1px solid var(--line);background:#fff;cursor:pointer;overflow:hidden;transition:border-color .15s,box-shadow .15s}
 .pk input{position:absolute;opacity:0;pointer-events:none}
 .pk img,.pk .noimg{aspect-ratio:16/10;object-fit:cover;width:100%;background:var(--soft)}
@@ -106,6 +124,7 @@
 .sbar b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
 .sbar a{margin-left:auto;min-height:42px;padding:0 18px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center}
 @media(min-width:1024px){.sbar{display:none}}
+.sbar[hidden]{display:none!important}
 .ft{padding-bottom:110px}
 @media(min-width:1024px){.ft{padding-bottom:56px}}
 .room{cursor:pointer}
@@ -191,9 +210,14 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
 </head>
 <body data-noqbar="1">
 <main class="wrap">
-  <div class="qh"><span class="eb">Self Estimate</span><h1 id="qtitle">우리 집 조명, 3분 셀프 견적</h1><p id="qintro"></p></div>
+  <div class="qh"><span class="eb">Self Estimate</span><h1 id="qtitle">우리 집 조명, 3분 셀프 견적</h1><p id="qintro"></p>
+    <p class="wpick" id="wpick"></p></div>
 
-  <section class="qs" aria-labelledby="s1"><div class="st"><b>01</b><h2 id="s1">패키지 선택</h2><span>하나만 고를 수 있어요</span></div>
+  <!-- 첫 화면: 도배 계획만 묻기 -->
+  <section class="ip" id="ip" aria-label="도배 계획"></section>
+
+  <div id="stage2" hidden>
+  <section class="qs" aria-labelledby="s1" id="pksec"><div class="st"><b>01</b><h2 id="s1">패키지 선택</h2><span>하나만 고를 수 있어요</span></div>
     <div class="pk" id="pk" role="radiogroup" aria-label="조명 패키지"></div>
     <div class="extra" id="extra" hidden></div>
   </section>
@@ -214,14 +238,15 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
       <div class="pinfo" id="pinfo"></div>
     </div>
   </section>
+  </div>
   <div style="height:48px"></div>
 </main>
-<div class="sbar"><div><span id="scount">예상 견적</span><b id="sum2">0원</b></div><a href="#est">내 견적 보기</a></div>
+<div class="sbar" id="sbar" hidden><div><span id="scount">예상 견적</span><b id="sum2">0원</b></div><a href="#est">내 견적 보기</a></div>
 <dialog id="imgdlg" aria-label="견적서 이미지"><h3>견적서 이미지</h3><img id="iimg" alt="셀프 견적서" style="display:block;width:100%;max-height:58vh;object-fit:contain;border:1px solid var(--line);border-radius:10px;margin:10px 0"><p id="inote"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn kk" id="ikk" href="#" target="_blank" rel="noopener" style="min-height:42px;display:inline-flex;align-items:center;padding:0 18px">카카오톡 상담 열기</a><button type="button" id="iclose">닫기</button></div></dialog>
 <dialog id="dlg"><h3 id="dt">알림</h3><p id="dm"></p><button type="button" id="dok">확인</button></dialog>
 <script src="site-config.js"></script>
 <script src="site.js"></script>
-<script src="quote-core.js?v=1209c"></script>
-<script src="quote-app.js?v=1209b"></script>
+<script src="quote-core.js?v=1215e"></script>
+<script src="quote-app.js?v=1215e"></script>
 </body>
 </html>

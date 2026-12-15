@@ -11,17 +11,19 @@
   const switches=cfg.switches||[];
 
   /* 상태 */
-  let pkg=null,pick={},on=new Set(),cnt={},opt=new Set(),sw={},cur="living",open=null,wopen=new Set();
+  let pkg=null,pick={},on=new Set(),cnt={},opt=new Set(),sw={},cur="living",open=null,wopen=new Set(),wall=null;
   const P=()=>cfg.packages.find(p=>p.id===pkg)||null;
+  const wallOk=p=>!p.wall||!wall||p.wall===wall;
   const pkgMap=()=>{const m={},p=P();if(p)p.inc.forEach(s=>{const[id,pr]=String(s).split("@");if(PL[id])m[id]=pr||PL[id].prod});return m};
   const reset=id=>{pkg=id||null;pick={};on=new Set();cnt={};opt=new Set();sw={}};
   const SK="gn-quote9";
   try{const v=JSON.parse(localStorage.getItem(SK)||"null");
-    if(v&&!preview){pkg=cfg.packages.some(p=>p.id===v.pkg)?v.pkg:null;pick=v.pick||{};on=new Set((v.on||[]).filter(i=>PL[i]&&!PL[i].pkgOnly));cnt=v.cnt||{};opt=new Set(v.opt||[]);sw=v.sw||{}}
-    else reset((cfg.packages[2]||cfg.packages[0]||{}).id)}catch(e){reset(null)}
-  const qp=new URLSearchParams(location.search).get("pkg");if(qp!==null&&(qp===""||cfg.packages.some(p=>p.id===qp)))reset(qp);
+    if(v&&!preview){pkg=cfg.packages.some(p=>p.id===v.pkg)?v.pkg:null;pick=v.pick||{};on=new Set((v.on||[]).filter(i=>PL[i]&&!PL[i].pkgOnly));cnt=v.cnt||{};opt=new Set(v.opt||[]);sw=v.sw||{};wall=v.wall||null;
+      const b=cfg.packages.find(p=>p.id===pkg);if(b&&!wall)wall=b.wall||"none"}
+    else reset(null)}catch(e){reset(null)}
+  const qp=new URLSearchParams(location.search).get("pkg");if(qp!==null&&(qp===""||cfg.packages.some(p=>p.id===qp))){reset(qp);const b=cfg.packages.find(p=>p.id===qp);if(b)wall=b.wall||wall||"none"}
   window.addEventListener("storage",e=>{if(e.key==="gn-config"&&!preview)location.reload()});
-  const save=()=>{if(preview)return;try{localStorage.setItem(SK,JSON.stringify({pkg,pick,on:[...on],cnt,opt:[...opt],sw}))}catch(e){}};
+  const save=()=>{if(preview)return;try{localStorage.setItem(SK,JSON.stringify({pkg,pick,on:[...on],cnt,opt:[...opt],sw,wall}))}catch(e){}};
 
   /* 지금 고른 것 전부: {pl,p,pts,qty,inc} */
   const unitOf=p=>pkg&&p.pkgPrice?p.pkgPrice:p.price;
@@ -148,7 +150,18 @@
     if(k.opts.length)h+=`<h3>옵션</h3><table>${k.opts.map(tr).join("")}</table>`;
     document.getElementById("lines").innerHTML=h||`<p class="empty">아직 고른 항목이 없습니다. 패키지를 고르거나 공간별로 골라 보세요.</p>`;
     document.getElementById("sum").textContent=won(k.total);document.getElementById("sum2").textContent=won(k.total)};
-  const renderPk=()=>{document.getElementById("pk").innerHTML=cfg.packages.map(p=>`<label><input type="radio" name="pkg" value="${esc(p.id)}"${pkg===p.id?" checked":""}>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:`<span class="noimg">사진 준비 중</span>`}<span class="bd"><span class="nm"><i>${esc(p.id)}</i>${esc(p.name.replace(/^[A-Z]\.\s*/,""))}</span><small>${esc(p.note||"")}</small><span class="pr">${won(p.price)}</span></span></label>`).join("")+`<label><input type="radio" name="pkg" value=""${pkg?"":" checked"}><img src="img/pkg/none.jpg" alt="" loading="lazy"><span class="bd"><span class="nm">패키지 없이</span><small>원하는 조명만 공간별로 골라요</small><span class="pr" style="color:var(--muted)">0원부터</span></span></label>`};
+  const T0=cfg.texts||{};
+  /* 첫 화면: 도배 계획만 고름 → 다음 화면: 계획에 맞는 패키지 */
+  const stage=()=>{const two=!!wall;document.getElementById("ip").hidden=two;document.getElementById("stage2").hidden=!two;document.getElementById("sbar").hidden=!two;
+    document.getElementById("qintro").hidden=two;
+    document.getElementById("wpick").innerHTML=two?`<span>도배 계획</span><b>${esc(wall==="full"?T0.wallF:T0.wallN)}</b><button type="button" id="rewall">다시 고르기</button>`:""};
+  const renderPlanQ=()=>{document.getElementById("ip").innerHTML=`<h2>${esc(T0.wallQ)}</h2><div class="ops" role="radiogroup" aria-label="${esc(T0.wallQ)}">${[["none","wallN","wallNd","wallNe"],["full","wallF","wallFd","wallFe"]].map(([v,t,d,e])=>`<button type="button" role="radio" data-wall="${v}" aria-checked="${wall===v}"><b>${esc(T0[t])}</b><small>${esc(T0[d])}</small>${T0[e]?`<em>${esc(T0[e])} →</em>`:""}</button>`).join("")}</div>`;stage()};
+  const renderPk=()=>{const el=document.getElementById("pk");const ps=cfg.packages.filter(wallOk);el.style.setProperty("--n",ps.length+1);
+    el.innerHTML=ps.map(p=>`<label><input type="radio" name="pkg" value="${esc(p.id)}"${pkg===p.id?" checked":""}>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:`<span class="noimg">사진 준비 중</span>`}<span class="bd"><span class="nm"><i>${esc(p.code||p.id)}</i>${esc(p.name.replace(/^[A-Z]\.\s*/,""))}</span><small>${esc(p.note||"")}</small>${p.price?`<span class="pr">${won(p.price)}</span>`:`<span class="pr" style="color:var(--muted)">가격 준비 중</span>`}</span></label>`).join("")+`<label><input type="radio" name="pkg" value=""${pkg?"":" checked"}><img src="img/pkg/none.jpg" alt="" loading="lazy"><span class="bd"><span class="nm">패키지 없이</span><small>원하는 조명만 공간별로 골라요</small><span class="pr" style="color:var(--muted)">0원부터</span></span></label>`};
+  document.getElementById("ip").addEventListener("click",e=>{const b=e.target.closest("[data-wall]");if(!b)return;
+    if(wall!==b.dataset.wall){const c=cfg.packages.find(p=>p.id===pkg);wall=b.dataset.wall;if(c&&!wallOk(c))reset(null)}
+    renderPlanQ();renderPk();open=null;all();scrollTo({top:0})});
+  document.getElementById("wpick").addEventListener("click",e=>{if(!e.target.closest("#rewall"))return;wall=null;renderPlanQ();scrollTo({top:0})});
   /* 도면 아래: 고른 패키지 사진과 구성 */
   const renderInfo=k=>{const el=document.getElementById("pinfo"),p=P(),tv=k.A.find(a=>a.p.icon==="tv");let h="";
     if(p)h+=`<div class="box pcard">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)} 시공 사진" loading="lazy">`:""}<div><h3>${esc(p.id)} 패키지 구성<small>${esc(p.name.replace(/^[A-Z]\.\s*/,""))} · ${won(p.price)}</small></h3><span class="bar"></span><ul>${GN.pkgList(cfg,p).map(t=>`<li>${esc(t)}</li>`).join("")}${p.note?`<li>${esc(p.note)}</li>`:""}</ul></div></div>`;
@@ -183,7 +196,7 @@
   svg.addEventListener("keydown",e=>{const g=e.target.closest(".room");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();cur=g.dataset.id;all();const n=svg.querySelector(`[data-id="${cur}"]`);if(n)n.focus()}});
   const msg=document.getElementById("msg");
   document.getElementById("pk").addEventListener("change",e=>{if(e.target.name!=="pkg")return;reset(e.target.value);cur="living";open=null;msg.textContent="";all()});
-  document.getElementById("reset").addEventListener("click",()=>{reset(null);renderPk();open=null;msg.textContent="";all()});
+  document.getElementById("reset").addEventListener("click",()=>{reset(null);wall=null;renderPlanQ();renderPk();open=null;msg.textContent="";all();scrollTo({top:0})});
   document.getElementById("copy").addEventListener("click",async()=>{const k=calc(),rn=l=>l.room?`${R[l.room].n} / `:"";
     const t=["[공간누리 셀프 견적]",...(k.p?[`■ 패키지: ${k.p.name} ${won(k.p.price)}`]:[]),
       ...(k.add.length?[k.p?"■ 추가 품목":"■ 품목",...k.add.map(l=>`- ${rn(l)}${l.n}: ${won(l.amt)}`)]:[]),
@@ -238,5 +251,5 @@
   /* 공유 창은 누른 순간에 열어야 해서(아이폰 등), 미리 만들어 둔 이미지를 바로 씀 */
   document.getElementById("share").addEventListener("click",()=>{if(imgCache&&imgKey===stKey()){doShare(imgCache);return}
     msg.textContent="견적서 이미지를 만드는 중이에요…";getImage().then(b=>{msg.textContent="";doShare(b)}).catch(()=>{msg.textContent="이미지를 만들지 못했어요. 글로 복사를 이용해 주세요."})});
-  renderPk();all();
+  renderPlanQ();renderPk();all();
 }
