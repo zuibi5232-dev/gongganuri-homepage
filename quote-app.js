@@ -18,8 +18,7 @@
   const reset=id=>{pkg=id||null;pick={};on=new Set();cnt={};opt=new Set();sw={}};
   const SK="gn-quote9";
   try{const v=JSON.parse(localStorage.getItem(SK)||"null");
-    if(v&&!preview){pkg=cfg.packages.some(p=>p.id===v.pkg)?v.pkg:null;pick=v.pick||{};on=new Set((v.on||[]).filter(i=>PL[i]&&!PL[i].pkgOnly));cnt=v.cnt||{};opt=new Set(v.opt||[]);sw=v.sw||{};wall=v.wall||null;
-      const b=cfg.packages.find(p=>p.id===pkg);if(b&&!wall)wall=b.wall||"none"}
+    if(v&&!preview){pkg=cfg.packages.some(p=>p.id===v.pkg)?v.pkg:null;pick=v.pick||{};on=new Set((v.on||[]).filter(i=>PL[i]&&!PL[i].pkgOnly));cnt=v.cnt||{};opt=new Set(v.opt||[]);sw=v.sw||{}}
     else reset(null)}catch(e){reset(null)}
   const qp=new URLSearchParams(location.search).get("pkg");if(qp!==null&&(qp===""||cfg.packages.some(p=>p.id===qp))){reset(qp);const b=cfg.packages.find(p=>p.id===qp);if(b)wall=b.wall||wall||"none"}
   window.addEventListener("storage",e=>{if(e.key==="gn-config"&&!preview)location.reload()});
@@ -129,7 +128,8 @@
       /* 우물 옵션: 우물조명 바로 아래, 작게 펼치기 */
       if(mineA.length){const os=cfg.options.filter(o=>o.when===c&&!o.auto&&!noP(o)&&rmOk(o,cur)),key2=cur+"|"+c,n=os.filter(o=>opt.has(cur+"|"+o.id)).length,wo=wopen.has(key2);
         if(os.length)h+=`<div class="wopt"><button type="button" data-wtog="${key2}" aria-expanded="${wo}">${c==="well"?r.n.split("·")[0]+" 우물":CATN[c]} 옵션${n?` ${n}개 선택`:""}<i class="chev" aria-hidden="true"></i></button>${wo?`<div class="ol">${os.map(o=>chk("data-o",cur+"|"+o.id,opt.has(cur+"|"+o.id),esc(optName(o,cur)),sg(o.price))).join("")}</div>`:""}</div>`}};
-    CATORDER.filter(c=>c!=="tv").forEach(catBlock);
+    /* 도배 안 함: 실링팬을 맨 위(거실 우물조명 위)에 */
+    (wall==="none"?["fan",...CATORDER.filter(c=>c!=="fan")]:CATORDER).filter(c=>c!=="tv").forEach(catBlock);
     /* 스위치: 공간마다 */
     const sl=swFor(cur);
     if(sl.length&&list.some(pl=>!["bar"].includes(catOf(pl)))){const key=cur+":sw",isOpen=open===key,lockLiving=pkg&&cur==="living",pp=P(),ups=lockLiving&&pp&&pp.swUp&&pp.swUp.length?pp.swUp:null,up=ups&&upOf(sw.living),s=switches.find(x=>x.id===sw[cur]);
@@ -252,4 +252,6 @@
   document.getElementById("share").addEventListener("click",()=>{if(imgCache&&imgKey===stKey()){doShare(imgCache);return}
     msg.textContent="견적서 이미지를 만드는 중이에요…";getImage().then(b=>{msg.textContent="";doShare(b)}).catch(()=>{msg.textContent="이미지를 만들지 못했어요. 글로 복사를 이용해 주세요."})});
   renderPlanQ();renderPk();all();
+  /* 뒤로 가기로 돌아와도 도배 질문부터 */
+  window.addEventListener("pageshow",e=>{if(e.persisted&&wall&&!new URLSearchParams(location.search).get("pkg")){wall=null;renderPlanQ();scrollTo({top:0})}});
 }
