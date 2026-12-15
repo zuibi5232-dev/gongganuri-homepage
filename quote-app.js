@@ -210,9 +210,10 @@
   document.getElementById("copy").addEventListener("click",async()=>{if(!guard())return;const k=calc(),rn=l=>l.room?`${R[l.room].n} / `:"";
     const t=["[공간누리 셀프 견적]",...(k.p?[`■ 패키지: ${k.p.name} ${won(k.p.price)}`]:[]),
       ...(k.add.length?[k.p?"■ 추가 품목":"■ 품목",...k.add.map(l=>`- ${rn(l)}${l.n}: ${won(l.amt)}`)]:[]),
-      ...(k.opts.length?["■ 옵션",...k.opts.map(l=>`- ${l.n}: ${l.ask?"상담 후 결정":won(l.amt)}`)]:[]),`합계(부가세 별도): ${won(k.total)}`,...(k.p&&T.pkRule?[T.pkRule]:[])].join("\n");
+      ...(k.opts.length?["■ 옵션",...k.opts.map(l=>`- ${l.n}: ${l.ask?"상담 후 결정":won(l.amt)}`)]:[]),`합계(부가세 별도): ${won(k.total)}`,...(k.p&&T.pkRule?[T.pkRule]:[]),`바로 상담 연결: ${TEL}`].join("\n");
     try{await navigator.clipboard.writeText(t);msg.textContent="견적서를 복사했습니다."}catch(e){msg.textContent="복사가 막혀 있습니다. 화면의 견적 목록을 캡처해 보내 주세요."}});
 
+  const TEL=(cfg.support||{}).tel||"010-3105-1164";
   /* 보내기 전에 꼭 골라야 하는 것 */
   const missing=()=>{const A=active(),out=[];if(fanReqHere("living")&&!fanIn(A,"living"))out.push(["living","거실 실링팬 (이 패키지는 실링팬 선택이 필수예요. 직접 준비하시면 '고객 준비'를 골라 주세요.)"]);
     paperRooms().forEach(rm=>{if(fanIn(A,rm)&&!(PP.items||[]).some(x=>x.id===paper[rm]))out.push([rm,`${R[rm].n} 도배 (실링팬을 달면 도배 보류·부분 도배·방 전체 도배 중 하나를 골라 주세요.)`])});return out};
@@ -229,7 +230,7 @@
     if(k.add.length){lines.push(["h",k.p?"추가 품목":"품목"]);k.add.forEach(l=>lines.push(["n",l.n+rn(l),won(l.amt)]))}
     if(k.opts.length){lines.push(["h","옵션 · 스위치"]);k.opts.forEach(l=>lines.push(["n",l.n+rn(l),l.ask?"상담 후 결정":won(l.amt)]))}
     if(!lines.length)lines.push(["s","고른 항목이 없습니다",""]);
-    const ph=Math.round((W-pad*2)*GN.PLAN.h/GN.PLAN.w),lh={h:46,b:40,n:38,s:32},H=pad+70+ph+30+lines.reduce((a,l)=>a+lh[l[0]],0)+178;
+    const ph=Math.round((W-pad*2)*GN.PLAN.h/GN.PLAN.w),lh={h:46,b:40,n:38,s:32},H=pad+70+ph+30+lines.reduce((a,l)=>a+lh[l[0]],0)+212;
     const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
     g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#0f6e7c";g.fillRect(0,0,W,10);
     g.fillStyle="#18222a";g.font=`800 38px ${F}`;g.fillText("공간누리 셀프 견적",pad,pad+40);
@@ -241,7 +242,7 @@
       g.textAlign="right";g.fillStyle=b==="포함"?"#b7700a":t==="s"?"#74818a":"#18222a";g.fillText(b,W-pad,y-12);g.textAlign="left"});
     y+=24;g.fillStyle="#18222a";g.fillRect(pad,y,W-pad*2,3);y+=56;
     g.font=`600 24px ${F}`;g.fillText("합계 (부가세 별도)",pad,y);g.font=`800 40px ${F}`;g.textAlign="right";g.fillText(won(k.total),W-pad,y+4);g.textAlign="left";
-    g.fillStyle="#74818a";g.font=`500 17px ${F}`;g.fillText("예시 도면 기준 예상 금액이며, 방문 실측 또는 상담을 거쳐 확정됩니다. 기존 회로 사용 기준.",pad,y+50);if(k.p&&T.pkRule)g.fillText(T.pkRule,pad,y+78);
+    g.fillStyle="#74818a";g.font=`500 17px ${F}`;g.fillText("예시 도면 기준 예상 금액이며, 방문 실측 또는 상담을 거쳐 확정됩니다. 기존 회로 사용 기준.",pad,y+50);if(k.p&&T.pkRule)g.fillText(T.pkRule,pad,y+78);g.fillStyle="#3c1e1e";g.font=`700 22px ${F}`;g.fillText("바로 상담 연결 · "+TEL,pad,y+(k.p&&T.pkRule?114:86));
     return await new Promise(r=>c.toBlob(r,"image/png"))};
   const fileName=()=>`gongganuri-quote-${new Date().toISOString().slice(0,10)}.png`;
   let planData=null,imgCache=null,imgKey="",imgJob=null,preT=0;
@@ -260,7 +261,7 @@
     catch(e){msg.textContent="이미지를 만들지 못했어요. 글로 복사를 이용해 주세요."}});
   const doShare=blob=>{const file=new File([blob],fileName(),{type:"image/png"});
     if(!inApp&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:"공간누리 셀프 견적",text:`공간누리 셀프 견적 · 합계 ${won(calc().total)} (부가세 별도)`}).then(()=>{msg.textContent="공유 창에서 카카오톡을 골라 보내 주세요."})
+      navigator.share({files:[file],title:"공간누리 셀프 견적",text:`공간누리 셀프 견적 · 합계 ${won(calc().total)} (부가세 별도)\n바로 상담 연결: ${TEL}`}).then(()=>{msg.textContent="공유 창에서 카카오톡을 골라 보내 주세요."})
         .catch(e=>{if(e&&e.name==="AbortError")return;showImg(blob,"이미지를 길게 눌러 저장한 뒤, 카카오톡 상담창에 올려 주세요.")})}
     else showImg(blob,mobile||inApp?"이미지를 길게 눌러 저장한 뒤, 카카오톡 상담창에 올려 주세요.":"이미지를 마우스 오른쪽 버튼으로 저장(또는 복사)한 뒤, 카카오톡 상담창에 올려 주세요.")};
   /* 공유 창은 누른 순간에 열어야 해서(아이폰 등), 미리 만들어 둔 이미지를 바로 씀 */
@@ -268,8 +269,7 @@
     msg.textContent="견적서 이미지를 만드는 중이에요…";getImage().then(b=>{msg.textContent="";doShare(b)}).catch(()=>{msg.textContent="이미지를 만들지 못했어요. 글로 복사를 이용해 주세요."})};
   document.getElementById("share").addEventListener("click",shareNow);
   /* 패키지 아래: 카카오톡 보내기 · 바로 상담 연결 */
-  {const tel=((cfg.support||{}).tel||"010-3105-1164"),a=document.getElementById("pkcall");a.href="tel:"+tel.replace(/[^0-9+]/g,"");document.getElementById("pktel").textContent=tel;
-    document.getElementById("pkshare").addEventListener("click",()=>{const m=missing();if(m.length){guard();return}shareNow();if(!mobile&&!inApp)document.getElementById("est").scrollIntoView({behavior:"smooth",block:"start"})})}
+  ["call","icall"].forEach(id=>{const a=document.getElementById(id);if(a)a.href="tel:"+TEL.replace(/[^0-9+]/g,"")});document.getElementById("tel").textContent=TEL;
   renderPlanQ();renderPk();all();
   /* 뒤로 가기로 돌아와도 도배 질문부터 */
   window.addEventListener("pageshow",e=>{if(e.persisted&&wall&&!new URLSearchParams(location.search).get("pkg")){wall=null;renderPlanQ();scrollTo({top:0})}});

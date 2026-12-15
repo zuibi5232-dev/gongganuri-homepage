@@ -35,7 +35,7 @@ window.GN=(()=>{
     tv3:{img:"img/tv/tv3.jpg",desc:"매립박스와 하단 간접조명, 선반을 조합한 시공입니다. 수평 선반과 은은한 빛으로 정돈된 거실을 연출합니다. 사운드바가 있다면 추천합니다.",spec:["TV 매립박스 제작 및 설치","전기 배선 및 UTP 통신선 포설","TV 벽면 하단 LED 간접조명","하단 선반 구조 제작 및 설치"]}
   };
   const DEFAULT={
-    ver:3,rev:14,
+    ver:3,rev:15,
     products:[
       P("w-sq","무몰딩 사각 우물조명","well-sq",650000),P("w-rd","무몰딩 라운드 우물조명","well-rd",750000),
       P("w-film","목공+필름 심플 우물조명","well-sq",600000),P("w-film-rd","목공+도배 라운드 우물조명","well-rd",850000),P("w-pvc","PVC 한방 라운드 우물조명","well-rd",490000),P("w-kitchen","주방 우물조명 (거실 동일 디자인)","well-sq",500000),P("w-kflat","우물천장 평탄화","well-sq",500000),
@@ -79,14 +79,14 @@ window.GN=(()=>{
     ],
     /* 패키지 구성: 배치 id, 고객 선택형 배치는 "배치id@제품id" */
     packages:[
-      {id:"A",code:"A",img:"img/pkg/a.jpg",wall:"none",name:"A. 실링팬+도배 가성비",price:800000,note:"실링팬 보강, 거실 스위치 회로 연결, 우물 안 도배 포함 · 실링팬 제품은 따로 선택",fanReq:true,inc:["pA-wide","pA-spot"]},
+      {id:"A",code:"A",img:"img/pkg/a.jpg",wall:"none",name:"A. 실링팬+도배 가성비 1",price:800000,note:"실링팬 보강, 거실 스위치 회로 연결, 우물 안 도배 포함 · 실링팬 제품은 따로 선택",fanReq:true,inc:["pA-wide","pA-spot"]},
       {id:"E",code:"B",img:"img/pkg/e.jpg",wall:"none",name:"B. 실링팬+도배 가성비 2",price:850000,note:"실링팬 보강, 무선 스위치 포함 · 실링팬 제품은 따로 선택",fanReq:true,sw:"무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],tip:"각 방 실링팬 설치 시 도배는 상담 후 결정합니다.",inc:["pB-slim","p-spot6","l-cove"]},
-      {id:"B",code:"C",img:"img/pkg/b.jpg",wall:"none",name:"C. 목공+필름 우물조명",price:1150000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],tip:"각 방 실링팬 설치 시 도배는 상담 후 결정합니다.",inc:["l-well@w-film","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]},
-      {id:"F",code:"D",img:"img/pkg/f.jpg",wall:"none",name:"D. 목공+도배 라운드 우물조명",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-film-rd","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]},
+      {id:"B",code:"C",img:"img/pkg/b.jpg",wall:"none",name:"C. 목공+필름 사각",price:1150000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],tip:"각 방 실링팬 설치 시 도배는 상담 후 결정합니다.",inc:["l-well@w-film","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]},
+      {id:"F",code:"D",img:"img/pkg/f.jpg",wall:"none",name:"D. 목공+도배 라운드",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-film-rd","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]},
       {id:"G",code:"1",img:"img/pkg/g.jpg",wall:"full",name:"1. 미니멀 거실 패키지",price:800000,note:"무몰딩 사각 우물조명, 커튼박스 간접조명",inc:["l-well@w-sq","l-cove"]},
       {id:"H",code:"2",img:"img/pkg/h.jpg",wall:"full",name:"2. 라운드 거실 패키지",price:1000000,note:"터치 무선 스위치 포함",sw:"터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000}],inc:["l-well@w-rd","l-cove","p-cob6"]},
-      {id:"C",code:"3",img:"img/pkg/c.jpg",wall:"full",name:"3. 무몰딩 사각 우물조명",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-sq","l-multi-out","l-cove","h-shoe","ba1","ba2","p-hspot"]},
-      {id:"D",code:"4",img:"img/pkg/d.jpg",wall:"full",name:"4. 무몰딩 라운드 우물조명",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-rd","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]}
+      {id:"C",code:"3",img:"img/pkg/c.jpg",wall:"full",name:"3. 무몰딩 사각 패키지",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-sq","l-multi-out","l-cove","h-shoe","ba1","ba2","p-hspot"]},
+      {id:"D",code:"4",img:"img/pkg/d.jpg",wall:"full",name:"4. 무몰딩 라운드 패키지",price:1300000,note:"6구 터치 무선 스위치 포함",sw:"6구 터치 무선 스위치",swUp:[{id:"ks",name:"유선스위치 (KS)",price:100000},{id:"eu",name:"유선스위치 (유럽형)",price:150000}],inc:["l-well@w-rd","p-spot6","l-cove","h-shoe","ba1","ba2","p-kspot","p-hspot"]}
     ],
     /* when: 그 종류를 골랐을 때 / "pkg": 패키지를 골랐을 때 (pkgs에 적힌 패키지만, 비우면 전부) */
     options:[
@@ -208,6 +208,8 @@ window.GN=(()=>{
     /* rev 14: D 가격 130만, 광폭 안내는 패키지 기준 문구(pkRule)로 옮김 */
     if(!(v.rev>=14)){v.rev=14;const f=(v.packages||[]).find(k=>k.id==="F");if(f&&!f.price)f.price=1300000;
       const o=(v.options||[]).find(o=>o.id==="b-silk");if(o&&o.note==="광폭 우물천장은 현장 확인 후 추가 비용이 발생할 수 있습니다.")delete o.note}
+    /* rev 15: 패키지 제목 (12-15 사용자) */
+    if(!(v.rev>=15)){v.rev=15;const OLD={"A": "A. 실링팬+도배 가성비", "B": "C. 목공+필름 우물조명", "F": "D. 목공+도배 라운드 우물조명", "C": "3. 무몰딩 사각 우물조명", "D": "4. 무몰딩 라운드 우물조명"};(v.packages||[]).forEach(k=>{const d=DEFAULT.packages.find(x=>x.id===k.id);if(d&&(k.name===OLD[k.id]||k.name===d.name))k.name=d.name})}
     ["tiers","support","company","showroom","eventIntro","events","cases","paper"].forEach(k=>{if(v[k]==null)v[k]=clone(DEFAULT[k])});
     v.support=Object.assign(clone(DEFAULT.support),v.support);v.showroom=Object.assign(clone(DEFAULT.showroom),v.showroom);v.company=Object.assign(clone(DEFAULT.company),v.company);v.cases=Object.assign(clone(DEFAULT.cases),v.cases);
     v.packages.forEach((k,i)=>{if(!k.img){const d=DEFAULT.packages.find(x=>x.id===k.id);k.img=d?d.img:IMGS[i%IMGS.length]}});return v};
