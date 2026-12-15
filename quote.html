@@ -188,6 +188,10 @@
 /* 패키지 옵션 · 스위치 */
 .extra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 0;padding:12px 14px;border-radius:var(--r-l);background:var(--panel);border:1px solid var(--line)}
 .extra[hidden]{display:none}
+.pkact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pkact .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;flex:1 1 220px;max-width:340px;font-weight:700}
+.req{color:#c2410c;font-weight:700}
+.paper{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .extra h3{font-size:14px;margin-right:4px}
 .extra .ch{width:auto;min-height:38px;border-color:var(--line-strong);border-radius:999px;padding:6px 14px}
 .extra small{color:var(--muted);font-size:12px}
@@ -203,7 +207,7 @@ dialog{border:0;border-radius:var(--r-l);padding:22px;max-width:min(90vw,380px);
 dialog::backdrop{background:rgb(22 35 44/.5)}
 dialog h3{font-size:17px;color:var(--danger)}
 #imgdlg{max-width:min(94vw,460px)}#imgdlg h3{color:var(--ink,#18222a)}#imgdlg p{margin:0 0 14px;font-size:13px}
-dialog p{margin:8px 0 18px;color:var(--ink-soft)}
+dialog p{margin:8px 0 18px;color:var(--ink-soft);white-space:pre-line;text-align:left}
 dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
 
 </style>
@@ -220,6 +224,7 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
   <section class="qs" aria-labelledby="s1" id="pksec"><div class="st"><b>01</b><h2 id="s1">패키지 선택</h2><span>하나만 고를 수 있어요</span></div>
     <div class="pk" id="pk" role="radiogroup" aria-label="조명 패키지"></div>
     <div class="extra" id="extra" hidden></div>
+    <div class="pkact"><button class="btn kk" type="button" id="pkshare">카카오톡으로 견적 보내기</button><a class="btn" id="pkcall" href="tel:01031051164">바로 상담 연결 · <span id="pktel">010-3105-1164</span></a></div>
   </section>
 
   <section class="qs" aria-labelledby="s2"><div class="st"><b>02</b><h2 id="s2">공간별로 고르기</h2></div>
@@ -246,7 +251,7 @@ dialog button{min-height:42px;padding:0 28px;border-radius:var(--r);border:0;bac
 <dialog id="dlg"><h3 id="dt">알림</h3><p id="dm"></p><button type="button" id="dok">확인</button></dialog>
 <script src="site-config.js"></script>
 <script src="site.js"></script>
-<script src="quote-core.js?v=1215f"></script>
-<script src="quote-app.js?v=1215f"></script>
+<script src="quote-core.js?v=1215g"></script>
+<script src="quote-app.js?v=1215g"></script>
 </body>
 </html>
