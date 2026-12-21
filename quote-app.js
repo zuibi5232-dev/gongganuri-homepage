@@ -290,13 +290,16 @@
   const shareNow=()=>{if(!guard())return;if(imgCache&&imgKey===stKey()){doShare(imgCache);return}
     msg.textContent="견적서 이미지를 만드는 중이에요…";getImage().then(b=>{msg.textContent="";doShare(b)}).catch(()=>{msg.textContent="이미지를 만들지 못했어요. 글로 복사를 이용해 주세요."})};
   document.getElementById("share").addEventListener("click",shareNow);
-  /* 공간누리에 바로 보내기: 관리자 고객센터 탭의 '견적 자동 수신 주소'(구글 Apps Script)가 있을 때만 보임.
-     그 주소로 견적 글·이미지·연락처를 보내면, 그쪽에서 사장님 카톡(나에게 보내기)·메일·시트로 전달함. 비밀 키는 이 코드에 없음. */
-  const RELAY=((cfg.support||{}).relay||"").trim(),sdlg=document.getElementById("senddlg"),sbtn=document.getElementById("send");
-  if(/^https:\/\/script\.google\.com\//.test(RELAY)&&sdlg&&sbtn){sbtn.hidden=false;
-    const $=id=>document.getElementById(id),smsg=$("sf-msg"),go=$("sf-go");
+  /* 바로 상담 연결: 관리자 고객센터 탭의 '견적 자동 수신 주소'(구글 Apps Script)가 있으면,
+     누를 때 연락처 창을 먼저 띄워 견적을 사장님 카톡(나에게 보내기)·메일·시트로 보낸 뒤 전화를 연결함.
+     주소가 없으면 예전처럼 바로 전화. 비밀 키는 이 코드에 없음. */
+  const RELAY=((cfg.support||{}).relay||"").trim(),sdlg=document.getElementById("senddlg"),cbtn=document.getElementById("call");
+  const telHref="tel:"+TEL.replace(/[^0-9+]/g,"");
+  if(/^https:\/\/script\.google\.com\//.test(RELAY)&&sdlg&&cbtn){
+    const $=id=>document.getElementById(id),smsg=$("sf-msg"),go=$("sf-go"),dial=()=>{location.href=telHref};
     const toData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r("");f.readAsDataURL(b)});
-    sbtn.addEventListener("click",()=>{if(!guard())return;smsg.textContent="";smsg.style.color="";go.disabled=false;go.textContent="보내기";sdlg.showModal();getImage().catch(()=>{})});
+    $("sf-tel").href=telHref;$("sf-tel").addEventListener("click",()=>sdlg.close());
+    cbtn.addEventListener("click",e=>{e.preventDefault();smsg.textContent="";smsg.style.color="";go.disabled=false;go.textContent="보내고 전화 연결";sdlg.showModal();getImage().catch(()=>{})});
     $("sf-cancel").addEventListener("click",()=>sdlg.close());
     $("sform").addEventListener("submit",async e=>{e.preventDefault();
       const phone=$("sf-phone").value.replace(/[^0-9]/g,"");
@@ -308,10 +311,11 @@
         total:won(k.total),pkg:k.p?k.p.name:"",text:quoteText(),page:location.href.slice(0,200),img};
       try{const r=await fetch(RELAY,{method:"POST",body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
         if(!j.ok)throw new Error(j.error||"fail");
-        smsg.style.color="var(--ok)";smsg.textContent="견적이 공간누리에 전달됐어요. 상담 시간 안에 연락드릴게요.";go.textContent="보냈어요";
-        msg.textContent="견적을 공간누리에 보냈어요. 곧 연락드릴게요."}
-      catch(err){go.disabled=false;go.textContent="다시 보내기";smsg.style.color="";
-        smsg.textContent=err.message==="busy"?"잠시 후 다시 보내 주세요.":err.message==="phone"?"연락처를 정확히 넣어 주세요.":`전송이 안 됐어요. 카카오톡으로 보내기나 ${TEL} 전화로 연락 주세요.`}});
+        smsg.style.color="var(--ok)";smsg.textContent=`견적을 보냈어요. 전화를 연결할게요. (${TEL})`;go.textContent="보냈어요";
+        msg.textContent=`견적을 공간누리에 보냈어요. 상담 전화: ${TEL}`;setTimeout(dial,600)}
+      catch(err){
+        if(err.message==="phone"){go.disabled=false;go.textContent="보내고 전화 연결";smsg.style.color="";smsg.textContent="연락처를 정확히 넣어 주세요.";return}
+        smsg.style.color="";smsg.textContent=`견적 전송이 안 됐어요. 전화로 바로 연결할게요. (${TEL})`;go.textContent="전화 연결 중";setTimeout(dial,1200)}});
   }
   /* 패키지 아래: 카카오톡 보내기 · 바로 상담 연결 */
   ["call","icall"].forEach(id=>{const a=document.getElementById(id);if(a)a.href="tel:"+TEL.replace(/[^0-9+]/g,"")});
