@@ -252,7 +252,7 @@
 {
   const cfg=GN.load(),esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
   /* 패키지 카드: 관리자 화면에서 확정한 구성 그대로 */
-  document.getElementById("pkgs").innerHTML=cfg.packages.map(k=>`<article class="card pkg"><img class="ph-img" src="${esc(k.img)}" alt="" loading="lazy"><div class="bd"><h3>${esc(k.id)} 패키지<small>${esc(k.name.replace(/^[A-Z]\.\s*/,""))}</small></h3><span class="bar"></span><ul>${GN.pkgList(cfg,k).map(t=>`<li>${esc(t)}</li>`).join("")}${k.note?`<li>${esc(k.note)}</li>`:""}</ul><p class="pr">${GN.won(k.price).replace("원","")}<small>원</small></p><a class="btn dk go" href="quote.html?pkg=${encodeURIComponent(k.id)}">이 패키지로 견적 보기</a></div></article>`).join("");
+  document.getElementById("pkgs").innerHTML=cfg.packages.map(k=>`<article class="card pkg"><img class="ph-img" src="${esc(k.img)}" alt="" loading="lazy"><div class="bd"><h3>${esc(k.code||k.id)} 패키지<small>${esc(k.name.replace(/^[A-Z0-9]+\.\s*/,"").replace(/\s*패키지$/,""))}</small></h3><span class="bar"></span><ul>${GN.pkgList(cfg,k).map(t=>`<li>${esc(t)}</li>`).join("")}${k.note?`<li>${esc(k.note)}</li>`:""}</ul><p class="pr">${GN.won(k.price).replace("원","")}<small>원</small></p><a class="btn dk go" href="quote.html?pkg=${encodeURIComponent(k.id)}">이 패키지로 견적 보기</a></div></article>`).join("");
 
 }
 </script>
