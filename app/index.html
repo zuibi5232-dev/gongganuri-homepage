@@ -236,8 +236,14 @@ textarea.ag{overflow:hidden;resize:none}
 .dw .bar1{display:flex;gap:4px;padding:6px;overflow-x:auto;background:#1d1c1a;flex:none;scrollbar-width:none}
 .dw .bar1 button{flex:none;min-height:42px;min-width:42px;border:1px solid #4a4740;border-radius:8px;background:#2c2a27;color:#fff;font-size:13px;font-weight:700;padding:0 8px;display:flex;align-items:center;gap:4px}
 .dw .bar1 button.on{background:var(--acc);color:#1b1a17;border-color:var(--acc)}
-.dw .stage{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;touch-action:none}
-.dw canvas{background:#fff;max-width:100%;max-height:100%;touch-action:none}
+.dw .gap{flex:1}.dw input{flex:none;width:120px;border-radius:8px;border:1px solid #4a4740;background:#2c2a27;color:#fff;padding:0 8px;font-size:16px}
+.dw .stw{flex:1;min-height:0;position:relative}
+.dw .stage{position:absolute;inset:0;overflow:auto;display:flex;touch-action:none;overscroll-behavior:contain}
+.dw canvas{background:#fff;margin:auto;flex:none;touch-action:none}
+.dw .zm{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.dw .zm button{min-width:52px;min-height:50px;border:0;background:#1d1c1a;color:#fff;font-weight:700;font-size:20px}.dw .zm #dwz{font-size:14px;min-width:62px}
+.sheet.up1{z-index:60}.leave{display:grid;gap:8px;margin-top:16px}
+.up.ov{border-color:var(--acc);background:var(--soft)}.pcon{display:none}
 .dot{width:18px;height:18px;border-radius:50%;display:inline-block;border:2px solid #fff}
 .ai{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel);margin-top:8px;font-size:14px}
 .mk{position:relative}.mk img{width:100%;display:block;border-radius:8px}
@@ -416,6 +422,44 @@ textarea.ag.one{min-height:0;padding:10px 6px;line-height:1.35}
 .dlg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 40px;gap:8px 10px;align-items:end}.dlg .x{height:48px}.dlg .all{grid-column:1/3}
 .dlg .f:nth-of-type(4){grid-column:2/3}
 .bx>.item{background:var(--soft);border:0;border-radius:12px;padding:12px;margin:0 0 10px}
+
+/* ---------- PC: 왼쪽 메뉴, 넓은 화면은 여러 칸 ---------- */
+@media(min-width:1000px){
+.pcon{display:block}
+body{padding:0 0 32px 104px}
+.bn{right:auto;top:0;width:104px;border:0;border-right:1px solid var(--line);padding:16px 0}
+.bn div{display:flex;flex-direction:column;gap:4px;margin:0}
+.bn a{min-height:76px;font-size:14px}.bn a:hover{color:var(--ink)}
+.bn a.on::before{left:0;right:auto;top:14px;bottom:14px;width:4px;height:auto;border-radius:0 4px 4px 0}
+.wrap{max-width:none}
+.top,.dtop,.tabs,.sec{padding-inline:max(28px,calc((100% - 1320px)/2))}
+.sec{padding-top:20px}
+.toast{bottom:32px;margin-left:52px}
+.sheet>div{max-width:620px;padding:24px}.sheet.wide1>div{max-width:920px}
+.tabs{grid-template-columns:repeat(8,minmax(0,1fr))}
+.tab:hover:not(.on){background:var(--soft)}
+.dtop .qk{max-width:620px}.dtop .talk{max-width:620px}
+.kt{max-width:620px}
+.dw .bar1{flex-wrap:wrap;padding-inline:12px}
+/* 홈: 왼쪽 상담·시공·마감, 오른쪽 달력과 준비 */
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-rows:auto auto 1fr;gap:0 28px;margin-top:8px}
+.hgrid .st0,.hgrid .st2,.hgrid .st3{grid-column:1}.hgrid .st1{grid-column:2;grid-row:1/4}
+.hgrid.one{display:block}
+.hgrid .st1,.hgrid.one .stsec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-content:start}
+.hgrid .st1>h2,.hgrid .st1>.cbox,.hgrid.one .stsec>h2,.hgrid.one .stsec>.none{grid-column:1/-1}
+.cbox .mcal button{min-height:84px}.cbox .ec{font-size:12px}
+/* 스케줄: 달력과 그날 일정을 나란히 */
+.sgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+.sgrid .mcal button{min-height:112px}.sgrid .ec{font-size:13px}.sgrid>div>h2:first-child{margin-top:6px!important}
+/* 현장·상담·문구·인원: 묶음을 두 칸으로 */
+#panel,.cons,body[data-view=msgs] .sec,body[data-view=people] .sec,body[data-view=costs] .sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#panel>*,.cons>*,body[data-view=msgs] .sec>*,body[data-view=people] .sec>*,body[data-view=costs] .sec>*{grid-column:1/-1;margin-block:0!important}
+#panel>.bx,#panel>.item,.cons>.bx,body[data-view=msgs] .sec>.bx,body[data-view=people] .sec>.bx,body[data-view=costs] .sec>.bx{grid-column:auto}
+#panel>.bx:only-of-type,.cons>.bx:only-of-type{grid-column:1/-1}
+body[data-view=admin] .lst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash] .sec>*,body[data-view=after] .sec>*,body[data-view=inv] .sec>*,body[data-view=vendor] .sec>*,body[data-view=mat] .sec>*{max-width:900px}
+.scr{max-height:60vh}
+}
 [hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:#1d1c1a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate h1{font-size:26px;margin:14px 0 6px}#gate p{color:#cfcabf;margin:0 0 20px}#gate .btn{min-width:240px;min-height:52px;font-size:17px}@media(max-width:480px){.top h1{font-size:22px;white-space:nowrap}}
 </style>
 </head>
@@ -467,7 +511,7 @@ const est0=()=>({vat:'별도',items:[],files:[],pages:[],note:''});
 const entry=(kind,date)=>({id:uid(),date:date||today(),time:'',kind,summary:'',transcript:'',next:'',audio:[],photos:[],draws:[],est:est0()});
 function fill(o,d){for(const k in d){if(o[k]==null||typeof o[k]!==typeof d[k]||Array.isArray(d[k])!==Array.isArray(o[k]))o[k]=clone(d[k]);else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))fill(o[k],d[k])}return o}
 function normE(e){fill(e,entry(e.kind||'전화',e.date));if(e.kind==='현장 상담')e.kind='현장';if(!KINDS.includes(e.kind))e.kind='전화';e.est.items.forEach(it=>fill(it,{name:'',qty:'1',price:''}));return e}
-function normC(c){if(c.apt&&!c.addr)c.addr=c.apt;fill(c,{phone:c.id||'',name:'',contactName:'',addr:'',status:0,memo:'',sends:[],siteId:'',photos:[],studio:[],planDate:'',planText:'',wall:'',driveIds:[],entries:[],finalEid:'',gcal:{},created:today()});if(c.status===1)c.status=0;c.entries.forEach(normE);return c}
+function normC(c){if(c.apt&&!c.addr)c.addr=c.apt;fill(c,{phone:c.id||'',name:'',contactName:'',addr:'',status:0,memo:'',sends:[],siteId:'',photos:[],planDate:'',planText:'',wall:'',driveIds:[],entries:[],finalEid:'',gcal:{},created:today()});if(c.status===1)c.status=0;c.entries.forEach(normE);return c}
 function siteDef(){return{name:'',stage:0,created:today(),consultId:'',info:{customer:'',phone:'',address:'',memo:'',phones:[]},calls:[],sched:{consultDate:'',planDate:'',start:'',end:'',time:'',endTime:'',memo:''},closes:[],closeMemo:'',done:false,doneDate:'',sign:null,est:est0(),adds:[],after:[],musts:[],talkNote:'',aiNote:'',ended:null,pay:{total:'',dep:{amount:'',date:'',paid:false},p1:{amount:'',date:'',paid:false},p2:{amount:'',date:'',paid:false},bal:{date:'',paid:false}},prep:{work:[],matOk:{},protect:'바닥+엘리베이터',protectMemo:'',smart:false,items:[],smartItems:[],smartMemo:''},field:{pwCommon:'',pwHome:'',hours:'',parking:'',note:''},checks:{before:[],after:[]},mat:{wells:[],t5s:[],sensors:[],curtains:[],sink:{lens:L0(),slim:''},shoe:{sensor:'없음',lens:L0()},bath:{sensor:'없음',lens:L0()},dls:[],fans:[],etc:[],temp:''},plans:[],planNote:'',partners:[],crew:[],finish:[],care:{recontact:'',asEnd:'',review:'',memo:'',memos:[]},as:[],costs:[],photos:[],gcal:{},sends:[]}}
 function blank(name){const s=siteDef();s.id=uid();s.name=name||'';s.prep.work=WORKS.map(([k])=>({k,on:false,qty:'',t:''}));Object.entries(PREP0).forEach(([c,a])=>a.forEach(t=>s.prep.items.push({cat:c,t,txt:'',qty:'',done:false})));s.v2=1;s.checks.before=BEFORE0.map(t=>({t,done:false}));s.checks.after=AFTER0.map(t=>({t,done:false}));s.prep.smartItems=SMART0.map(t=>({t,done:false}));return s}
 function normS(s){const old=Array.isArray(s.prep)?s.prep:null;if(old)delete s.prep;const oldPays=s.sched&&s.sched.pays;const oldCare=s.care||{};fill(s,siteDef());if(old&&!s.prep.items.length)s.prep.items=old.filter(x=>x.done).map(x=>({cat:'기타',t:x.t,qty:'',done:true}));if(!s.prep.items.length){s.v2||(s.v2=0);Object.entries(PREP0).forEach(([c,a])=>a.forEach(t=>s.prep.items.push({cat:c,t,txt:'',qty:'',done:false})))}if(!s.checks.before.length&&!s.checks.after.length){s.checks.before=BEFORE0.map(t=>({t,done:false}));s.checks.after=AFTER0.map(t=>({t,done:false}))}if(!s.prep.smartItems.length)s.prep.smartItems=SMART0.map(t=>({t,done:false}));if(Array.isArray(oldPays)&&!num(s.pay.dep.amount)){const d=oldPays.find(p=>/계약/.test(p.label||''));if(d)s.pay.dep={amount:d.amount||'',date:d.date||'',paid:!!d.paid};const b=oldPays.find(p=>/잔금/.test(p.label||''));if(b)s.pay.bal={date:b.date||'',paid:!!b.paid}}if(s.sched.pays)delete s.sched.pays;if(oldCare.warranty&&!s.care.asEnd)s.care.asEnd=oldCare.warranty;['wells','t5s','sensors','curtains','dls','fans','etc'].forEach(k=>s.mat[k].forEach(x=>{if(!x.id)x.id=uid()}));s.mat.wells.forEach(w=>fill(w,{room:'거실',custom:'',lines:'1',temp:'',sides:{L:L0(),R:L0(),T:L0(),B:L0()}}));s.mat.curtains.forEach(w=>fill(w,{room:'거실',custom:'',lens:L0()}));s.mat.t5s.forEach(w=>{fill(w,{room:'',lens:L0()});if(w.room==='사용자 지정')w.room=w.custom||'';delete w.custom});s.as.forEach(a=>{if(!a.id)a.id=uid()});s.partners.forEach(p=>{if(!p.id)p.id=uid()});s.est.items.forEach(it=>fill(it,{name:'',qty:'1',price:''}));if(s.done&&!s.doneDate)s.done=false;['after','musts','crew'].forEach(k=>s[k].forEach(x=>{if(!x.id)x.id=uid()}));s.closes.forEach(c=>{if(!c.id)c.id=uid()});if(!s.v2)toV2(s);WORKS.forEach(([k])=>{if(!s.prep.work.some(w=>w.k===k))s.prep.work.push({k,on:false,qty:'',t:''})});s.stage=stageOf(s);return s}
@@ -663,10 +707,11 @@ function rHome(){
   let body='';
   if(window.phoneRec)body+=phoneRec.card();
   body+=`<input class="search" id="cq" type="search" placeholder="번호·주소·이름 검색" value="${esc(cq)}" aria-label="검색">`;
+  body+=`<div class="hgrid${mainStage>=0?' one':''}">`;
   STAGES.forEach((st,i)=>{if(i===4||mainStage>=0&&mainStage!==i)return;let inner='';
     if(i===0){const L=cons.filter(cM).sort((a,b)=>{const x=lastE(a).date||'',y=lastE(b).date||'';return x===y?(b.updated||0)-(a.updated||0):x<y?1:-1});let last=null;inner=L.map(c=>{const d=lastE(c).date||'',h=d!==last?`${last===null?'':'</div>'}<div class="dgrp">${esc(dlabel(d))}</div><div class="lst">`:'';last=d;return h+crow(c)}).join('')+(L.length?'</div>':'')}
     else inner=(i===1?homeCal(sM):'')+by(i).filter(sM).map(siteCard).join('');
-    body+=`<section class="stsec"><h2>${st} <span class="cn">${cnt[i]}</span></h2>${inner||none(ql?'찾는 내용이 없어요.':`진행 중인 ${st} 현장이 없어요.`)}</section>`});
+    body+=`<section class="stsec st${i}"><h2>${st} <span class="cn">${cnt[i]}</span></h2>${inner||none(ql?'찾는 내용이 없어요.':`진행 중인 ${st} 현장이 없어요.`)}</section>`});body+='</div>';
   $app.innerHTML=`<div class="top">${topRow('공간누리 업무',status(),`<button class="btn acc" data-act="cnew">+ 새 현장</button>`)}<div class="pipe">${STAGES.slice(0,4).map((n,i)=>`<button class="stg${mainStage===i?' on':''}" data-act="mst" data-i="${i}" aria-pressed="${mainStage===i}"><b>${cnt[i]}</b><span>${n}</span></button>`).join('')}</div></div><div class="sec">${body}</div>`}
 function rAdmin(){const t=[['ops','운영관리','매출·지출·순이익'],['people','투입인원·협력업체','이름, 번호, 문자 문구'],['msgs','문구','고객에게 보낼 글과 가견적서'],['costs','자재 원가','T5·다운라이트·센서 원가'],['mat','자재 구매','업체 단가표, 명세서'],['after','사후관리 현장','A/S, 후기'],['trash','휴지통','지운 기록 되살리기'],['settings','설정','이메일, AI, 녹음, 백업']];$app.innerHTML=`<div class="top">${topRow('관리자','운영과 기본 설정')}</div><div class="sec"><div class="lst">${t.map(([h,n,d])=>`<a class="ar" href="#${h}"><b>${n}</b><span>${d}</span></a>`).join('')}</div></div>`}
 
@@ -675,8 +720,8 @@ function monthCells(y,m){const first=new Date(y,m,1),start=new Date(y,m,1-first.
 function rSched(){const ev=evts(),by={};ev.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));const t0=today();const cells=monthCells(calY,calM);const dayEv=by[selDay]||[];
 const cal=`<div class="mh"><button class="btn sm" data-act="mon" data-i="-1" aria-label="이전 달">‹</button><b>${calY}년 ${calM+1}월</b><button class="btn sm" data-act="mon" data-i="1" aria-label="다음 달">›</button></div><div class="mcal">${WEEK.map(w=>`<div class="wd">${w}</div>`).join('')}${cells.map(d=>{const k=ymd(d),e=by[k]||[];return`<button data-act="day" data-d="${k}" class="${d.getMonth()!==calM?'out ':''}${k===t0?'td ':''}${k===selDay?'sel':''}"><b>${d.getDate()}</b>${e.slice(0,3).map(x=>`<span class="ec ${x.k}">${esc(x.l)}</span>`).join('')}${e.length>3?`<span class="ec more">+${e.length-3}</span>`:''}</button>`}).join('')}</div>`;
 const lg=`<div class="lg"><span><i class="ec k-c">상담</i></span><span><i class="ec k-w">시공</i></span><span><i class="ec k-p">입금</i></span><span><i class="ec k-pt">협력</i></span><span><i class="ec k-as">A/S</i></span><span><i class="ec k-y">2차·희망일</i></span></div>`;
-$app.innerHTML=`<div class="top">${topRow('스케줄','상담·시공·결제·협력업체·A/S')}</div><div class="sec">${cal}${lg}<h2 style="margin-top:14px">${esc(dlabel(selDay))}</h2>${dayEv.length?dayEv.map(x=>`<a class="ev" href="${x.href}"><div class="d"><span class="ec ${x.k}" style="font-size:12px">${esc(x.l.split(' ')[0])}</span></div><div><div class="l">${esc(x.l.split(' ').slice(1).join(' '))}</div>${x.sub?`<div class="s">${esc(x.sub)}</div>`:''}</div></a>`).join(''):'<p class="note">일정이 없어요.</p>'}
-<h2 style="margin-top:22px">구글캘린더</h2><label class="sw"><input type="checkbox" id="gauto"${gOn?' checked':''}> 현장 일정이 바뀌면 자동으로 반영</label><div class="acts"><button class="btn ink" data-act="gall">모든 현장 지금 반영</button></div><p class="note">상담(쇼룸·현장), 시공, 2차시공, 받을 돈, 협력업체, A/S가 올라가요. 앱에서 지우면 캘린더에서도 지워져요.</p></div>`}
+$app.innerHTML=`<div class="top">${topRow('스케줄','상담·시공·결제·협력업체·A/S')}</div><div class="sec sgrid"><div>${cal}${lg}</div><div><h2 style="margin-top:14px">${esc(dlabel(selDay))}</h2>${dayEv.length?dayEv.map(x=>`<a class="ev" href="${x.href}"><div class="d"><span class="ec ${x.k}" style="font-size:12px">${esc(x.l.split(' ')[0])}</span></div><div><div class="l">${esc(x.l.split(' ').slice(1).join(' '))}</div>${x.sub?`<div class="s">${esc(x.sub)}</div>`:''}</div></a>`).join(''):'<p class="note">일정이 없어요.</p>'}
+<h2 style="margin-top:22px">구글캘린더</h2><label class="sw"><input type="checkbox" id="gauto"${gOn?' checked':''}> 현장 일정이 바뀌면 자동으로 반영</label><div class="acts"><button class="btn ink" data-act="gall">모든 현장 지금 반영</button></div><p class="note">상담(쇼룸·현장), 시공, 2차시공, 받을 돈, 협력업체, A/S가 올라가요. 앱에서 지우면 캘린더에서도 지워져요.</p></div></div>`}
 
 /* ---------- 운영관리 ---------- */
 const FCAT={'수입':['현장 입금','추가 공사','기타 수입'],'지출':['자재','인건비','장비·공구','차량·유류','식대','임대료','광고','세금·보험','기타']};
@@ -729,8 +774,8 @@ ${e.items.length?`<div class="ehd"><span>품목</span><span>수량</span><span>�
 
 /* ---------- 도면 목록 ---------- */
 const DCATS=['도면','조명 배치','회로분리','현장 메모'];
-function drawsBlock(p,o={}){const a=getP(O(),p)||[];return`${a.map((d,i)=>{const im=d.ann||d.src;return`<div class="item"><div class="hd"><b>${esc(d.name||'도면 '+(i+1))} <span class="note">${esc(d.cat||'')} · ${esc(md(d.date))}</span></b>${del(p,i)}</div><a class="th" href="#" data-act="dview" data-p="${p}" data-i="${i}" style="display:block;background:var(--panel);border-radius:8px;overflow:hidden">${im?`<img src="_blob/${encodeURIComponent(im)}" alt="" style="width:100%;display:block" loading="lazy">`:'<div class="empty" style="border:0">빈 도면 · 그리기를 눌러 시작</div>'}</a><div class="grid" style="margin-top:8px"><label class="f"><span>이름</span><input data-k="${p}.${i}.name" value="${esc(d.name)}" placeholder="예: 거실·주방"></label><label class="f"><span>종류</span><select data-k="${p}.${i}.cat">${DCATS.map(c=>`<option${c===d.cat?' selected':''}>${c}</option>`).join('')}</select></label></div><div class="acts"><button class="btn acc sm" data-act="dedit" data-p="${p}" data-i="${i}">✎ 그리기·표시</button>${sample&&imgOK&&im?`<button class="btn ink sm" data-act="dai" data-p="${p}" data-i="${i}">AI로 정리</button>`:''}${d.ai?`<button class="btn sm" data-act="dview" data-p="${p}" data-i="${i}">정리 도면 보기</button>`:''}${o.toSite?`<button class="btn sm" data-act="dtosite" data-p="${p}" data-i="${i}">현장도면으로 보내기</button>`:''}</div>${d.ai?aiBox(d.ai):''}</div>`}).join('')}${upBtn(p,'도면 사진·PDF 올리기','image/*,application/pdf','draw')}<div class="acts" style="margin-top:-4px"><button class="btn sm" data-act="dblank" data-p="${p}">+ 빈 종이에 그리기</button></div>`}
-function aiBox(ai){return`<div class="ai">${ai.summary?`<div style="white-space:pre-wrap;margin-bottom:6px">${esc(ai.summary)}</div>`:''}${(ai.items||[]).length?`<table class="tbl"><tbody>${ai.items.map(x=>`<tr><td style="width:30px"><span class="ic">${iconSVG(x.type)}</span></td><td>${esc(x.room||'')}</td><td>${esc(x.name||ICONS[x.type]||x.type||'')}${x.note?` <span class="note">${esc(x.note)}</span>`:''}</td><td class="n">${esc(x.qty||'')}</td></tr>`).join('')}</tbody></table>`:''}</div>`}
+function drawsBlock(p,o={}){const a=getP(O(),p)||[];return`${a.map((d,i)=>{const im=d.ann||d.src;return`<div class="item"><div class="hd"><b>${esc(d.name||'도면 '+(i+1))} <span class="note">${esc(d.cat||'')} · ${esc(md(d.date))}</span></b>${del(p,i)}</div><a class="th" href="#" data-act="dview" data-p="${p}" data-i="${i}" style="display:block;background:var(--panel);border-radius:8px;overflow:hidden">${im?`<img src="_blob/${encodeURIComponent(im)}" alt="" style="width:100%;display:block" loading="lazy">`:'<div class="empty" style="border:0">빈 도면 · 그리기를 눌러 시작</div>'}</a><div class="grid" style="margin-top:8px"><label class="f"><span>이름</span><input data-k="${p}.${i}.name" value="${esc(d.name)}" placeholder="예: 거실·주방"></label><label class="f"><span>종류</span><select data-k="${p}.${i}.cat">${DCATS.map(c=>`<option${c===d.cat?' selected':''}>${c}</option>`).join('')}</select></label></div><div class="acts"><button class="btn acc sm" data-act="dedit" data-p="${p}" data-i="${i}">✎ 그리기·표시</button>${sample&&imgOK&&im?`<button class="btn ink sm" data-act="dai" data-p="${p}" data-i="${i}">AI로 정리</button>`:''}${d.ai?`<button class="btn sm" data-act="dview" data-p="${p}" data-i="${i}">정리 도면 보기</button>`:''}${o.toSite?`<button class="btn sm" data-act="dtosite" data-p="${p}" data-i="${i}">현장도면으로 보내기</button>`:''}</div>${d.ai?aiBox(d.ai):''}</div>`}).join('')}${upBtn(p,'스튜디오 도면 올리기 (사진·PDF)','image/*,application/pdf','draw')}<p class="note pcon">스튜디오 화면을 캡처한 뒤 Ctrl+V로 붙여넣거나, 파일을 끌어다 놓아도 돼요.</p>${''}<div class="acts" style="margin-top:-4px"><button class="btn sm" data-act="dblank" data-p="${p}">+ 빈 종이에 그리기</button></div>`}
+function aiBox(ai){return`<div class="ai">${ai.summary?`<div style="white-space:pre-wrap;margin-bottom:6px">${esc(ai.summary)}</div>`:''}${(ai.rows||ai.items||[]).length?`<table class="tbl"><tbody>${(ai.rows||ai.items).map(x=>`<tr><td style="width:30px"><span class="ic">${iconSVG(x.type)}</span></td><td>${esc(x.room||'')}</td><td>${esc(x.name||ICONS[x.type]||x.type||'')}${x.note?` <span class="note">${esc(x.note)}</span>`:''}</td><td class="n">${esc(x.qty||'')}</td></tr>`).join('')}</tbody></table>`:''}</div>`}
 
 /* ---------- 상담 상세 ---------- */
 function kEntries(c,k){return c.entries.map((e,i)=>({e,i})).filter(x=>x.e.kind===k).sort((a,b)=>a.e.date<b.e.date?1:a.e.date>b.e.date?-1:0)}
@@ -751,7 +796,7 @@ function rConsult(){
     const rec=box(ph?'통화 내용':'상담 녹음·요약',`${audios(p+'.audio')||(ph?none('이 날짜에는 녹음이 없어요.'):'')}${ph?'':upBtn(p+'.audio','녹음 올리기','audio/*,.m4a,.mp4,.3gp,.aac',1)}${aiB||(hasA&&noT?'<p class="note">관리자 › 설정에서 AI를 연결하면 녹음이 텍스트와 요약으로 바뀌어요.</p>':'')}<label class="f" style="margin-top:12px"><span>요약</span><textarea class="ag" data-k="${p}.summary" placeholder="공사 범위, 조명 종류, 요청사항">${esc(e.summary)}</textarea></label>${fold('tx','녹음 텍스트',noT?'없음':e.transcript.trim().length+'자',`<textarea class="ag in" data-k="${p}.transcript" aria-label="녹음 텍스트" placeholder="갤럭시 '텍스트 변환' 결과를 붙여넣어도 돼요">${esc(e.transcript)}</textarea>`)}`,ph?`<span class="note">${esc(dt(e.date,ctime(e)))}</span>`:'');
     if(ph)ent=rec+(e.est.pages.length||e.est.items.length?box('견적서',estBlock(p+'.est')):'')+`<button class="btn del wide0" data-act="edel" data-i="${i}">이 통화 기록 삭제</button>`;
     else ent=box('상담 일정',`<div class="grid two2">${fld('날짜',p+'.date',e.date,{t:'date'})}${fld('시간',p+'.time',e.time,{t:'time'})}</div><p class="note">${c.gcal&&c.gcal['e'+e.id]?'구글캘린더에 올라가 있어요.':e.date<today()?'지난 상담이에요.':'날짜와 시간을 넣으면 구글캘린더에 자동으로 올라가요.'}</p>`)
-      +rec+box('스튜디오 자료',studioBlock(c),c.studio.length?`<span class="note">${c.studio.length}개</span>`:'')
+      +rec
       +`<section class="bx fdx">${fold('dr',cKind==='쇼룸'?'조명 배치·회로분리 도면':'도면',e.draws.length?e.draws.length+'장':'없음',drawsBlock(p+'.draws',{toSite:!!site}))}${cKind==='현장'?fold('pt','현장 사진',(e.photos||[]).length?e.photos.length+'장':'없음',upBtn(p+'.photos','현장 사진 올리기','image/*')+files(p+'.photos')):''}${fold('es','견적서',e.est.items.length?won(es.tot)+'원':e.est.pages.length?'원본 있음':'없음',estBlock(p+'.est'))}${fold('mg','기록 관리','',`<label class="f"><span>상담 종류 바꾸기</span><select data-k="${p}.kind">${KINDS.map(k=>`<option${k===e.kind?' selected':''}>${k}</option>`).join('')}</select></label><button class="btn del wide" data-act="edel" data-i="${i}">이 상담 기록 삭제</button>`)}</section>`}
   else ent=`<div class="empty">${ph?'통화 기록이 없어요. 통화 녹음이 들어오면 자동으로 나와요.':`${cKind}상담 기록이 없어요.<div class="acts" style="justify-content:center"><button class="btn ink" data-act="eadd" data-kind="${cKind}">+ ${cKind}상담 잡기</button></div>`}</div>`;
   const info=[c.planDate?'희망 '+md(c.planDate):c.planText?'희망 '+c.planText:'',c.wall?'도배 '+c.wall:'',c.name].filter(Boolean).map(esc).join(' · ')||'이름, 시공 희망일, 도배, 메모';
@@ -761,7 +806,6 @@ function rConsult(){
 <section class="bx fdx">${fold('ci','고객 정보',info,`<div class="grid">${fld('고객 이름','name',c.name)}${fld('폰 저장 이름','contactName',c.contactName,{ph:'폰과 똑같이'})}<label class="f"><span>시공 희망일</span><input type="date" data-k="planDate" value="${esc(c.planDate)}"></label><label class="f"><span>날짜 미정이면</span><input data-k="planText" value="${esc(c.planText)}" placeholder="예: 3월 초"></label><div class="f w"><span>도배</span>${seg('wall',c.wall,['유','무'])}</div>${area('메모','memo',c.memo,'고객 성향, 요청사항')}</div>`)}</section>
 <div class="kt" role="group" aria-label="상담 종류">${KINDS.map(k=>{const n=kShown(c,k).length;return`<button class="${k===cKind?'on':''}" data-act="ckind" data-k2="${k}">${k}상담${n?`<small>${n}</small>`:''}</button>`}).join('')}</div>
 ${ks.length?`<div class="dchips">${ks.map(x=>`<button class="dchip${sel&&x.e.id===sel.e.id?' on':''}" data-act="esel" data-id="${esc(x.e.id)}">${esc(dt(x.e.date,ctime(x.e)))}</button>`).join('')}${ph?'':`<button class="dchip" data-act="eadd" data-kind="${cKind}">+ 추가</button>`}</div>`:''}${ent}</div>`;grow()}
-function studioBlock(c){return`${(c.studio||[]).map((f,i)=>`<div class="ln"><a href="${esc(f.url||'#')}" target="_blank" rel="noopener">${esc(f.name||f.url)}</a><button class="x" data-act="sdel" data-i="${i}" aria-label="연결 해제">×</button></div>`).join('')||none('연결된 자료가 없어요.')}<div class="two"><button class="btn" data-act="studio">자료 찾기</button><button class="btn" data-act="slink">링크 넣기</button></div><p class="note">구글드라이브에서 파일 이름에 고객 번호나 이름이 든 자료를 자동으로 찾아요.</p>`}
 
 /* ---------- 확정: 상담 고르기 → 달력에서 날짜·시간 ---------- */
 let CF=null;
@@ -1150,42 +1194,97 @@ async function toMe(t){let cp=false;try{await navigator.clipboard.writeText(t);c
   if(cp)toast("복사했어요. 카톡 '나와의 채팅'에 붙여넣으세요",4000);else openSelf('현장 준비',t)}
 async function shareText(t){try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('복사했어요. 보낼 곳에 붙여넣으세요')}catch(e){openSelf('목록',t)}}
 /* ---------- 아이콘 ---------- */
-const ICONS={round:'원형 우물조명',square:'사각 우물조명',line:'라인·간접조명',dl:'다운라이트',fan:'실링팬',pendant:'펜던트',sw:'스위치',sensor:'센서',cb:'커튼박스 조명'};
-const ICP={round:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0',square:'M3 3h18v18H3zM7 7h10v10H7z',line:'M2 10h20v4H2z',dl:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 2v4M12 18v4M2 12h4M18 12h4',fan:'M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 10C10 6 10 3 12 2C14 3 14 6 12 10M14 12C18 10 21 10 22 12C21 14 18 14 14 12M12 14C14 18 14 21 12 22C10 21 10 18 12 14M10 12C6 14 3 14 2 12C3 10 6 10 10 12',pendant:'M12 2v8M5 18a7 7 0 0 1 14 0z',sw:'M7 3h10v18H7zM10 8h4v8h-4z',sensor:'M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 7a9 9 0 0 0 0 10M19 7a9 9 0 0 1 0 10',cb:'M2 8h20M2 16h20M5 8v8M19 8v8'};
+const ICONS={check:'체크',round:'원형 우물조명',square:'사각 우물조명',line:'라인·간접조명',dl:'다운라이트',fan:'실링팬',pendant:'펜던트',sw:'스위치',sensor:'센서',cb:'커튼박스 조명'};
+const ICP={check:'M4 13L10 19L21 5',round:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0',square:'M3 3h18v18H3zM7 7h10v10H7z',line:'M2 10h20v4H2z',dl:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 2v4M12 18v4M2 12h4M18 12h4',fan:'M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 10C10 6 10 3 12 2C14 3 14 6 12 10M14 12C18 10 21 10 22 12C21 14 18 14 14 12M12 14C14 18 14 21 12 22C10 21 10 18 12 14M10 12C6 14 3 14 2 12C3 10 6 10 10 12',pendant:'M12 2v8M5 18a7 7 0 0 1 14 0z',sw:'M7 3h10v18H7zM10 8h4v8h-4z',sensor:'M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 7a9 9 0 0 0 0 10M19 7a9 9 0 0 1 0 10',cb:'M2 8h20M2 16h20M5 8v8M19 8v8'};
 const iconSVG=(k,c='#1b1a17')=>`<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="${ICP[k]||'M6 6h12v12H6z'}"/></svg>`;
 
 /* ---------- 도면 편집기 ---------- */
 const newDraw=(src,name)=>({id:uid(),name:(name||'').replace(/\.[a-z0-9]+$/i,''),cat:'도면',src:src||'',ann:'',ops:[],date:today(),ai:null});
 let DW=null;
-async function openDraw(p,i){const d=getP(O(),p)[i];if(!d)return;let img=null;if(d.src){img=new Image();img.src='_blob/'+encodeURIComponent(d.src);try{await img.decode()}catch(e){toast('도면을 불러오지 못했어요');return}}let W=1600,H=1100;if(img){const r=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight));W=Math.round(img.naturalWidth*r);H=Math.round(img.naturalHeight*r)}
-DW={p,i,d,o:O(),kind:kindOf(),img,W,H,ops:clone(d.ops||[]),tool:'pen',c:'#e0201b',w:4,icon:'round',sz:1,pen:false,curOp:null};
-const el=document.createElement('div');el.className='dw';el.id='dw';el.innerHTML=`<div class="bar1"><button data-dw="close">닫기</button><button data-dw="save" class="on">저장</button><button data-dw="undo">↶ 되돌리기</button>${['#e0201b','#1f5fd1','#1b1a17','#f0a400','#1d8a4a'].map(c=>`<button data-dw="c" data-v="${c}" aria-label="색"><span class="dot" style="background:${c}"></span></button>`).join('')}<button data-dw="w" data-v="3">가늘게</button><button data-dw="w" data-v="8">굵게</button></div><div class="bar1"><button data-dw="t" data-v="pen" class="on">✎ 펜</button><button data-dw="t" data-v="erase">지우개</button>${Object.entries(ICONS).map(([k,n])=>`<button data-dw="i" data-v="${k}" title="${n}"><span class="ic">${iconSVG(k,'#fff')}</span>${n.replace(/ ?조명$/,'').replace('우물','')}</button>`).join('')}<button data-dw="t" data-v="text">가 글자</button><input id="dwt" placeholder="찍을 글자" style="flex:none;width:120px;border-radius:8px;border:1px solid #4a4740;background:#2c2a27;color:#fff;padding:0 8px"><button data-dw="sz" data-v="0.7">작게</button><button data-dw="sz" data-v="1.4">크게</button></div><div class="stage"><canvas id="dwc" width="${W}" height="${H}"></canvas></div>`;document.body.appendChild(el);
-const cv=document.getElementById('dwc');dwFit();dwRender();
-cv.addEventListener('pointerdown',dwDown);cv.addEventListener('pointermove',dwMove);cv.addEventListener('pointerup',dwUp);cv.addEventListener('pointercancel',dwUp);
+const DCOL=['#e0201b','#1f5fd1','#1b1a17','#f0a400','#1d8a4a'];
+const dwDirty=()=>!!DW&&JSON.stringify(DW.ops)!==DW.orig;
+/* 저장 전에 앱이 꺼져도 그리던 것을 잃지 않게 기기에 적어 둔다 */
+const dwDraft=v=>{try{localStorage.setItem('gnapp-draft',v?JSON.stringify(v):'')}catch(e){}};
+async function openDraw(p,i){const d=getP(O(),p)[i];if(!d||DW)return;const o=O(),kind=kindOf();let img=null;if(d.src){img=new Image();img.src='_blob/'+encodeURIComponent(d.src);try{await img.decode()}catch(e){toast('도면을 불러오지 못했어요');return}if(DW||O()!==o)return}let W=1600,H=1100;if(img){const r=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight));W=Math.round(img.naturalWidth*r);H=Math.round(img.naturalHeight*r)}
+DW={p,d,o,kind,img,W,H,ops:clone(d.ops||[]),orig:JSON.stringify(d.ops||[]),tool:img?'icon':'pen',c:DCOL[0],w:3,icon:'check',sz:1,z:1,pen:false,curOp:null,tap:null,pts:new Map(),pinch:null,busy:false};
+try{const f=JSON.parse(localStorage.getItem('gnapp-draft')||'null');if(f&&f.id===d.id&&f.orig===DW.orig&&f.ops.length){DW.ops=f.ops;toast('저장 안 한 그림을 다시 불러왔어요',3000)}}catch(e){}
+const tb=(a,v,on,h,t)=>`<button data-dw="${a}" data-v="${v}" class="${on?'on':''}"${t?` title="${t}" aria-label="${t}"`:''}>${h}</button>`;
+const el=document.createElement('div');el.className='dw';el.id='dw';el.innerHTML=`<div class="bar1"><button data-dw="close">← 나가기</button><button data-dw="undo">↶ 되돌리기</button><span class="gap"></span><button data-dw="save">저장</button><button data-dw="done" class="on">완성</button></div>
+<div class="bar1">${tb('i','check',DW.tool==='icon',`<span class="ic">${iconSVG('check','currentColor')}</span>체크`)}${tb('t','pen',DW.tool==='pen','✎ 펜')}${tb('t','erase',0,'지우개')}${tb('t','move',0,'✥ 이동')}${Object.entries(ICONS).filter(([k])=>k!=='check').map(([k,n])=>tb('i',k,0,`<span class="ic">${iconSVG(k,'currentColor')}</span>${n.replace(/ ?조명$/,'').replace('우물','')}`,n)).join('')}${tb('t','text',0,'가 글자')}<input id="dwt" placeholder="찍을 글자" aria-label="찍을 글자"></div>
+<div class="bar1">${DCOL.map(c=>tb('c',c,c===DW.c,`<span class="dot" style="background:${c}"></span>`,'색')).join('')}${tb('w','3',1,'선 가늘게')}${tb('w','8',0,'선 굵게')}${tb('sz','0.7',0,'기호 작게')}${tb('sz','1.5',0,'기호 크게')}</div>
+<div class="stw"><div class="stage" id="dws"><canvas id="dwc" width="${W}" height="${H}"></canvas></div><div class="zm"><button data-dw="z" data-v="0.8" aria-label="도면 축소">−</button><button data-dw="z" data-v="0" id="dwz" aria-label="화면에 맞추기">맞춤</button><button data-dw="z" data-v="1.25" aria-label="도면 확대">＋</button></div></div>`;document.body.appendChild(el);ovPush();
+const st=document.getElementById('dws');dwFit();dwRender();
+st.addEventListener('pointerdown',dwDown);st.addEventListener('pointermove',dwMove);st.addEventListener('pointerup',dwUp);st.addEventListener('pointercancel',dwUp);
+st.addEventListener('wheel',e=>{e.preventDefault();dwZoom(DW.z*Math.exp(-Math.max(-120,Math.min(120,e.deltaY))/400),e.clientX,e.clientY)},{passive:false});
 el.addEventListener('click',dwClick);window.addEventListener('resize',dwFit)}
-function dwFit(){const cv=document.getElementById('dwc');if(!cv||!DW)return;const st=cv.parentElement;const r=Math.min((st.clientWidth-8)/DW.W,(st.clientHeight-8)/DW.H);cv.style.width=Math.floor(DW.W*r)+'px';cv.style.height=Math.floor(DW.H*r)+'px'}
-function dwOp(ctx,op,W,H){ctx.save();ctx.strokeStyle=ctx.fillStyle=op.c||'#e0201b';ctx.lineCap='round';ctx.lineJoin='round';const u=Math.max(W,H)/1000;if(op.t==='p'){ctx.lineWidth=op.w*u;ctx.beginPath();op.pts.forEach(([x,y],j)=>j?ctx.lineTo(x*W,y*H):ctx.moveTo(x*W,y*H));if(op.pts.length===1)ctx.lineTo(op.pts[0][0]*W+.1,op.pts[0][1]*H);ctx.stroke()}else if(op.t==='e'){ctx.globalCompositeOperation='source-over';ctx.strokeStyle='#fff';ctx.lineWidth=op.w*u*4;ctx.beginPath();op.pts.forEach(([x,y],j)=>j?ctx.lineTo(x*W,y*H):ctx.moveTo(x*W,y*H));ctx.stroke()}else if(op.t==='i'){const s=46*u*(op.s||1);ctx.translate(op.x*W-s/2,op.y*H-s/2);ctx.scale(s/24,s/24);ctx.lineWidth=2.2;ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(1,1,22,22);ctx.stroke(new Path2D(ICP[op.k]))}else if(op.t==='x'){ctx.font=`700 ${Math.round(34*u*(op.s||1))}px Pretendard,sans-serif`;ctx.textBaseline='middle';ctx.lineWidth=6*u;ctx.strokeStyle='#fff';ctx.strokeText(op.v,op.x*W,op.y*H);ctx.fillText(op.v,op.x*W,op.y*H)}ctx.restore()}
-function dwPaint(ctx,W,H,img,ops){ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(img)ctx.drawImage(img,0,0,W,H);ops.forEach(op=>dwOp(ctx,op,W,H))}
-function dwRender(){const cv=document.getElementById('dwc');if(!cv)return;dwPaint(cv.getContext('2d'),DW.W,DW.H,DW.img,DW.ops)}
-function dwPos(e){const cv=e.target,r=cv.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]}
-function dwDown(e){if(e.pointerType==='pen')DW.pen=true;if(DW.pen&&e.pointerType==='touch')return;e.preventDefault();const [x,y]=dwPos(e);const t=DW.tool;if(t==='pen'||t==='erase'){DW.curOp={t:t==='pen'?'p':'e',c:DW.c,w:DW.w,pts:[[x,y]]};e.target.setPointerCapture(e.pointerId)}else if(t==='icon'){DW.ops.push({t:'i',k:DW.icon,x,y,s:DW.sz,c:DW.c});dwRender()}else if(t==='text'){const v=document.getElementById('dwt').value.trim();if(!v){toast('위 칸에 찍을 글자를 먼저 쓰세요');document.getElementById('dwt').focus();return}DW.ops.push({t:'x',v,x,y,s:DW.sz,c:DW.c});dwRender()}}
-function dwMove(e){const o=DW&&DW.curOp;if(!o)return;if(DW.pen&&e.pointerType==='touch')return;e.preventDefault();const [x,y]=dwPos(e),l=o.pts[o.pts.length-1];if(Math.hypot((x-l[0])*DW.W,(y-l[1])*DW.H)<3)return;o.pts.push([x,y]);const ctx=e.target.getContext('2d');dwOp(ctx,{...o,pts:[l,[x,y]]},DW.W,DW.H)}
-function dwUp(){if(DW&&DW.curOp){DW.ops.push(DW.curOp);DW.curOp=null}}
-async function dwClick(e){const b=e.target.closest('[data-dw]');if(!b)return;const a=b.dataset.dw,v=b.dataset.v;const grp=s=>document.querySelectorAll(`.dw [data-dw="${s}"]`);
-if(a==='close'){closeDraw()}else if(a==='undo'){DW.ops.pop();dwRender()}else if(a==='c'){DW.c=v}else if(a==='w'){DW.w=+v;grp('w').forEach(x=>x.classList.toggle('on',x===b))}else if(a==='sz'){DW.sz=DW.sz===+v?1:+v;grp('sz').forEach(x=>x.classList.toggle('on',x===b&&DW.sz!==1))}else if(a==='t'||a==='i'){DW.tool=a==='i'?'icon':v;if(a==='i')DW.icon=v;document.querySelectorAll('.dw [data-dw="t"],.dw [data-dw="i"]').forEach(x=>x.classList.toggle('on',x===b))}
-else if(a==='save'){if(!assets){toast('저장은 다음 단계(구글 연결) 뒤에 돼요');return}b.disabled=true;b.textContent='저장 중…';try{const c=document.createElement('canvas');c.width=DW.W;c.height=DW.H;dwPaint(c.getContext('2d'),DW.W,DW.H,DW.img,DW.ops);const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88));const r=await assets.upload(blob);const old=DW.d.ann;DW.d.ann=r.id;DW.d.ops=DW.ops;DW.d.w=DW.W;DW.d.h=DW.H;DW.d.edited=today();save(DW.kind,DW.o);if(old)assets.delete(old).catch(()=>{});closeDraw();rePanel();toast('도면을 저장했어요')}catch(x){b.disabled=false;b.textContent='저장';toast(x&&x.code==='quota_exceeded'?'저장 공간이 가득 찼어요':'저장 실패, 다시 눌러 주세요')}}}
-function closeDraw(){document.getElementById('dw')?.remove();window.removeEventListener('resize',dwFit);DW=null}
-function viewDraw(p,i){const d=getP(O(),p)[i];if(!d)return;const im=d.ann||d.src;sheet(`<h2>${esc(d.name||'도면')}</h2>${d.ai?`<p class="note">AI가 정리한 도면이에요. 원래 그림은 흐리게 깔려 있어요.</p><div class="mk">${im?`<img src="_blob/${encodeURIComponent(im)}" alt="" style="opacity:.35">`:'<div style="aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:8px"></div>'}${(d.ai.items||[]).filter(x=>x.x!=null&&x.y!=null).map(x=>`<i style="left:${Math.max(0,Math.min(100,num(x.x)))}%;top:${Math.max(0,Math.min(100,num(x.y)))}%" title="${esc((x.room||'')+' '+(x.name||ICONS[x.type]||''))}">${iconSVG(x.type)}</i>`).join('')}</div>${aiBox(d.ai)}`:im?`<img class="lb" src="_blob/${encodeURIComponent(im)}" alt="">`:'<p class="note">아직 그린 내용이 없어요.</p>'}<div class="acts full">${im?`<a class="btn" href="_blob/${encodeURIComponent(im)}" target="_blank" rel="noopener">원본 열기</a>`:''}<button class="btn acc" data-act="dedit" data-p="${p}" data-i="${i}">✎ 그리기</button><button class="btn" data-act="close">닫기</button></div>`)}
+function dwFit(){const cv=document.getElementById('dwc');if(!cv||!DW)return;const st=cv.parentElement;const r=Math.min((st.clientWidth-8)/DW.W,(st.clientHeight-8)/DW.H)*DW.z;cv.style.width=Math.floor(DW.W*r)+'px';cv.style.height=Math.floor(DW.H*r)+'px';const z=document.getElementById('dwz');z.textContent=DW.z===1?'맞춤':Math.round(DW.z*100)+'%'}
+/* 보고 있는 곳(cx, cy)이 움직이지 않게 크기를 바꾼다 */
+function dwZoom(z,cx,cy){const cv=document.getElementById('dwc'),st=document.getElementById('dws');if(!cv||!DW)return;const s=st.getBoundingClientRect();if(cx==null){cx=s.left+s.width/2;cy=s.top+s.height/2}const a=cv.getBoundingClientRect(),fx=(cx-a.left)/a.width,fy=(cy-a.top)/a.height;DW.z=Math.max(.5,Math.min(8,z));if(Math.abs(DW.z-1)<.03)DW.z=1;dwFit();const b=cv.getBoundingClientRect();st.scrollLeft+=b.left+fx*b.width-cx;st.scrollTop+=b.top+fy*b.height-cy}
+function dwOp(ctx,op,W,H){ctx.save();ctx.strokeStyle=ctx.fillStyle=op.c||'#e0201b';ctx.lineCap='round';ctx.lineJoin='round';const u=Math.max(W,H)/1000;if(op.t==='p'){ctx.lineWidth=op.w*u;ctx.beginPath();op.pts.forEach(([x,y],j)=>j?ctx.lineTo(x*W,y*H):ctx.moveTo(x*W,y*H));if(op.pts.length===1)ctx.lineTo(op.pts[0][0]*W+.1,op.pts[0][1]*H);ctx.stroke()}else if(op.t==='i'){const s=46*u*(op.s||1),P=new Path2D(ICP[op.k]);ctx.translate(op.x*W-s/2,op.y*H-s/2);ctx.scale(s/24,s/24);if(op.k==='check'){ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.stroke(P);ctx.strokeStyle=op.c;ctx.lineWidth=4}else{ctx.lineWidth=2.2;ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(1,1,22,22)}ctx.stroke(P)}else if(op.t==='x'){ctx.font=`700 ${Math.round(34*u*(op.s||1))}px Pretendard,sans-serif`;ctx.textBaseline='middle';ctx.lineWidth=6*u;ctx.strokeStyle='#fff';ctx.strokeText(op.v,op.x*W,op.y*H);ctx.fillText(op.v,op.x*W,op.y*H)}ctx.restore()}
+/* 지우개는 내가 그린 것만 지운다. 바탕 도면은 그대로 둔다 */
+let dwLay=null;
+function dwPaint(ctx,W,H,img,ops){ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(img)ctx.drawImage(img,0,0,W,H);if(!ops.some(o=>o.t==='e')){ops.forEach(op=>dwOp(ctx,op,W,H));return}
+const c=dwLay=dwLay||document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');ops.forEach(op=>{if(op.t==='e'){x.globalCompositeOperation='destination-out';dwOp(x,{...op,t:'p',w:op.w*4,c:'#000'},W,H);x.globalCompositeOperation='source-over'}else dwOp(x,op,W,H)});ctx.drawImage(c,0,0)}
+let dwRaf=0;
+function dwRender(){const cv=document.getElementById('dwc');if(!cv||!DW)return;dwPaint(cv.getContext('2d'),DW.W,DW.H,DW.img,DW.curOp?[...DW.ops,DW.curOp]:DW.ops)}
+function dwChanged(){dwDraft({id:DW.d.id,orig:DW.orig,ops:DW.ops});dwRender()}
+function dwPos(e){const r=document.getElementById('dwc').getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]}
+const dwMid=()=>{const[a,b]=[...DW.pts.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)||1}};
+function dwDown(e){if(DW.busy)return;if(e.target===e.currentTarget&&e.pointerType==='mouse'&&(e.offsetX>e.target.clientWidth||e.offsetY>e.target.clientHeight))return;e.preventDefault();if(document.activeElement&&document.activeElement.id==='dwt')document.activeElement.blur();
+if(e.pointerType==='pen')DW.pen=true;DW.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}
+if(DW.pts.size===2){DW.curOp=null;DW.tap=null;DW.pan=false;DW.pinch=dwMid();dwRender();return}if(DW.pts.size>2)return;
+const t=DW.tool,[x,y]=dwPos(e),inn=x>=0&&x<=1&&y>=0&&y<=1;
+if(t==='move'||e.button===1||!inn||DW.pen&&e.pointerType==='touch'){DW.pan=true;return}
+if(t==='pen'||t==='erase'){DW.curOp={t:t==='pen'?'p':'e',c:DW.c,w:DW.w,pts:[[x,y]]};dwRender()}else DW.tap={x,y,cx:e.clientX,cy:e.clientY}}
+function dwMove(e){const q=DW&&DW.pts.get(e.pointerId);if(!q)return;e.preventDefault();const st=document.getElementById('dws'),dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;
+if(DW.pinch&&DW.pts.size===2){const m=dwMid();st.scrollLeft-=m.x-DW.pinch.x;st.scrollTop-=m.y-DW.pinch.y;dwZoom(DW.z*m.d/DW.pinch.d,m.x,m.y);DW.pinch=m;return}
+if(DW.pan){st.scrollLeft-=dx;st.scrollTop-=dy;return}
+if(DW.tap){if(Math.hypot(e.clientX-DW.tap.cx,e.clientY-DW.tap.cy)>14)DW.tap=null;return}
+const o=DW.curOp;if(!o)return;const ev=e.getCoalescedEvents?e.getCoalescedEvents():[];(ev.length?ev:[e]).forEach(v=>{const[x,y]=dwPos(v),l=o.pts[o.pts.length-1];if(Math.hypot((x-l[0])*DW.W,(y-l[1])*DW.H)>=3)o.pts.push([x,y])});if(!dwRaf)dwRaf=requestAnimationFrame(()=>{dwRaf=0;dwRender()})}
+function dwUp(e){if(!DW||!DW.pts.delete(e.pointerId))return;if(DW.pinch){if(!DW.pts.size)DW.pinch=null;return}DW.pan=false;if(e.type==='pointercancel'){DW.curOp=DW.tap=null;dwRender();return}
+if(DW.curOp){DW.ops.push(DW.curOp);DW.curOp=null;dwChanged();return}const q=DW.tap;DW.tap=null;if(!q)return;
+if(DW.tool==='text'){const v=document.getElementById('dwt').value.trim();if(!v){toast('찍을 글자를 먼저 쓰세요');document.getElementById('dwt').focus();return}DW.ops.push({t:'x',v,x:q.x,y:q.y,s:DW.sz,c:DW.c})}else DW.ops.push({t:'i',k:DW.icon,x:q.x,y:q.y,s:DW.sz,c:DW.c});dwChanged()}
+async function dwClick(e){const b=e.target.closest('[data-dw]');if(!b||DW.busy)return;const a=b.dataset.dw,v=b.dataset.v;const on=(q,f)=>document.querySelectorAll('.dw '+q).forEach(x=>x.classList.toggle('on',f(x)));
+if(a==='close')dwLeave();else if(a==='undo'){if(DW.ops.length){DW.ops.pop();dwChanged()}}else if(a==='z'){+v?dwZoom(DW.z*+v):dwZoom(1)}else if(a==='c'){DW.c=v;on('[data-dw="c"]',x=>x===b)}else if(a==='w'){DW.w=+v;on('[data-dw="w"]',x=>x===b)}else if(a==='sz'){DW.sz=DW.sz===+v?1:+v;on('[data-dw="sz"]',x=>x===b&&DW.sz!==1)}else if(a==='t'||a==='i'){DW.tool=a==='i'?'icon':v;if(a==='i')DW.icon=v;on('[data-dw="t"],.dw [data-dw="i"]',x=>x===b);if(v==='text')document.getElementById('dwt').focus()}else if(a==='save'||a==='done')dwSave(a==='done')}
+/* 저장하는 동안 다른 기기에서 자료가 바뀌었을 수 있어 최신 기록에서 같은 도면을 다시 찾는다 */
+const drawOf=(kind,oid,p,id)=>{const o=S[kind][oid],a=o&&getP(o,p),i=(a||[]).findIndex(x=>x.id===id);return i<0?null:{o,a,i,d:a[i]}};
+async function dwSave(done){if(!DW||DW.busy)return false;if(!assets){toast('저장은 다음 단계(구글 연결) 뒤에 돼요');return false}const w=DW;w.busy=true;const bt=document.querySelector(`.dw [data-dw="${done?'done':'save'}"]`),tx=bt.textContent;bt.textContent='저장 중…';
+try{const h=()=>drawOf(w.kind,w.o.id,w.p,w.d.id);if(!h())throw{code:'gone'};if(dwDirty()||!w.d.ann&&w.ops.length){const c=document.createElement('canvas');c.width=w.W;c.height=w.H;dwPaint(c.getContext('2d'),w.W,w.H,w.img,w.ops);const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88));const r=await assets.upload(blob);const x=h();if(!x)throw{code:'gone'};const old=x.d.ann;Object.assign(x.d,{ann:r.id,ops:w.ops,w:w.W,h:w.H,edited:today()});if(x.d.ai)x.d.ai.old=true;save(w.kind,x.o);if(old)assets.delete(old).catch(()=>{})}
+dwDraft(null);closeDraw();rePanel();toast('도면을 저장했어요');if(done)drawDone(w.kind,w.o.id,w.p,w.d.id);return true}
+catch(x){w.busy=false;bt.textContent=tx;toast(x&&x.code==='quota_exceeded'?'저장 공간이 가득 찼어요':x&&x.code==='gone'?'이 도면이 다른 기기에서 지워졌어요':'저장 실패, 다시 눌러 주세요',4000);return false}}
+function closeDraw(){document.getElementById('dw')?.remove();window.removeEventListener('resize',dwFit);DW=null;ovSync()}
+function dwLeave(){if(!DW||DW.busy)return;if(dwDirty())askLeave();else closeDraw()}
+function askLeave(){sheet(`<h2>그린 내용을 저장할까요?</h2><p>저장하지 않고 나가면 방금 그린 표시가 사라져요.</p><div class="leave"><button class="btn acc" data-act="dwq" data-k2="save">저장하고 나가기</button><button class="btn" data-act="close">계속 그리기</button><button class="btn del" data-act="dwq" data-k2="drop">저장 안 하고 나가기</button></div>`).classList.add('up1')}
+function dwDrop(){const w=DW;dwDraft(null);closeDraw();const x=drawOf(w.kind,w.o.id,w.p,w.d.id);if(x&&!x.d.src&&!x.d.ann){x.a.splice(x.i,1);save(w.kind,x.o)}rePanel()}
+window.addEventListener('beforeunload',e=>{if(dwDirty())e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.sheet'))closeSheet();else if(DW)dwLeave()}else if(DW&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&e.target.id!=='dwt'){e.preventDefault();if(!DW.busy&&DW.ops.length){DW.ops.pop();dwChanged()}}});
+
+/* ---------- 뒤로가기: 창이나 도면이 열려 있으면 화면을 옮기지 않고 그것부터 닫는다 ---------- */
+let ovT=0,ovBack=false;
+const ovOpen=()=>!!(DW||document.querySelector('.sheet')),ovOn=()=>!!(history.state&&history.state.ov);
+function ovPush(){if(!ovOn())history.pushState({ov:1},'')}
+function ovSync(){clearTimeout(ovT);ovT=setTimeout(()=>{if(!ovOpen()&&ovOn()){ovBack=true;history.back()}},30)}
+window.addEventListener('popstate',()=>{if(ovBack){ovBack=false;if(ovOpen())ovPush();return}
+const q=document.querySelector('.sheet');if(DW){if(DW.busy||q){q&&q.remove();ovPush()}else if(dwDirty()){ovPush();askLeave()}else closeDraw();return}
+if(q){q.remove();return}if(ovOn()){ovBack=true;history.back()}});
+
+/* ---------- 완성한 도면 정리 ---------- */
+/* AI가 없어도 찍은 기호는 앱이 바로 센다 */
+function drawCount(d){const I=(d.ops||[]).filter(x=>x.t==='i'),n={};I.forEach(x=>n[x.k]=(n[x.k]||0)+1);const tx=(d.ops||[]).filter(x=>x.t==='x').map(x=>'- '+x.v);return{local:true,summary:tx.join('\n'),items:I.map(x=>({type:x.k,name:ICONS[x.k],x:x.x*100,y:x.y*100})),rows:Object.entries(n).map(([k,q])=>({type:k,name:ICONS[k],qty:q+'개'}))}}
+async function drawDone(kind,oid,p,id){const x=drawOf(kind,oid,p,id);if(!x)return;if(sample&&imgOK&&(x.d.ann||x.d.src)){toast('AI가 도면을 정리하는 중…',90000);if(await aiDrawRun(kind,oid,p,id))return}
+const y=drawOf(kind,oid,p,id);if(!y)return;const c=drawCount(y.d);if(!c.items.length&&!c.summary){if(!sample)toast('저장했어요. AI를 연결하면 손글씨까지 정리돼요',4000);return}y.d.ai=c;save(kind,y.o);if(O()&&O().id===oid){rePanel();if(!ovOpen())viewDraw(p,y.i)}}
+function viewDraw(p,i){const d=getP(O(),p)[i];if(!d)return;const im=d.ann||d.src,base=d.src||d.ann;sheet(`<h2>${esc(d.name||'도면')}</h2>${d.ai?`<p class="note">${d.ai.old?'도면을 고친 뒤예요. 그리기에서 완성을 누르면 다시 정리돼요.':d.ai.local?'도면에 찍은 기호를 모아 정리했어요.'+(sample?'':' AI를 연결하면 손글씨까지 읽어요.'):'AI가 정리한 도면이에요. 실제 도면과 한 번 맞춰 보세요.'}</p><div class="mk">${base?`<img src="_blob/${encodeURIComponent(base)}" alt="" style="opacity:.45">`:'<div style="aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:8px"></div>'}${(d.ai.items||[]).filter(x=>x.x!=null&&x.y!=null).map(x=>`<i style="left:${Math.max(0,Math.min(100,num(x.x)))}%;top:${Math.max(0,Math.min(100,num(x.y)))}%" title="${esc((x.room||'')+' '+(x.name||ICONS[x.type]||''))}">${iconSVG(x.type)}</i>`).join('')}</div>${aiBox(d.ai)}`:im?`<img class="lb" src="_blob/${encodeURIComponent(im)}" alt="">`:'<p class="note">아직 그린 내용이 없어요.</p>'}<div class="acts full">${im?`<a class="btn" href="_blob/${encodeURIComponent(im)}" target="_blank" rel="noopener">${d.ann?'그린 도면':'원본'} 열기</a>`:''}<button class="btn acc" data-act="dedit" data-p="${p}" data-i="${i}">✎ 그리기</button><button class="btn" data-act="close">닫기</button></div>`).classList.add('wide1')}
 
 /* ---------- AI ---------- */
 async function askJSON(prompt,opt){try{return await sample.json(prompt,opt)}catch(x){if(x&&x.code==='not_granted')throw x;const t=await sample(prompt,opt);return JSON.parse(((t&&t.text)||'').match(/\{[\s\S]*\}/)[0])}}
 const aiErr=x=>x&&x.code==='not_granted'?'AI 사용을 허용해 주세요':x&&x.code==='bad_key'?'AI 키가 맞지 않아요. 관리자 › 설정에서 다시 넣어 주세요':x&&x.code==='too_large'?'녹음이 너무 길어요':x&&x.code==='rate_limited'?'잠시 후 다시 눌러 주세요':'AI가 읽지 못했어요. 다시 시도해 주세요';
 const blobOf=id=>fetch('_blob/'+encodeURIComponent(id)).then(r=>r.blob());
-async function aiDraw(p,i,btn){const o=O(),kind=kindOf(),d=getP(o,p)[i];const im=d&&(d.ann||d.src);if(!im||!sample)return;btn.disabled=true;btn.textContent='AI가 정리하는 중…';try{const blob=await blobOf(im);
-const r=await askJSON(`이미지는 조명 인테리어 현장의 도면(또는 손으로 그린 평면도)이고, 태블릿 펜이나 손글씨로 메모와 조명 기호가 표시되어 있습니다. 그려진 조명·기구와 손글씨를 모두 읽어 아래 JSON 하나로만 답하세요. 설명이나 코드블록 없이.
-type은 round(원형 우물조명), square(사각 우물조명), line(라인·간접조명), dl(다운라이트), fan(실링팬), pendant(펜던트), sw(스위치), sensor(센서), cb(커튼박스 조명), etc(기타) 중 하나.
-{"summary":"손글씨 메모를 방별로 정리한 텍스트. 줄마다 '- '로 시작","items":[{"room":"거실·주방·안방 등 위치","type":"round","name":"구체적 이름 (예: 원형 우물 T5 2줄)","qty":"수량 (모르면 빈 문자열)","note":"치수·색온도 등 메모","x":이미지 안 가로 위치 0~100 퍼센트,"y":세로 위치 0~100 퍼센트}]}`,{images:[blob],modelTier:'default'});
-d.ai={summary:String(r.summary||''),items:(Array.isArray(r.items)?r.items:[]).map(x=>({room:String(x.room||''),type:ICP[x.type]?x.type:'etc',name:String(x.name||''),qty:String(x.qty??''),note:String(x.note||''),x:num(x.x),y:num(x.y)}))};save(kind,o);if(O()===o)rePanel();toast('정리했어요. 정리 도면 보기로 확인하세요',3000)}catch(x){btn.disabled=false;btn.textContent='AI로 정리';toast(aiErr(x),4000)}}
+async function aiDraw(p,i,btn){const o=O(),d=getP(o,p)[i];if(!d||!sample)return;btn.disabled=true;btn.textContent='AI가 정리하는 중…';if(!await aiDrawRun(kindOf(),o.id,p,d.id)){btn.disabled=false;btn.textContent='AI로 정리'}}
+async function aiDrawRun(kind,oid,p,id){const h=drawOf(kind,oid,p,id),im=h&&(h.d.ann||h.d.src);if(!im||!sample)return false;try{const blob=await blobOf(im),ex=(h.d.ops||[]).filter(x=>x.t!=='p'&&x.t!=='e').slice(0,150).map(x=>`${x.t==='x'?'글자 "'+x.v+'"':x.k+' '+ICONS[x.k]} (${Math.round(x.x*100)}, ${Math.round(x.y*100)})`);
+const r=await askJSON(`이미지는 조명 인테리어 현장의 도면(또는 손으로 그린 평면도)이고, 그 위에 체크 표시, 펜 손글씨, 조명 기호가 표시되어 있습니다. 사람이 표시한 조명·기구와 체크, 손글씨를 모두 읽어 아래 JSON 하나로만 답하세요. 설명이나 코드블록 없이. 도면에 없는 내용은 지어내지 마세요.
+${ex.length?`사용자가 앱에서 찍은 표시의 정확한 목록입니다. 괄호는 가로, 세로 위치 퍼센트입니다. 개수와 위치는 이 목록을 그대로 따르세요: ${ex.join(' / ')}\n`:''}type은 check(체크 표시), round(원형 우물조명), square(사각 우물조명), line(라인·간접조명), dl(다운라이트), fan(실링팬), pendant(펜던트), sw(스위치), sensor(센서), cb(커튼박스 조명), etc(기타) 중 하나.
+{"summary":"체크한 곳과 손글씨 메모를 방별로 정리한 텍스트. 줄마다 '- '로 시작","items":[{"room":"거실·주방·안방 등 위치","type":"round","name":"구체적 이름 (예: 원형 우물 T5 2줄)","qty":"수량 (모르면 빈 문자열)","note":"치수·색온도 등 메모","x":이미지 안 가로 위치 0~100 퍼센트,"y":세로 위치 0~100 퍼센트}]}`,{images:[blob],modelTier:'default'});
+const y=drawOf(kind,oid,p,id);if(!y)return false;y.d.ai={summary:String(r.summary||''),items:(Array.isArray(r.items)?r.items:[]).map(x=>({room:String(x.room||''),type:ICP[x.type]?x.type:'etc',name:String(x.name||''),qty:String(x.qty??''),note:String(x.note||''),x:num(x.x),y:num(x.y)}))};save(kind,y.o);toast('도면을 정리했어요',2500);if(O()&&O().id===oid){rePanel();if(!ovOpen())viewDraw(p,y.i)}return true}catch(x){toast(aiErr(x),4000);return false}}
 async function aiEst(p,btn){const o=O(),kind=kindOf(),e=getP(o,p);const pg=(e.pages||[]).slice(0,6);if(!pg.length||!sample)return;btn.disabled=true;btn.textContent='AI가 읽는 중…';try{const blobs=await Promise.all(pg.map(g=>blobOf(g.id)));
 const r=await askJSON('이미지는 조명 인테리어 견적서입니다. 모든 품목을 빠짐없이 읽어 아래 JSON 하나로만 답하세요. 설명이나 코드블록 없이. 단가가 없고 금액만 있으면 qty 1, price에 금액. 소계·합계·부가세 줄은 품목에 넣지 마세요.\n{"vat":"별도 또는 포함 또는 면세 (단가에 부가세가 들어 있으면 포함)","items":[{"name":"품목명과 규격","qty":수량숫자,"price":단가숫자}],"note":"견적서의 비고·특이사항"}',{images:blobs,modelTier:'default'});
 const items=(Array.isArray(r.items)?r.items:[]).map(x=>({name:String(x.name||''),qty:String(x.qty??'1'),price:String(x.price??'')}));if(items.length)e.items=items;if(['별도','포함','면세'].includes(r.vat))e.vat=r.vat;if(r.note&&!e.note)e.note=String(r.note);save(kind,o);if(O()===o)rePanel();toast(`${items.length}개 품목을 정리했어요. 금액을 꼭 확인해 주세요`,3500)}catch(x){btn.disabled=false;btn.textContent='AI로 견적 품목 정리';toast(aiErr(x),4000)}}
@@ -1221,13 +1320,17 @@ async function pdfLib(){if(window.pdfjsLib)return window.pdfjsLib;const B='https
 async function pdfImgs(f){const L=await pdfLib();const doc=await L.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;const out=[];for(let n=1;n<=Math.min(doc.numPages,15);n++){const pg=await doc.getPage(n);const v0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:Math.min(2.5,1600/v0.width)});const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:ctx,viewport:vp}).promise;out.push(await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85)))}return out}
 async function shrink(file,max=1800){if(!/^image\/(jpeg|png|webp)/.test(file.type))return file;try{const bm=await createImageBitmap(file);const r=Math.min(1,max/Math.max(bm.width,bm.height));if(r===1&&file.size<1.5e6)return file;const c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(b=>ok(b||file),'image/jpeg',.85))}catch(e){return file}}
 function audType(f){const n=(f.name||'').toLowerCase(),t=f.type||'';if(/\.(m4a|mp4|aac|3gp|3ga)$/.test(n)||/mp4|m4a|aac|3gpp/.test(t))return'video/mp4';if(/\.webm$/.test(n)||/webm/.test(t))return'video/webm';return''}
-async function upload(inp){const list=inp.dataset.up,aud=!!inp.dataset.aud,um=inp.dataset.mode||'',o=O(),kind=kindOf(),fs=[...inp.files];inp.value='';if(!assets||!fs.length)return;let n=0;toast(`올리는 중… 0/${fs.length}`,90000);
+async function upload(inp,given){const list=inp.dataset.up,aud=!!inp.dataset.aud,um=inp.dataset.mode||'',o=O(),kind=kindOf(),fs=given||[...inp.files];inp.value='';if(!assets||!fs.length)return;let n=0;const n0=um==='draw'?getP(o,list).length:0;toast(`올리는 중… 0/${fs.length}`,90000);
 for(const f of fs){const isPdf=/pdf/.test(f.type)||/\.pdf$/i.test(f.name);try{
 if(aud){const type=audType(f);if(!type){toast(`${f.name}: m4a 녹음 파일만 저장할 수 있어요`,4000);continue}const r=await assets.upload(f,{type});getP(o,list).push({id:r.id,name:f.name,type:'audio',date:today()})}
 else if(um==='est'){const e=getP(o,list.replace(/\.files$/,''));if(isPdf){toast('PDF를 그림으로 바꾸는 중…',90000);const pgs=await pdfImgs(f);for(const b of pgs){const x=await assets.upload(b);e.pages.push({id:x.id})}try{const r=await assets.upload(f);e.files.push({id:r.id,name:f.name,type:'application/pdf',date:today()})}catch(x){}}else{const r=await assets.upload(await shrink(f,2200));e.pages.push({id:r.id})}}
 else if(um==='draw'){const arr=getP(o,list);if(isPdf){toast('PDF를 그림으로 바꾸는 중…',90000);const pgs=await pdfImgs(f);for(let j=0;j<pgs.length;j++){const x=await assets.upload(pgs[j]);arr.push(newDraw(x.id,f.name+(pgs.length>1?` ${j+1}쪽`:'')))}}else{const r=await assets.upload(await shrink(f,2400));arr.push(newDraw(r.id,f.name))}}
 else{const r=await assets.upload(await shrink(f));getP(o,list).push({id:r.id,name:f.name,type:r.contentType||f.type,memo:'',date:today()})}
-n++;save(kind,o);toast(`올리는 중… ${n}/${fs.length}`,90000)}catch(e){toast(e&&e.code==='unsupported_type'?e.message:e&&e.code==='too_large'?f.name+': 32MB보다 커요':isPdf&&!window.pdfjsLib?'PDF 변환 도구를 불러오지 못했어요':'업로드 실패: '+f.name,4000)}}if(O()===o)rePanel();n&&toast(`${n}개 올렸어요`)}
+n++;save(kind,o);toast(`올리는 중… ${n}/${fs.length}`,90000)}catch(e){toast(e&&e.code==='unsupported_type'?e.message:e&&e.code==='too_large'?f.name+': 32MB보다 커요':isPdf&&!window.pdfjsLib?'PDF 변환 도구를 불러오지 못했어요':'업로드 실패: '+f.name,4000)}}if(O()===o)rePanel();n&&toast(`${n}개 올렸어요`);if(um==='draw'&&O()===o&&getP(o,list).length===n0+1&&!ovOpen())openDraw(list,n0)}
+/* PC: 캡처한 스튜디오 도면 붙여넣기, 파일 끌어다 놓기 */
+document.addEventListener('paste',e=>{if(ovOpen())return;const f=[...(e.clipboardData?e.clipboardData.files:[])].filter(x=>/^image\/|pdf/.test(x.type));if(!f.length)return;const t=[...document.querySelectorAll('input[data-mode="draw"]')].find(x=>x.closest('.up').offsetParent);if(!t)return;e.preventDefault();upload(t,f.map(x=>/^image\.\w+$/.test(x.name)?new File([x],'스튜디오 도면.png',{type:x.type}):x))});
+document.addEventListener('dragover',e=>{if([...(e.dataTransfer?e.dataTransfer.types:[])].includes('Files')){e.preventDefault();const u=e.target.closest&&e.target.closest('.up');document.querySelectorAll('.up.ov').forEach(x=>x!==u&&x.classList.remove('ov'));u&&u.classList.add('ov')}});
+document.addEventListener('drop',e=>{if(!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();document.querySelectorAll('.up.ov').forEach(x=>x.classList.remove('ov'));const u=e.target.closest&&e.target.closest('.up'),t=u&&u.querySelector('input[data-up]');if(t)upload(t,[...e.dataTransfer.files])});
 let matTab='inv',matPer='m0',matVen='',pq='';
 const VATS=['별도','포함','면세'];
 function itemAmt(it,mode){const base=(num(it.qty)||0)*num(it.price);if(mode==='포함'){const tot=Math.round(base),sup=Math.round(tot/1.1);return{sup,vat:tot-sup,tot}}if(mode==='면세'){const t=Math.round(base);return{sup:t,vat:0,tot:t}}const sup=Math.round(base),vat=Math.round(sup*.1);return{sup,vat,tot:sup+vat}}
@@ -1327,24 +1430,14 @@ const rec=byOld(files.filter(x=>isAud(x)||isTxt(x)));let n=0,who=0;for(const cid
 if(n||manual)soft();if(n)toast(`새 통화 녹음 ${n}개를 고객 ${who}명에게 넣었어요`,4000);else if(manual)drvReport(rec.filter(isAud),Object.values(S.consults))}catch(e){if(manual)drvErr(e)}drvBusy=false}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)driveSweep(false)});
 setInterval(()=>{if(!document.hidden)driveSweep(false)},6e4);
-/* 고객 번호나 이름이 파일 이름에 든 자료를 드라이브에서 찾아 잇는다. 쇼룸·현장 상담을 열면 한 번 자동으로 찾는다 */
-const stSeen=new Set();
-function studioAuto(){const c=curC;if(!c||cKind==='전화'||!mcp||stSeen.has(c.id)||!drvOn())return;stSeen.add(c.id);studioFind(c,null,true)}
-async function studioFind(c,btn,quiet){
-  if(!mcp){quiet||toast('드라이브 연동은 다음 단계(구글 연결) 뒤에 돼요');return}btn&&(btn.disabled=true);
-  const d=c.phone,names=[c.contactName,c.name].map(x=>(x||'').trim()).filter(x=>x.length>=2);let fs;
-  try{fs=await drvSearch('('+[fmtPh(d),d,...names].map(drvQ).join(' or ')+') and trashed = false',1)}catch(e){btn&&(btn.disabled=false);quiet||drvErr(e);return}
-  c=S.consults[c.id];if(!c)return;c.studio=c.studio||[];const have=new Set([...c.studio.map(f=>f.drive),...(c.driveIds||[])]);let n=0;
-  fs.filter(x=>!have.has(x.id)&&!isAud(x)&&!/^(audio|video\/3gpp)/.test(x.mimeType||'')&&x.mimeType!=='application/vnd.google-apps.folder').forEach(x=>{const t=x.title||'';if(!(digits(t).includes(d)||names.some(k=>t.includes(k))))return;c.studio.push({drive:x.id,name:t,url:/^https:\/\//.test(x.viewUrl||'')?x.viewUrl:'',mime:x.mimeType||'',date:recDate(x).d});n++});
-  btn&&(btn.disabled=false);if(n)save('consults',c);if(n||!quiet){if(quiet)soft();else rePanel();toast(n?`스튜디오 자료 ${n}개를 연결했어요`:'파일 이름에 이 고객 번호나 이름이 든 자료가 없어요',3500)}}
 /* ---------- 라우팅·이벤트 ---------- */
 function route(scroll=true){let h=decodeURIComponent(location.hash.slice(1));h={consult:'home',book:'sched',sites:'home',fin:'ops'}[h]||h;cur=null;curC=null;curX=null;const sw=(p,k)=>h.startsWith(p)&&S[k][h.slice(p.length)];
 if(h==='trash'){view='trash'}else if(h==='settings'||h==='people'||h==='admin'){view=h}else if(sw('site-','sites')){view='site';cur=S.sites[h.slice(5)]}else if(sw('smart-','sites')){view='smart';cur=S.sites[h.slice(6)]}else if(sw('c-','consults')){view='c';curC=S.consults[h.slice(2)];if(curC.id!==lastCid){lastCid=curC.id;const l=lastE(curC);cKind=l.kind||'전화';cEid=l.id||''}}else if(sw('inv-','invoices')){view='inv';curX=S.invoices[h.slice(4)]}else if(sw('v-','vendors')){view='vendor';curX=S.vendors[h.slice(2)]}else if(['sched','ops','msgs','mat','costs','after'].includes(h))view=h;else view='home';
-({home:rHome,admin:rAdmin,people:rPeople,c:rConsult,sched:rSched,ops:rOps,site:rSite,smart:rSmart,after:rAfter,trash:rTrash,settings:rSettings,msgs:rMsgs,mat:rMat,inv:rInv,vendor:rVendor,costs:rCosts})[view]();grow();
-if(view==='c'&&mcp&&!driveSeen.has(curC.id)){driveSeen.add(curC.id);if(drvOn())driveImport(curC,true)}if(view==='c')studioAuto();navHTML();if(scroll)window.scrollTo(0,0)}
+document.body.dataset.view=view;({home:rHome,admin:rAdmin,people:rPeople,c:rConsult,sched:rSched,ops:rOps,site:rSite,smart:rSmart,after:rAfter,trash:rTrash,settings:rSettings,msgs:rMsgs,mat:rMat,inv:rInv,vendor:rVendor,costs:rCosts})[view]();grow();
+if(view==='c'&&mcp&&!driveSeen.has(curC.id)){driveSeen.add(curC.id);if(drvOn())driveImport(curC,true)}navHTML();if(scroll)window.scrollTo(0,0)}
 function soft(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#app,.sheet')&&ae.matches('input,textarea,select'))return;if(document.querySelector('.sheet')||DW)return;const y=window.scrollY;route(false);window.scrollTo(0,y)}
-function sheet(html){document.querySelector('.sheet')?.remove();const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div>${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)d.remove()});document.body.appendChild(d);return d}
-function closeSheet(){document.querySelector('.sheet')?.remove()}
+function sheet(html){document.querySelector('.sheet')?.remove();const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div>${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d);ovPush();return d}
+function closeSheet(){document.querySelector('.sheet')?.remove();ovSync()}
 function newFor(list){if(/\.items$/.test(list))return{name:'',qty:'1',price:''};if(list==='adds')return{type:'추가',name:'',amount:'',date:today()};return{t:'',done:false}}
 function onField(e){const el=e.target;if(el.tagName==='TEXTAREA'&&el.classList.contains('ag')){el.style.height='auto';el.style.height=Math.max(el.classList.contains('one')?46:96,el.scrollHeight+2)+'px'}
 if(el.id==='matVen'){matVen=el.value;rMat();return}
@@ -1438,6 +1531,7 @@ else if(a==='cadd'){cur.costs.push({cat:b.dataset.k2,name:'',amount:'',date:toda
 else if(a==='asadd'){cur.as.unshift({id:uid(),date:today(),t:'',done:false});save('sites',cur);rePanel()}
 else if(a==='citem'){costs.items.push({name:'',unit:'',price:''});saveCosts();rCosts()}
 else if(a==='dedit'){closeSheet();openDraw(b.dataset.p,i)}
+else if(a==='dwq'){closeSheet();if(b.dataset.k2==='save')dwSave(false);else if(DW)dwDrop()}
 else if(a==='dview'){viewDraw(b.dataset.p,i)}
 else if(a==='dai'){aiDraw(b.dataset.p,i,b)}
 else if(a==='dblank'){const arr=getP(O(),b.dataset.p);arr.push(newDraw('','손그림'));saveO();rePanel();openDraw(b.dataset.p,arr.length-1)}
@@ -1447,11 +1541,7 @@ else if(a==='estclr'){const e=getP(O(),b.dataset.p);const ids=[...e.pages,...e.f
 else if(a==='delask'){sheet(`<p><b>${esc(cur.name||'이 현장')}</b>을(를) 삭제할까요? 기록이 모두 지워지고 되돌릴 수 없어요.</p><div class="acts full"><button class="btn del" data-act="delyes">삭제</button><button class="btn" data-act="close">취소</button></div>`)}
 else if(a==='delyes'){closeSheet();trashPut({type:'doc',kind:'sites',doc:clone(cur),label:'현장 '+(cur.name||'')});const id=cur.id,c=consultOf(cur);if(c){c.siteId='';c.status=0;save('consults',c)}remindPush(id,true);['as','partners','closes','after'].forEach(k=>cur[k]=[]);PAYS.forEach(([k])=>cur.pay[k].date='');cur.sched.start='';if(mcp&&Object.keys(cur.gcal||{}).length)gsync(cur,null,true).finally(()=>remove('sites',id));else remove('sites',id);location.hash='home';toast('삭제했어요')}
 else if(a==='close'){closeSheet()}
-else if(a==='ckind'){cKind=b.dataset.k2;cEid='';rePanel();studioAuto()}
-else if(a==='studio'){studioFind(curC,b)}
-else if(a==='slink'){sheet(`<h2>스튜디오 자료 링크</h2><div class="grid"><label class="f w"><span>이름</span><input id="sn" placeholder="예: 조명 배치 시안"></label><label class="f w"><span>링크</span><input id="su" placeholder="https://"></label></div><div class="acts full"><button class="btn acc" data-act="slinkok">추가</button><button class="btn" data-act="close">취소</button></div>`)}
-else if(a==='slinkok'){const u=document.getElementById('su').value.trim();if(!/^https?:\/\//.test(u)){toast('https://로 시작하는 링크를 넣어 주세요');return}curC.studio.push({name:document.getElementById('sn').value.trim()||u,url:u,date:today()});save('consults',curC);closeSheet();rePanel()}
-else if(a==='sdel'){(curC.studio||[]).splice(i,1);save('consults',curC);rePanel()}
+else if(a==='ckind'){cKind=b.dataset.k2;cEid='';rePanel()}
 else if(a==='drive'){driveImport(curC,false)}
 else if(a==='dplay'){drvPlay(b)}
 else if(a==='dsweep'){b.disabled=true;await driveSweep(true);b.disabled=false;soft()}
@@ -1481,7 +1571,7 @@ else if(a==='vdel'){sheet(`<p><b>${esc(curX.name||'이 업체')}</b>를 삭제�
 else if(a==='vdelyes'){closeSheet();const v=curX;Object.values(S.invoices).forEach(x=>{if(x.vendorId===v.id){x.vendorName=v.name;x.vendorId='';save('invoices',x)}});remove('vendors',v.id);location.hash='mat';toast('삭제했어요')}});
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.fd;if(k){e.target.open?dtOpen.add(k):dtOpen.delete(k);if(e.target.open)grow()}},true);
 async function tplImgs(inp){const t=tpl[+inp.dataset.tup],fs=[...inp.files];if(!assets||!t||!fs.length)return;let n=0;for(const f of fs){toast(`올리는 중… ${n+1}/${fs.length}`,90000);try{const r=await assets.upload(await shrink(f,2000));(t.imgs=t.imgs||[]).push(r.id);n++;saveTpl()}catch(e){toast('이미지를 올리지 못했어요. 다시 해 주세요',4000)}}if(view==='msgs')rMsgs();n&&toast(`${n}장 넣었어요`)}
-window.addEventListener('hashchange',()=>{closeSheet();if(DW)closeDraw();route()});
+window.addEventListener('hashchange',()=>{closeSheet();if(DW&&!dwDirty()&&!DW.busy)closeDraw();route();if(DW&&!DW.busy)askLeave()});
 
 /* ---------- 시작 ---------- */
 try{Object.keys(S).forEach(k=>JSON.parse(localStorage.getItem('gnapp-'+k)||'[]').forEach(o=>{if(o&&o.id)S[k][o.id]=norm(k,o)}));tpl=JSON.parse(localStorage.getItem('gnapp-tpl')||'[]');costs=fill(JSON.parse(localStorage.getItem('gnapp-costs')||'{}'),COST0)}catch(e){}
