@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>앱 열기</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px;background:#fff;color:#1b1a17;font:17px/1.5 system-ui,sans-serif;text-align:center;word-break:keep-all}
+p{margin:0;overflow-wrap:anywhere}
+#what{font-size:20px;font-weight:700}
+#body{font-size:15px;color:#6b675e;white-space:pre-wrap}
+#go{display:block;width:100%;max-width:420px;margin:0 auto;padding:20px 16px;border-radius:14px;background:#1b1a17;color:#fff;font-size:20px;font-weight:800;text-decoration:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<p id="what">앱의 버튼으로 열어 주세요.</p>
+<a id="go" hidden></a>
+<p id="body" hidden></p>
+<script>
+// 공간누리 업무 앱에서 문자·카톡·T맵을 여는 연결 페이지.
+// 번호와 내용은 주소의 # 뒤에만 있어 서버로 전송되지 않고, 여기에도 저장하지 않는다.
+// 정해진 세 가지 앱만 열고, 문자는 작성 창까지만 연다.
+{
+  const ua = navigator.userAgent;
+  const android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+  const target = () => {
+    const q = new URLSearchParams(location.hash.slice(1));
+    const num = /^0\d{8,11}$/.test(q.get('n') || '') ? q.get('n') : '';
+    const text = (q.get('b') || '').slice(0, 2000);
+    const enc = encodeURIComponent(text);
+    switch (q.get('t')) {
+      case 'sms':
+        return num && { label: '문자 열기', what: num, body: text, href: 'sms:' + num + (text ? (ios ? '&' : '?') + 'body=' + enc : '') };
+      case 'kakao':
+        return { label: '카톡 열기', what: text ? '카톡 검색창에 붙여넣기: ' + text : '카카오톡', href: android ? 'intent://launch#Intent;scheme=kakaotalk;package=com.kakao.talk;end' : 'kakaotalk://launch' };
+      case 'tmap':
+        return text && { label: 'T맵 열기', what: text, href: android ? 'intent://search?name=' + enc + '#Intent;scheme=tmap;package=com.skt.tmap.ku;end' : 'tmap://search?name=' + enc };
+    }
+    return null;
+  };
+  const $ = id => document.getElementById(id);
+  const show = () => {
+    const t = target();
+    $('go').hidden = !t;
+    $('body').hidden = !(t && t.body);
+    $('what').textContent = t ? t.what : '앱의 버튼으로 열어 주세요.';
+    if (!t) return;
+    $('go').textContent = t.label;
+    $('go').href = t.href;
+    $('body').textContent = t.body || '';
+    if (android || ios) location.href = t.href; // 폰이 막으면 버튼으로 연다
+  };
+  addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>
