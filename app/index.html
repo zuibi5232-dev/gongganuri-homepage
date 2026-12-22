@@ -1438,7 +1438,8 @@ function drvReport(rec,cs){const up=rec.map(x=>x.createdTime||'').sort().pop(),t
 if(!rec.length)return drvSheet('드라이브에 통화 녹음이 없어요','<p>폰의 Autosync에서 동기화를 한 번 실행한 뒤 다시 확인해 주세요. Claude에 연결한 구글 계정과 같은 계정인지도 봐 주세요.</p>');
 drvSheet(miss.length?'이 고객의 녹음이 아직 드라이브에 없어요':'새로 들어온 녹음이 없어요',`<p>드라이브에서 녹음 <b>${rec.length}개</b>를 확인했어요.${t?` 마지막으로 올라온 때는 <b>${esc(md(ymd(t)))} ${pad(t.getHours())}:${pad(t.getMinutes())}</b>예요.`:''}</p>${miss.length?`<p><b>녹음을 못 찾은 고객</b></p>${miss.slice(0,12).map(c=>`<div class="sent">${esc(fmtPh(c.phone))}${c.contactName?' · '+esc(c.contactName):''}</div>`).join('')}${miss.length>12?`<p class="note">외 ${miss.length-12}명</p>`:''}<p class="note" style="margin-top:10px">폰의 Autosync가 다 올렸는지 확인해 주세요. 폰에 이름으로 저장한 고객은 고객 정보의 '폰 저장 이름'을 똑같이 적어야 찾아요.</p>`:'<p class="note">등록된 고객의 녹음은 이미 모두 들어와 있어요.</p>'}`)}
 const DRVT="(mimeType contains 'audio/' or mimeType = 'video/3gpp' or mimeType = 'video/mp4' or mimeType = 'text/plain')";
-const drvOn=()=>{try{return localStorage.getItem('gnapp-drive')==='1'}catch(e){return false}};
+/* 단독 앱은 구글 연결이 이미 되어 있어 따로 켤 필요가 없다 */
+const drvOn=()=>{if(window.phoneRec)return true;try{return localStorage.getItem('gnapp-drive')==='1'}catch(e){return false}};
 /* 드라이브 녹음 듣기. 갤럭시 녹음(3gp 형식)은 앱에 저장할 수 없어, 누를 때 드라이브에서 받아 재생한다 */
 const drvUrl={};
 async function drvPlay(b){const id=b.dataset.id,box=b.parentElement;if(!mcp){toast('다음 단계(구글 연결) 뒤에 들을 수 있어요');return}b.disabled=true;b.textContent='불러오는 중…';try{const d=findB64(await mcp.callTool('Google Drive','download_file_content',{fileId:id}));if(!d)throw{code:'empty'};drvUrl[id]=URL.createObjectURL(b64Blob(d,'audio/mp4'));box.innerHTML=`<audio controls src="${drvUrl[id]}"></audio>`;const a=box.firstChild;a.play&&Promise.resolve(a.play()).catch(()=>{})}catch(e){b.disabled=false;b.textContent='▶ 듣기';const k=e&&e.code;if(['server_not_connected','needs_reauth','approval_required','not_in_manifest'].includes(k))drvErr(e);else toast('여기서 재생하지 못했어요. 옆의 드라이브에서 열기로 들어 주세요',4500)}}
@@ -1452,6 +1453,7 @@ async function drvAttach(cid,files){let n=0;for(const x of files){const key=cid+
 try{if(txt){const b=findB64(await mcp.callTool('Google Drive','download_file_content',{fileId:x.id}));if(b)text=(await b64Blob(b,'text/plain').text()).replace(/^\uFEFF/,'').trim();if(!text){drvTaken.delete(key);continue}}
 else{aud={id:'',name:x.title,date:rd.d,time:rd.t,drive:x.id,url:/^https:\/\//.test(x.viewUrl||'')?x.viewUrl:''};}}catch(e){drvTaken.delete(key);continue}
 const c=S.consults[cid];if(!c)break;c.driveIds=c.driveIds||[];if(c.driveIds.includes(x.id))continue;
+if(!txt&&c.entries.some(e=>(e.audio||[]).some(a=>a.drive&&nz(a.name)===nz(x.title)))){c.driveIds.push(x.id);save('consults',c);continue}
 const same=c.entries.filter(e=>e.kind==='전화'&&e.date===rd.d);let e=txt?(same.find(e=>e.time===rd.t||(e.audio||[]).some(a=>a.time===rd.t))||same.find(e=>!e.time&&!e.transcript.trim())):same.find(e=>!(e.audio||[]).some(a=>a.drive)&&(!e.time||e.time===rd.t));
 if(!e){e=entry('전화',rd.d);c.entries.unshift(e)}if(!e.time)e.time=rd.t;if(txt){putTalk(c,e,text);const id=e.id;setTimeout(()=>talkMail(cid,id),2500)}else e.audio.push(aud);c.driveIds.push(x.id);n++;save('consults',c)}if(n)setTimeout(autoAI,1500);return n}
 const byOld=a=>a.slice().reverse();
