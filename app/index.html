@@ -247,8 +247,8 @@ textarea.ag{overflow:hidden;resize:none}
 .dot{width:18px;height:18px;border-radius:50%;display:inline-block;border:2px solid #fff}
 .ai{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel);margin-top:8px;font-size:14px}
 .mk{position:relative}.mk img{width:100%;display:block;border-radius:8px}
-.mk i{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;background:#fff;border-radius:50%;box-shadow:0 0 0 2px #1b1a17;display:flex;align-items:center;justify-content:center}
-.mk i svg{width:20px;height:20px}
+.mk i{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 0 0 1px #1b1a17;display:flex;align-items:center;justify-content:center}
+.mk i svg{width:12px;height:12px}
 .ic{display:inline-flex;width:22px;height:22px;vertical-align:middle}
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;font-size:14px;align-items:baseline}
 .cmp b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -538,7 +538,7 @@ const MSG0={crew:'[공간누리] {이름}님, 공간누리 시공에 참여해 �
 /* 앱 일정 종류 → 구글 캘린더. 관리자 › 설정에서 바꿀 수 있다 */
 const CKIND=[['build','시공','main'],['second','2차시공','second'],['wall','도배','wall'],['out','다른 협력업체','out'],['shop','쇼룸상담','office'],['visit','현장상담','meet'],['as','A/S','as'],['pay','입금 예정일','mine']];
 const CALN={main:'ㄱ. 조명시공',second:'ㄱ. 2차 작업',wall:'ㄱ. 도배시공',out:'ㄱ. 외부작업',as:'AS',meet:'견적 미팅',office:'사무실상담',check:'사전점검',team:'팀원 시공',mine:'민교 개인일정'};
-const COST0={cals:Object.fromEntries(CKIND.map(([k,,d])=>[k,d])),email:'',mailAuto:true,aiAuto:true,people:[],msg:MSG0,t5:{'1200':'','900':'','600':'','400':''},dl:{},md:{'5구':'','10구':'','15구':''},sensor:{'노출':'','히든':''},smps:'',items:[]};
+const COST0={cals:Object.fromEntries(CKIND.map(([k,,d])=>[k,d])),email:'',eve:{work:true,pack:true,note:true,people:true,talk:false},mailAuto:true,aiAuto:true,people:[],msg:MSG0,t5:{'1200':'','900':'','600':'','400':''},dl:{},md:{'5구':'','10구':'','15구':''},sensor:{'노출':'','히든':''},smps:'',items:[]};
 DLT.forEach(t=>{COST0.dl[t]={};INCH.forEach(i=>COST0.dl[t][ik(i)]='')});
 
 /* ---------- 상태·저장 ---------- */
@@ -765,7 +765,7 @@ let calNames=null;
 function calBox(){
   if(!calNames&&mcp){calNames={...CALN};mcp.callTool('Google Calendar','list_calendars',{}).then(r=>{const L=r.payload&&r.payload.list;if(L&&L.length){calNames=Object.fromEntries(L.map(x=>[x.k,x.n]));if(view==='settings')rSettings()}}).catch(()=>{calNames=null})}
   const N=calNames||CALN;return`<section class="bx"><div class="bh"><h2>구글 캘린더 종류</h2></div><p class="note" style="margin-top:0">앱에서 저장한 일정이 종류에 맞는 캘린더로 자동으로 들어가요. 바꾸면 이미 올린 앞으로의 일정도 옮겨요.</p><div class="grid two2" style="margin-top:10px">${CKIND.map(([k,l])=>`<label class="f"><span>${l}</span><select data-k="cals.${k}">${Object.entries(N).map(([v,n])=>`<option value="${v}"${v===calFor(k)?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}</div></section>`}
-function rSettings(){$app.innerHTML=`<div class="top"><a class="btn ghost sm bk" href="#admin">← 관리자</a>${topRow('설정','알림, AI, 녹음, 백업')}</div><div class="sec"><div class="grid">${fld('알림 받을 이메일','email',costs.email,{t:'email',w:1,ph:'비우면 로그인한 지메일로 보내요'})}</div><p class="note">시공 하루 전 저녁에 준비 목록이, 일정이 바뀌면 확인 메일이 와요.</p>${calBox()}${window.aiSet?window.aiSet():''}<label class="sw"><input type="checkbox" data-k="aiAuto"${costs.aiAuto!==false?' checked':''}> 새 통화 녹음을 자동으로 텍스트·요약하기</label><label class="sw"><input type="checkbox" data-k="mailAuto"${costs.mailAuto!==false?' checked':''}> AI 요약 때 중요한 통화면 자동으로 이메일 보내기</label><p class="note">일정 변경·일정 확정·준비 요청·중요한 문구가 있는 통화를 AI가 골라 내 Gmail로 보내요. AI 요약을 연결한 뒤부터 보내요.</p><h2 style="margin-top:22px">통화 녹음 자동 받기</h2>${window.phoneRec?phoneRec.setting():''}<div class="acts"><button class="btn" data-act="dsweep">드라이브에서 찾기</button></div><h2 style="margin-top:22px">로그인·백업</h2><p class="note">${esc(window.cloudEmail())} 계정으로 로그인했어요. 백업 파일은 가끔 저장해 두세요.</p><div class="acts"><button class="btn" data-cloud="save">백업 파일 저장</button><label class="btn">백업 파일 불러오기<input type="file" id="cfile" accept=".json,application/json" hidden></label><button class="btn" data-cloud="paste">복사한 자료 붙여넣기</button><button class="btn acc" id="cload" data-cloud="load" hidden>이 자료 넣기</button></div><p class="note" id="cmsg" role="status"></p><div class="acts"><button class="btn del" data-cloud="out">로그아웃</button></div></div>`}
+function rSettings(){$app.innerHTML=`<div class="top"><a class="btn ghost sm bk" href="#admin">← 관리자</a>${topRow('설정','알림, AI, 녹음, 백업')}</div><div class="sec"><div class="grid">${fld('알림 받을 이메일','email',costs.email,{t:'email',w:1,ph:'비우면 로그인한 지메일로 보내요'})}</div><h2 style="margin-top:22px">시공 전날 아침 이메일</h2><p class="note">전날 아침 7~8시에 시공 일정·주소와 아래에서 고른 내용이 와요. 그날 낮에 잡은 일정은 저녁 6~7시에 와요.</p>${MPART.map(([k,n])=>`<label class="sw"><input type="checkbox" data-k="eve.${k}"${(costs.eve||{})[k]!==false?' checked':''}> ${n}</label>`).join('')}<p class="note">일정이 바뀌면 확인 메일도 와요.</p>${calBox()}${window.aiSet?window.aiSet():''}<label class="sw"><input type="checkbox" data-k="aiAuto"${costs.aiAuto!==false?' checked':''}> 새 통화 녹음을 자동으로 텍스트·요약하기</label><label class="sw"><input type="checkbox" data-k="mailAuto"${costs.mailAuto!==false?' checked':''}> AI 요약 때 중요한 통화면 자동으로 이메일 보내기</label><p class="note">일정 변경·일정 확정·준비 요청·중요한 문구가 있는 통화를 AI가 골라 내 Gmail로 보내요. AI 요약을 연결한 뒤부터 보내요.</p><h2 style="margin-top:22px">통화 녹음 자동 받기</h2>${window.phoneRec?phoneRec.setting():''}<div class="acts"><button class="btn" data-act="dsweep">드라이브에서 찾기</button></div><h2 style="margin-top:22px">로그인·백업</h2><p class="note">${esc(window.cloudEmail())} 계정으로 로그인했어요. 백업 파일은 가끔 저장해 두세요.</p><div class="acts"><button class="btn" data-cloud="save">백업 파일 저장</button><label class="btn">백업 파일 불러오기<input type="file" id="cfile" accept=".json,application/json" hidden></label><button class="btn" data-cloud="paste">복사한 자료 붙여넣기</button><button class="btn acc" id="cload" data-cloud="load" hidden>이 자료 넣기</button></div><p class="note" id="cmsg" role="status"></p><div class="acts"><button class="btn del" data-cloud="out">로그아웃</button></div></div>`}
 /* ---------- 견적서 ---------- */
 function moneyHTML(x,label='합계'){return`<span>공급가</span><b>${won(x.sup)}원</b><span>부가세</span><b>${won(x.vat)}원</b><span class="t">${label}</span><b class="t">${won(x.tot)}원</b>`}
 function estBlock(p,o={}){const e=getP(O(),p);const img=(e.pages||[]).length;return`<div class="${o.title?'bx':''} estb"><div class="hd bh"><h2>${o.title||'견적서'}</h2>${e.items.length?`<span class="note">${e.items.length}품목</span>`:''}</div>${upBtn(p+'.files','견적서 PDF·사진 올리기','application/pdf,image/*','est')}${img?`<p class="note" style="margin:8px 0 6px">견적서 원본 ${img}쪽 · 누르면 크게 보여요</p><div class="pages">${e.pages.map((g,i)=>`<a class="th" href="_blob/${encodeURIComponent(g.id)}" target="_blank" rel="noopener"><img src="_blob/${encodeURIComponent(g.id)}" alt="견적서 ${i+1}쪽" loading="lazy"></a>`).join('')}</div><div class="acts"><button class="btn sm" data-act="estclr" data-p="${p}">원본 지우기</button></div>`:''}${sample&&imgOK&&img?`<div class="acts" style="margin-bottom:8px"><button class="btn ink" data-act="aiest" data-p="${p}">AI로 견적 품목 정리</button></div>`:''}
@@ -934,7 +934,7 @@ function quick(phone,addr){const d=digits(phone);return`<div class="qk">${d?`<a 
 function cnt(k){const s=cur,pk=packList(s);return{consult:s.after.filter(x=>!x.done).length||'',book:s.musts.filter(x=>!x.done).length||'',prep:pk.length?pk.filter(x=>x.ok).length+'/'+pk.length:'',field:isToday(s)?'오늘':'',partner:s.partners.length+s.crew.length||'',second:s.closes.length||'',finish:s.done?'완료':'',manage:s.as.filter(a=>!a.done).length?'A/S':''}[k]||''}
 function rSite(){
   if(!T[tab])tab='book';const s=cur,g=stageOf(s);
-  $app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#home">← 홈</a><span style="flex:1"></span><span class="ld">${mode==='db'?'자동 저장':''}</span><button class="btn ghost sm" data-act="delask">삭제</button></div>
+  $app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#home">← 홈</a><span style="flex:1"></span><span class="ld">${mode==='db'?'자동 저장':''}</span><button class="btn ghost sm" data-act="mailask">이메일</button><button class="btn ghost sm" data-act="delask">삭제</button></div>
 <input class="nm" data-k="name" value="${esc(s.name)}" placeholder="현장명 (예: 래미안 101동 1203호)" aria-label="현장명"><div class="hd1">시공 ${esc(schedTxt(s))}</div>${quick(s.info.phone,s.info.address)}
 <div class="steps">${STAGES.map((n,i)=>i===g?`<button class="cur" data-act="tab" data-k2="${STAGE_TAB[i]}">${n}</button>`:`<span class="${i<g?'past':''}">${n}</span>`).join('')}</div></div>
 <nav class="tabs" id="tabs">${TABS.map(([k,l])=>`<button class="tab${k===tab?' on':''}${k==='field'&&isToday(s)?' today':''}" data-act="tab" data-k2="${k}">${l}<sup>${cnt(k)}</sup></button>`).join('')}</nav><div class="sec" id="panel">${T[tab]()}</div>`;grow()}
@@ -963,18 +963,36 @@ function packList(s){
     ...p.items.map((x,i)=>({t:[x.t,x.txt,x.qty].filter(Boolean).join(' · '),ok:x.ok,on:x.done&&x.t,k:`prep.items.${i}.ok`,g:x.cat})).filter(x=>x.on)]}
 const finText=s=>s.finish.map(r=>r.kind==='직접'?[r.name,r.qty].filter(Boolean).join(' '):r.kind==='D.L'?`${r.pos||''} ${r.type} ${r.size} ${r.qty||''}개`.trim():`${r.pos||''} ${r.kind==='우물'?'우물조명':'T5'} ${r.kind==='T5'?lensTxt(r.lens):SIDES.map(([k])=>lensTxt((r.sides||{})[k])).filter(Boolean).join(', ')}`.trim()).filter(Boolean).map(x=>'- '+x).join('\n');
 const ptMemo=p=>[['시공 범위',p.range],['시공 품목',p.item],['자재',p.mat],['번호',p.phone]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');
-function prepText(s){
-  const L=[],pk=packList(s);let g='';
-  if(s.crew.length)L.push('투입인원: '+s.crew.map(r=>r.who).filter(Boolean).join(', '));
-  s.partners.forEach(p=>L.push(`${p.kind||'협력업체'} ${p.vendor||''} ${dt(p.date,p.time)}`));
-  if(s.talkNote||s.aiNote||s.field.note)L.push('','[특이사항]',...[s.talkNote,s.aiNote,s.field.note].filter(Boolean));
-  if(pk.length)L.push('','[준비 목록]');
-  pk.forEach(x=>{if(x.g!==g){g=x.g;L.push('· '+g)}L.push(`  ${x.ok?'[챙김] ':'[  ] '}${x.t}`);(x.at||[]).forEach(a=>L.push('        '+a))});
-  return L.join('\n').trim().slice(0,2500)}
-/* 하루 전 알림 내용을 연결 프로그램에 맡겨 둔다. 그 뒤엔 앱을 열지 않아도 전날 저녁에 이메일이 온다 */
+/* ---------- 현장 내용 이메일 ---------- */
+/* 금액과 현관 비밀번호는 어디에도 넣지 않는다 */
+const MPART=[['work','시공 내용'],['pack','준비 목록'],['note','특이사항'],['people','투입인원·협력업체'],['talk','상담 요약']];
+function mailPart(s,k){
+  const L=[],pk=packList(s),tk=x=>(x.ok?'[챙김] ':'[  ] ')+x.t+(x.at||[]).map(a=>'\n      '+a).join('');
+  if(k==='work')pk.filter(x=>x.g==='시공 준비'||x.g==='조명·센서').forEach(x=>L.push(tk(x)));
+  else if(k==='pack')pk.filter(x=>x.g!=='시공 준비'&&x.g!=='조명·센서').forEach(x=>L.push(tk(x)));
+  else if(k==='note')L.push(...[s.talkNote,s.aiNote,s.field.note,s.field.hours&&'시공 가능 시간: '+s.field.hours,s.field.parking&&'주차: '+s.field.parking].filter(Boolean));
+  else if(k==='people'){s.crew.forEach(r=>r.who&&L.push([r.who,r.trade,fmtPh(r.phone)].filter(Boolean).join(' · ')));s.partners.forEach(p=>L.push([p.kind||'협력업체',p.vendor,dt(p.date,p.time),p.range,p.item,p.mat,fmtPh(p.phone)].filter(Boolean).join(' · ')))}
+  else if(k==='talk'){const c=consultOf(s);(c?c.entries:s.calls||[]).filter(e=>e.summary).sort((a,b)=>a.date+ctime(a)<b.date+ctime(b)?1:-1).slice(0,3).forEach(e=>L.push(`${dt(e.date,ctime(e))} ${e.kind}\n${e.summary}`))}
+  return L.join('\n').trim()}
+const mailParts=(s,on)=>MPART.filter(([k])=>on(k)).map(([k,n])=>{const t=mailPart(s,k);return t?`■ ${n}\n${t}`:''}).filter(Boolean).join('\n\n');
+const mailHead=s=>['현장: '+(s.name||'-'),'주소: '+(s.info.address||'-'),'고객 번호: '+(fmtPh(s.info.phone)||'-'),'시공: '+schedTxt(s)].join('\n');
+let mailOn=null;
+const siteMail=s=>`${mailHead(s)}\n\n${mailParts(s,k=>mailOn[k])}`.trim();
+function mailSheet(s){
+  mailOn=mailOn||Object.fromEntries(MPART.map(([k])=>[k,k!=='talk']));
+  sheet(`<h2>이메일로 보내기</h2><div class="chipw">${MPART.map(([k,n])=>`<button class="chp${mailOn[k]?' on':''}" data-act="mpart" data-k2="${k}" aria-pressed="${!!mailOn[k]}">${n}</button>`).join('')}</div><label class="f w"><span>받는 이메일</span><input id="mto" type="email" value="${esc(myMail())}" placeholder="example@gmail.com"></label><label class="f w"><span>보낼 내용 (고쳐 써도 돼요)</span><textarea id="mbody" class="tall" style="min-height:260px">${esc(siteMail(s))}</textarea></label><p class="note">금액과 현관 비밀번호는 넣지 않아요.</p><div class="acts full"><button class="btn acc" data-act="msend">보내기</button><button class="btn" data-act="close">닫기</button></div>`)}
+async function mailSend(s,b){
+  const to=document.getElementById('mto').value.trim(),body=document.getElementById('mbody').value.trim();
+  if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(to)){toast('받는 이메일을 확인해 주세요');return}
+  if(!mcp){toast('구글 연결이 필요해요. 관리자 › 설정을 확인해 주세요');return}
+  b.disabled=true;b.textContent='보내는 중…';
+  try{await mcp.callTool('Gmail','send_message',{to:[to],subject:`[공간누리] ${s.name||'현장'} 시공 내용`,body});closeSheet();toast('이메일을 보냈어요: '+to,4000)}catch(e){b.disabled=false;b.textContent='보내기';toast('이메일을 보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요',5000)}}
+/* 시공 전날 아침 메일에 넣을 내용. 무엇을 넣을지는 관리자 › 설정에서 고른다 */
+const prepText=s=>mailParts(s,k=>(costs.eve||{})[k]!==false).slice(0,2500);
+/* 하루 전 알림 내용을 연결 프로그램에 맡겨 둔다. 그 뒤엔 앱을 열지 않아도 전날 아침에 이메일이 온다 */
 const remT={},remSig={};
 function remindOf(s){
-  const L=[],t0=today(),I=s.info,head=(k,d,t)=>[`내일 ${k}입니다.`,'','현장: '+(s.name||'-'),'주소: '+(I.address||'-'),'고객 번호: '+(I.phone||'-'),'날짜: '+dt(d,t)].join('\n');
+  const L=[],t0=today(),I=s.info,head=(k,d,t)=>[`내일(${dt(d)}) ${k}입니다.`,'','현장: '+(s.name||'-'),'주소: '+(I.address||'-'),'고객 번호: '+(fmtPh(I.phone)||'-'),'날짜: '+dt(d,t)].join('\n');
   if(!s.done&&s.sched.start>t0)L.push({id:s.id,d:s.sched.start,subject:`[공간누리] 내일 시공 · ${s.name||'현장'}`,body:head('시공',s.sched.start,s.sched.time)+'\n\n'+prepText(s)});
   if(!s.done)s.closes.forEach((c,j)=>c.date>t0&&L.push({id:s.id+'_'+c.id,d:c.date,subject:`[공간누리] 내일 ${j+2}차시공 · ${s.name||'현장'}`,body:head(`${j+2}차시공`,c.date,c.time)+'\n\n'+[c.memo,finText(s)].filter(Boolean).join('\n')}));
   return L.map(x=>({...x,body:x.body.slice(0,2600)+'\n\n앱에서 보기: https://gn-design.kr/app/#site-'+s.id}))}
@@ -1044,7 +1062,7 @@ prep(){
   const head=subSeg(pSub,[['pick','시공 전 준비'],['pack',`현장 준비${pk.length?` ${ok}/${pk.length}`:''}`]],'psub'),m=s.mat;
   if(pSub==='pack')return itemList()+head+box('우물조명 T5',wellBox(m),'<span class="note">창가를 보고 좌·우·위·아래</span>')
     +box('T5',t5Box(m),'<span class="note">위치별</span>')+box('다운라이트',dlBox(m))+box('센서',snBox(m))+box('기타',etcBox(m))
-    +`<section class="bx" data-live="pack">${packHTML(s)}</section><div class="acts full"><button class="btn acc" data-act="pshare">카톡으로 나한테 보내기</button></div><p class="note">폰에서는 열리는 창에서 카카오톡 › 나와의 채팅을 고르세요. 여기에 적은 조명은 현장시공 › 사용자재에도 똑같이 나와요. 시공 전날 저녁에는 이 목록이 이메일로 와요.</p>`;
+    +`<section class="bx" data-live="pack">${packHTML(s)}</section><div class="acts full"><button class="btn acc" data-act="pshare">카톡으로 나한테 보내기</button><button class="btn ink" data-act="mailask">이메일로 보내기</button></div><p class="note">폰에서는 열리는 창에서 카카오톡 › 나와의 채팅을 고르세요. 여기에 적은 조명은 현장시공 › 사용자재에도 똑같이 나와요. 시공 전날 아침에는 이 내용이 이메일로 와요.</p>`;
   const row=(x,i)=>`<div class="pi${x.done?' on':''}"><label><input type="checkbox" data-k="prep.items.${i}.done" data-re="1"${x.done?' checked':''} aria-label="필요"></label><input class="in pn" data-k="prep.items.${i}.t" value="${esc(x.t)}" placeholder="품목" aria-label="품목">${del('prep.items',i)}${x.done?`<div class="pd"><input class="in" data-k="prep.items.${i}.txt" value="${esc(x.txt||'')}" placeholder="규격·내용 (예: 2.5SQ 흰색)" aria-label="규격·내용"><input class="in" data-k="prep.items.${i}.qty" value="${esc(x.qty)}" placeholder="수량" aria-label="수량"></div>`:''}</div>`;
   return head+box('시공 준비',WORKS.map(([k,q,ph])=>{const i=p.work.findIndex(w=>w.k===k),w=p.work[i];return`<div class="wk${w.on?' on':''}"><label class="wt"><input type="checkbox" data-k="prep.work.${i}.on" data-re="1"${w.on?' checked':''}><b>${k}</b></label>${w.on?`<div class="wb">${q?`<label class="f wq"><span>${q}</span><input data-k="prep.work.${i}.qty" value="${esc(w.qty)}" inputmode="numeric" placeholder="0"></label>`:''}<label class="f"><span>${k==='실링팬'?'준비 품목':'내용'}</span><textarea class="ag" data-k="prep.work.${i}.t" placeholder="${esc(ph)}">${esc(w.t)}</textarea></label></div>`:''}</div>`}).join(''))
   +PCATS.map(cat=>{const L=p.items.map((x,i)=>({x,i})).filter(o=>o.x.cat===cat),n=L.filter(o=>o.x.done).length,body=L.map(o=>row(o.x,o.i)).join('')+`<div class="acts"><button class="btn sm" data-act="prepadd" data-k2="${cat}">+ ${cat==='기타'?'기타 품목':cat} 추가</button></div>`;return cat==='장비'?`<section class="bx fdx">${fold('eq','장비',n?n+'개 고름':'',body)}</section>`:box(cat==='기타'?'기타 품목':cat,body,`<span class="note">${n?n+'개 고름':'필요한 것만 체크'}</span>`)}).join('')
@@ -1057,7 +1075,7 @@ fieldB(){
   return box('현장',`<div class="fv">${esc(s.info.address||'주소 없음')}</div><div class="fv2">${esc(schedTxt(s))}${isToday(s)?' · 오늘 시공':''}</div>
 <div class="grid two2">${fld('공용 현관 비번','field.pwCommon',f.pwCommon)}${fld('세대 비번','field.pwHome',f.pwHome)}${fld('시공 가능 시간','field.hours',f.hours,{ph:'예: 09~17시'})}${fld('주차·차량','field.parking',f.parking,{ph:'예: 지하 2층'})}</div>
 ${s.info.phones.map((x,i)=>`<div class="erow phr"><input data-k="info.phones.${i}.label" value="${esc(x.label)}" placeholder="누구"><input data-k="info.phones.${i}.num" type="tel" value="${esc(x.num)}" placeholder="010-0000-0000">${x.num?`<a class="btn sm" href="tel:${esc(digits(x.num))}">전화</a>`:'<span></span>'}${del('info.phones',i)}</div>`).join('')}<div class="acts"><button class="btn sm" data-act="phadd">+ 연락할 번호</button></div>`)
-  +box('특이사항',`${[s.aiNote,s.talkNote].filter(Boolean).length?`<div class="ai pre">${esc([s.aiNote,s.talkNote].filter(Boolean).join('\n'))}</div>`:''}<label class="f w"><textarea class="ag" data-k="field.note" aria-label="특이사항" placeholder="예: 아기 있음, 엘리베이터 예약 10시">${esc(f.note)}</textarea></label>
+  +box('특이사항',`${[s.aiNote,s.talkNote].filter(Boolean).length?`<div class="ai pre">${esc([s.aiNote,s.talkNote].filter(Boolean).join('\n'))}</div>`:''}<label class="f w"><textarea class="ag" data-k="field.note" aria-label="특이사항" placeholder="예: 아기 있음, 엘리베이터 예약 10시">${esc(f.note)}</textarea></label><div class="acts"><button class="btn sm" data-act="mailask">이메일로 보내기</button></div>
 <div class="smr"><b>우물조명·목공 준비</b>${sum.length?`<ul>${sum.map(([a,b])=>`<li><span class="pill">${a}</span> ${esc(b)}</li>`).join('')}</ul>`:none('사용자재의 우물조명과 준비사항의 목공 자재를 적으면 여기에 모여요.')}</div>`)
   +box('시공 전 체크',chkList('checks.before'))
   +box('마감 체크',chkList('checks.after'))
@@ -1175,8 +1193,11 @@ document.addEventListener('click',e=>{
   else if(a==='mustall'){found(s).forEach(t=>s.musts.push({id:uid(),t,done:false}));sv()}
   else if(a==='mustno'){(s.noFind=s.noFind||[]).push(b.dataset.v);sv()}
   else if(a==='aiprep'){aiPrep(s,b)}
+  else if(a==='mailask'){mailSheet(s)}
+  else if(a==='mpart'){const k=b.dataset.k2;mailOn[k]=!mailOn[k];b.classList.toggle('on',mailOn[k]);b.setAttribute('aria-pressed',mailOn[k]);document.getElementById('mbody').value=siteMail(s)}
+  else if(a==='msend'){mailSend(s,b)}
   else if(a==='pshare'){let g='';const L=[`[${s.name||'현장'}] 현장 준비`,'시공 '+schedTxt(s),s.info.address&&s.info.address!==s.name?s.info.address:''].filter(Boolean);packList(s).forEach(x=>{if(x.g!==g)L.push('','■ '+(g=x.g));L.push((x.ok?'✓ ':'□ ')+x.t,...(x.at||[]).map(y=>'   · '+y))});toMe(L.join('\n'))}
-  else if(a==='endsec'){s.ended={d:today(),how:'2'};if(!s.closes.some(c=>!c.date||c.date>=today()))s.closes.push({id:uid(),date:'',time:'',memo:''});save('sites',s);goTab('second');sheet(`<h2>2차 시공 준비 확인하세요</h2><p>2차시공 날짜와 시간, 준비품목을 넣어 주세요. 날짜를 넣으면 구글캘린더에 올라가고 전날 저녁에 알려 드려요.</p><div class="acts full"><button class="btn acc" data-act="close">확인</button></div>`)}
+  else if(a==='endsec'){s.ended={d:today(),how:'2'};if(!s.closes.some(c=>!c.date||c.date>=today()))s.closes.push({id:uid(),date:'',time:'',memo:''});save('sites',s);goTab('second');sheet(`<h2>2차 시공 준비 확인하세요</h2><p>2차시공 날짜와 시간, 준비품목을 넣어 주세요. 날짜를 넣으면 구글캘린더에 올라가고 전날 아침에 이메일로 알려 드려요.</p><div class="acts full"><button class="btn acc" data-act="close">확인</button></div>`)}
   else if(a==='endday'){s.ended={d:today(),how:'1'};save('sites',s);goTab('finish');toast('결제와 고객 사인을 확인하고 [현장 완전 마감]을 눌러 주세요',4500)}
   else if(a==='crewadd'){const p=costs.people.find(x=>x.id===b.dataset.id);s.crew.push({id:uid(),pid:p?p.id:'',who:p?p.name:'',phone:p?p.phone:'',trade:'',n:'1',wage:'',extra:''});sv()}
   else if(a==='ptpick'){const p=costs.people.find(x=>x.id===b.dataset.id),r=s.partners[i];if(p&&r){r.pid=p.id;r.vendor=p.name;r.phone=p.phone;sv()}}
@@ -1206,12 +1227,12 @@ const dwDirty=()=>!!DW&&JSON.stringify(DW.ops)!==DW.orig;
 /* 저장 전에 앱이 꺼져도 그리던 것을 잃지 않게 기기에 적어 둔다 */
 const dwDraft=v=>{try{localStorage.setItem('gnapp-draft',v?JSON.stringify(v):'')}catch(e){}};
 async function openDraw(p,i){const d=getP(O(),p)[i];if(!d||DW)return;const o=O(),kind=kindOf();let img=null;if(d.src){img=new Image();img.src='_blob/'+encodeURIComponent(d.src);try{await img.decode()}catch(e){toast('도면을 불러오지 못했어요');return}if(DW||O()!==o)return}let W=1600,H=1100;if(img){const r=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight));W=Math.round(img.naturalWidth*r);H=Math.round(img.naturalHeight*r)}
-DW={p,d,o,kind,img,W,H,ops:clone(d.ops||[]),orig:JSON.stringify(d.ops||[]),tool:img?'icon':'pen',c:DCOL[0],w:3,icon:'check',sz:1,z:1,pen:false,curOp:null,tap:null,pts:new Map(),pinch:null,busy:false};
+DW={p,d,o,kind,img,W,H,ops:clone(d.ops||[]),orig:JSON.stringify(d.ops||[]),tool:img?'icon':'pen',c:DCOL[0],w:2,icon:'check',sz:1,z:1,pen:false,curOp:null,tap:null,pts:new Map(),pinch:null,busy:false};
 try{const f=JSON.parse(localStorage.getItem('gnapp-draft')||'null');if(f&&f.id===d.id&&f.orig===DW.orig&&f.ops.length){DW.ops=f.ops;toast('저장 안 한 그림을 다시 불러왔어요',3000)}}catch(e){}
 const tb=(a,v,on,h,t)=>`<button data-dw="${a}" data-v="${v}" class="${on?'on':''}"${t?` title="${t}" aria-label="${t}"`:''}>${h}</button>`;
 const el=document.createElement('div');el.className='dw';el.id='dw';el.innerHTML=`<div class="bar1"><button data-dw="close">← 나가기</button><button data-dw="undo">↶ 되돌리기</button><span class="gap"></span><button data-dw="save">저장</button><button data-dw="done" class="on">완성</button></div>
 <div class="bar1">${tb('i','check',DW.tool==='icon',`<span class="ic">${iconSVG('check','currentColor')}</span>체크`)}${tb('t','pen',DW.tool==='pen','✎ 펜')}${tb('t','erase',0,'지우개')}${tb('t','move',0,'✥ 이동')}${Object.entries(ICONS).filter(([k])=>k!=='check').map(([k,n])=>tb('i',k,0,`<span class="ic">${iconSVG(k,'currentColor')}</span>${n.replace(/ ?조명$/,'').replace('우물','')}`,n)).join('')}${tb('t','text',0,'가 글자')}<input id="dwt" placeholder="찍을 글자" aria-label="찍을 글자"></div>
-<div class="bar1">${DCOL.map(c=>tb('c',c,c===DW.c,`<span class="dot" style="background:${c}"></span>`,'색')).join('')}${tb('w','3',1,'선 가늘게')}${tb('w','8',0,'선 굵게')}${tb('sz','0.7',0,'기호 작게')}${tb('sz','1.5',0,'기호 크게')}</div>
+<div class="bar1">${DCOL.map(c=>tb('c',c,c===DW.c,`<span class="dot" style="background:${c}"></span>`,'색')).join('')}${tb('w','2',1,'선 가늘게')}${tb('w','5',0,'선 굵게')}${tb('sz','0.7',0,'기호 작게')}${tb('sz','1.5',0,'기호 크게')}</div>
 <div class="stw"><div class="stage" id="dws"><canvas id="dwc" width="${W}" height="${H}"></canvas></div><div class="zm"><button data-dw="z" data-v="0.8" aria-label="도면 축소">−</button><button data-dw="z" data-v="0" id="dwz" aria-label="화면에 맞추기">맞춤</button><button data-dw="z" data-v="1.25" aria-label="도면 확대">＋</button></div></div>`;document.body.appendChild(el);ovPush();
 const st=document.getElementById('dws');dwFit();dwRender();
 st.addEventListener('pointerdown',dwDown);st.addEventListener('pointermove',dwMove);st.addEventListener('pointerup',dwUp);st.addEventListener('pointercancel',dwUp);
@@ -1220,13 +1241,33 @@ el.addEventListener('click',dwClick);window.addEventListener('resize',dwFit)}
 function dwFit(){const cv=document.getElementById('dwc');if(!cv||!DW)return;const st=cv.parentElement;const r=Math.min((st.clientWidth-8)/DW.W,(st.clientHeight-8)/DW.H)*DW.z;cv.style.width=Math.floor(DW.W*r)+'px';cv.style.height=Math.floor(DW.H*r)+'px';const z=document.getElementById('dwz');z.textContent=DW.z===1?'맞춤':Math.round(DW.z*100)+'%'}
 /* 보고 있는 곳(cx, cy)이 움직이지 않게 크기를 바꾼다 */
 function dwZoom(z,cx,cy){const cv=document.getElementById('dwc'),st=document.getElementById('dws');if(!cv||!DW)return;const s=st.getBoundingClientRect();if(cx==null){cx=s.left+s.width/2;cy=s.top+s.height/2}const a=cv.getBoundingClientRect(),fx=(cx-a.left)/a.width,fy=(cy-a.top)/a.height;DW.z=Math.max(.5,Math.min(8,z));if(Math.abs(DW.z-1)<.03)DW.z=1;dwFit();const b=cv.getBoundingClientRect();st.scrollLeft+=b.left+fx*b.width-cx;st.scrollTop+=b.top+fy*b.height-cy}
-function dwOp(ctx,op,W,H){ctx.save();ctx.strokeStyle=ctx.fillStyle=op.c||'#e0201b';ctx.lineCap='round';ctx.lineJoin='round';const u=Math.max(W,H)/1000;if(op.t==='p'){ctx.lineWidth=op.w*u;ctx.beginPath();op.pts.forEach(([x,y],j)=>j?ctx.lineTo(x*W,y*H):ctx.moveTo(x*W,y*H));if(op.pts.length===1)ctx.lineTo(op.pts[0][0]*W+.1,op.pts[0][1]*H);ctx.stroke()}else if(op.t==='i'){const s=46*u*(op.s||1),P=new Path2D(ICP[op.k]);ctx.translate(op.x*W-s/2,op.y*H-s/2);ctx.scale(s/24,s/24);if(op.k==='check'){ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.stroke(P);ctx.strokeStyle=op.c;ctx.lineWidth=4}else{ctx.lineWidth=2.2;ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(1,1,22,22)}ctx.stroke(P)}else if(op.t==='x'){ctx.font=`700 ${Math.round(34*u*(op.s||1))}px Pretendard,sans-serif`;ctx.textBaseline='middle';ctx.lineWidth=6*u;ctx.strokeStyle='#fff';ctx.strokeText(op.v,op.x*W,op.y*H);ctx.fillText(op.v,op.x*W,op.y*H)}ctx.restore()}
+/* 기호 크기는 도면의 긴 쪽을 1000으로 본 값. 공간누리 스튜디오의 조명 크기 비율에 맞춰 작게 찍는다 */
+const SZ={check:20,dl:20,pendant:24,sw:18,sensor:18,fan:62},BOX={round:[84,84],square:[110,76]},LINE={line:[84,7],cb:[84,11]};
+const opBox=(op,W,H)=>{const u=Math.max(W,H)/1000,s=op.s||1,d=LINE[op.k]?[LINE[op.k][0],0]:BOX[op.k]||[SZ[op.k]||20,SZ[op.k]||20];return op.w!=null&&op.t==='i'?[op.w*W,op.h*H]:[d[0]*u*s,d[1]*u*s]};
+/* 도면 위에서도 읽히게 흰 테두리를 얇게 깔고 그 위에 그린다 */
+function dwSym(ctx,op,W,H){const u=Math.max(W,H)/1000,s=op.s||1,[w,h]=opBox(op,W,H),c=op.c||'#e0201b',p=new Path2D(),soft='rgba(255,214,90,.5)';ctx.translate(op.x*W,op.y*H);let lw=1.5*u,fillP=null;
+if(LINE[op.k]){const n=Math.hypot(w,h),t=LINE[op.k][1]*u*s/2;ctx.rotate(Math.atan2(h,w));fillP=new Path2D();fillP.rect(-n/2,-t,n,t*2);p.addPath(fillP);if(op.k==='cb'){p.moveTo(-n/2,0);p.lineTo(n/2,0)}}
+else if(op.k==='round'){const a=Math.max(w/2,1),b=Math.max(h/2,1),g=Math.min(a,b,6*u);fillP=new Path2D();fillP.ellipse(0,0,a,b,0,0,Math.PI*2);fillP.moveTo(a-g,0);fillP.ellipse(0,0,a-g,b-g,0,0,Math.PI*2);p.addPath(fillP)}
+else if(op.k==='square'){const g=Math.min(w/2,h/2,6*u);fillP=new Path2D();fillP.rect(-w/2,-h/2,w,h);fillP.rect(-w/2+g,-h/2+g,w-g*2,h-g*2);p.addPath(fillP)}
+else if(op.k==='dl'){const r=w*.35,e=w/2;fillP=new Path2D();fillP.arc(0,0,r,0,7);p.moveTo(r,0);p.arc(0,0,r,0,7);p.moveTo(-e,0);p.lineTo(e,0);p.moveTo(0,-e);p.lineTo(0,e)}
+else{const m=new DOMMatrix().scale(w/24).translate(-12,-12);p.addPath(new Path2D(ICP[op.k]||'M6 6h12v12H6z'),m);if(op.k==='check')lw=2.8*u}
+lw*=Math.min(1.4,Math.max(.8,s));if(fillP){ctx.fillStyle='rgba(255,255,255,.75)';ctx.fill(fillP,'evenodd');ctx.fillStyle=soft;ctx.fill(fillP,'evenodd')}
+ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=lw+2*u;ctx.stroke(p);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.stroke(p)}
+function dwOp(ctx,op,W,H){ctx.save();ctx.strokeStyle=ctx.fillStyle=op.c||'#e0201b';ctx.lineCap='round';ctx.lineJoin='round';const u=Math.max(W,H)/1000;if(op.t==='p'){ctx.lineWidth=op.w*u;ctx.beginPath();op.pts.forEach(([x,y],j)=>j?ctx.lineTo(x*W,y*H):ctx.moveTo(x*W,y*H));if(op.pts.length===1)ctx.lineTo(op.pts[0][0]*W+.1,op.pts[0][1]*H);ctx.stroke()}else if(op.t==='i')dwSym(ctx,op,W,H);else if(op.t==='x'){ctx.font=`700 ${Math.round(19*u*(op.s||1))}px Pretendard,sans-serif`;ctx.textBaseline='middle';ctx.lineWidth=3.5*u;ctx.strokeStyle='#fff';ctx.strokeText(op.v,op.x*W,op.y*H);ctx.fillText(op.v,op.x*W,op.y*H)}ctx.restore()}
+/* 찍은 뒤 지우개가 지나간 기호는 없는 것으로 본다(그림에서도, 개수에서도) */
+function liveOps(ops,W,H){if(!ops.some(o=>o.t==='e'))return ops;const u=Math.max(W,H)/1000;return ops.filter((o,n)=>{if(o.t!=='i')return true;const[w,h]=opBox(o,W,H),cx=o.x*W,cy=o.y*H,ln=LINE[o.k],a=ln?Math.atan2(h,w):0,hw=(ln?Math.hypot(w,h):w)/2,hh=ln?LINE[o.k][1]*u/2:h/2;
+return!ops.slice(n+1).some(e=>{if(e.t!=='e')return false;const m=e.w*2*u,hit=(x,y)=>{const dx=x-cx,dy=y-cy,X=Math.abs(dx*Math.cos(a)+dy*Math.sin(a)),Y=Math.abs(dy*Math.cos(a)-dx*Math.sin(a));return X<=hw+m&&Y<=hh+m&&!(BOX[o.k]&&X<hw-m-6*u&&Y<hh-m-6*u)};
+return e.pts.some(([x,y],k)=>{const[p,q]=e.pts[k-1]||[x,y],l=Math.ceil(Math.hypot((x-p)*W,(y-q)*H)/(4*u))||1;for(let f=1;f<=l;f++)if(hit((p+(x-p)*f/l)*W,(q+(y-q)*f/l)*H))return true;return false})})})}
 /* 지우개는 내가 그린 것만 지운다. 바탕 도면은 그대로 둔다 */
 let dwLay=null;
-function dwPaint(ctx,W,H,img,ops){ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(img)ctx.drawImage(img,0,0,W,H);if(!ops.some(o=>o.t==='e')){ops.forEach(op=>dwOp(ctx,op,W,H));return}
+function dwPaint(ctx,W,H,img,ops){ops=liveOps(ops,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(img)ctx.drawImage(img,0,0,W,H);if(!ops.some(o=>o.t==='e')){ops.forEach(op=>dwOp(ctx,op,W,H));return}
 const c=dwLay=dwLay||document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');ops.forEach(op=>{if(op.t==='e'){x.globalCompositeOperation='destination-out';dwOp(x,{...op,t:'p',w:op.w*4,c:'#000'},W,H);x.globalCompositeOperation='source-over'}else dwOp(x,op,W,H)});ctx.drawImage(c,0,0)}
 let dwRaf=0;
-function dwRender(){const cv=document.getElementById('dwc');if(!cv||!DW)return;dwPaint(cv.getContext('2d'),DW.W,DW.H,DW.img,DW.curOp?[...DW.ops,DW.curOp]:DW.ops)}
+function dwRender(){const cv=document.getElementById('dwc');if(!cv||!DW)return;dwPaint(cv.getContext('2d'),DW.W,DW.H,DW.img,DW.curOp?[...DW.ops,DW.curOp]:DW.ops);const g=DW.tap&&DW.tap.g;if(g){const x=cv.getContext('2d'),u=Math.max(DW.W,DW.H)/1000;x.save();x.strokeStyle='#1f5fd1';x.lineWidth=u;x.setLineDash([6*u,5*u]);x.beginPath();if(g[0]!=null){x.moveTo(g[0]*DW.W,0);x.lineTo(g[0]*DW.W,DW.H)}if(g[1]!=null){x.moveTo(0,g[1]*DW.H);x.lineTo(DW.W,g[1]*DW.H)}x.stroke();x.restore()}}
+/* 누르고 있는 동안의 기호. 우물·간접조명은 끌어서 크기를 정하고, 나머지는 끌면 자리를 옮긴다. 옆 기호와 줄이 맞으면 붙는다 */
+function dwPlace(x,y){const q=DW.tap,k=DW.icon,W=DW.W,H=DW.H,u=Math.max(W,H)/1000,o={t:'i',k,x,y,s:DW.sz,c:DW.c},far=Math.hypot(x-q.x,y-q.y)&&q.moved;q.g=null;
+if(BOX[k]||LINE[k]){if(!far){o.x=q.x;o.y=q.y}else{let dx=(x-q.x)*W,dy=(y-q.y)*H;if(LINE[k]){if(Math.abs(dy)<Math.abs(dx)*.14)dy=0;else if(Math.abs(dx)<Math.abs(dy)*.14)dx=0}o.x=+(q.x+dx/W/2).toFixed(4);o.y=+(q.y+dy/H/2).toFixed(4);o.w=+((LINE[k]?dx:Math.abs(dx))/W).toFixed(4);o.h=+((LINE[k]?dy:Math.abs(dy))/H).toFixed(4);if(Math.hypot(dx,dy)<14*u)return null}}
+else{const m=8*u/Math.max(1,DW.z),near=(a,L)=>{let b=null;DW.ops.forEach(p=>{if(p.t==='i'&&p.k===k){const d=Math.abs(p[a]-(a==='x'?x:y))*L;if(d<m&&(!b||d<b.d))b={d,v:p[a]}}});return b&&b.v},gx=near('x',W),gy=near('y',H);if(gx!=null)o.x=gx;if(gy!=null)o.y=gy;if(gx!=null||gy!=null)q.g=[gx,gy]}return o}
 function dwChanged(){dwDraft({id:DW.d.id,orig:DW.orig,ops:DW.ops});dwRender()}
 function dwPos(e){const r=document.getElementById('dwc').getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]}
 const dwMid=()=>{const[a,b]=[...DW.pts.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)||1}};
@@ -1235,21 +1276,21 @@ if(e.pointerType==='pen')DW.pen=true;DW.pts.set(e.pointerId,{x:e.clientX,y:e.cli
 if(DW.pts.size===2){DW.curOp=null;DW.tap=null;DW.pan=false;DW.pinch=dwMid();dwRender();return}if(DW.pts.size>2)return;
 const t=DW.tool,[x,y]=dwPos(e),inn=x>=0&&x<=1&&y>=0&&y<=1;
 if(t==='move'||e.button===1||!inn||DW.pen&&e.pointerType==='touch'){DW.pan=true;return}
-if(t==='pen'||t==='erase'){DW.curOp={t:t==='pen'?'p':'e',c:DW.c,w:DW.w,pts:[[x,y]]};dwRender()}else DW.tap={x,y,cx:e.clientX,cy:e.clientY}}
+if(t==='pen'||t==='erase'){DW.curOp={t:t==='pen'?'p':'e',c:DW.c,w:t==='pen'?DW.w:DW.w*2,pts:[[x,y]]};dwRender()}else{DW.tap={x,y,cx:e.clientX,cy:e.clientY};if(t==='icon'){DW.curOp=dwPlace(x,y);dwRender()}}}
 function dwMove(e){const q=DW&&DW.pts.get(e.pointerId);if(!q)return;e.preventDefault();const st=document.getElementById('dws'),dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;
 if(DW.pinch&&DW.pts.size===2){const m=dwMid();st.scrollLeft-=m.x-DW.pinch.x;st.scrollTop-=m.y-DW.pinch.y;dwZoom(DW.z*m.d/DW.pinch.d,m.x,m.y);DW.pinch=m;return}
 if(DW.pan){st.scrollLeft-=dx;st.scrollTop-=dy;return}
-if(DW.tap){if(Math.hypot(e.clientX-DW.tap.cx,e.clientY-DW.tap.cy)>14)DW.tap=null;return}
+if(DW.tap){const q=DW.tap;if(Math.hypot(e.clientX-q.cx,e.clientY-q.cy)>10)q.moved=true;if(q.moved&&DW.tool==='icon'){const[x,y]=dwPos(e).map(v=>Math.max(0,Math.min(1,v)));DW.curOp=dwPlace(x,y);if(!dwRaf)dwRaf=requestAnimationFrame(()=>{dwRaf=0;dwRender()})}return}
 const o=DW.curOp;if(!o)return;const ev=e.getCoalescedEvents?e.getCoalescedEvents():[];(ev.length?ev:[e]).forEach(v=>{const[x,y]=dwPos(v),l=o.pts[o.pts.length-1];if(Math.hypot((x-l[0])*DW.W,(y-l[1])*DW.H)>=3)o.pts.push([x,y])});if(!dwRaf)dwRaf=requestAnimationFrame(()=>{dwRaf=0;dwRender()})}
 function dwUp(e){if(!DW||!DW.pts.delete(e.pointerId))return;if(DW.pinch){if(!DW.pts.size)DW.pinch=null;return}DW.pan=false;if(e.type==='pointercancel'){DW.curOp=DW.tap=null;dwRender();return}
-if(DW.curOp){DW.ops.push(DW.curOp);DW.curOp=null;dwChanged();return}const q=DW.tap;DW.tap=null;if(!q)return;
-if(DW.tool==='text'){const v=document.getElementById('dwt').value.trim();if(!v){toast('찍을 글자를 먼저 쓰세요');document.getElementById('dwt').focus();return}DW.ops.push({t:'x',v,x:q.x,y:q.y,s:DW.sz,c:DW.c})}else DW.ops.push({t:'i',k:DW.icon,x:q.x,y:q.y,s:DW.sz,c:DW.c});dwChanged()}
+const q=DW.tap;DW.tap=null;if(DW.curOp){DW.ops.push(DW.curOp);DW.curOp=null;dwChanged();return}if(!q||q.moved||DW.tool!=='text'){dwRender();return}
+if(DW.tool==='text'){const v=document.getElementById('dwt').value.trim();if(!v){toast('찍을 글자를 먼저 쓰세요');document.getElementById('dwt').focus();return}DW.ops.push({t:'x',v,x:q.x,y:q.y,s:DW.sz,c:DW.c})}dwChanged()}
 async function dwClick(e){const b=e.target.closest('[data-dw]');if(!b||DW.busy)return;const a=b.dataset.dw,v=b.dataset.v;const on=(q,f)=>document.querySelectorAll('.dw '+q).forEach(x=>x.classList.toggle('on',f(x)));
 if(a==='close')dwLeave();else if(a==='undo'){if(DW.ops.length){DW.ops.pop();dwChanged()}}else if(a==='z'){+v?dwZoom(DW.z*+v):dwZoom(1)}else if(a==='c'){DW.c=v;on('[data-dw="c"]',x=>x===b)}else if(a==='w'){DW.w=+v;on('[data-dw="w"]',x=>x===b)}else if(a==='sz'){DW.sz=DW.sz===+v?1:+v;on('[data-dw="sz"]',x=>x===b&&DW.sz!==1)}else if(a==='t'||a==='i'){DW.tool=a==='i'?'icon':v;if(a==='i')DW.icon=v;on('[data-dw="t"],.dw [data-dw="i"]',x=>x===b);if(v==='text')document.getElementById('dwt').focus()}else if(a==='save'||a==='done')dwSave(a==='done')}
 /* 저장하는 동안 다른 기기에서 자료가 바뀌었을 수 있어 최신 기록에서 같은 도면을 다시 찾는다 */
 const drawOf=(kind,oid,p,id)=>{const o=S[kind][oid],a=o&&getP(o,p),i=(a||[]).findIndex(x=>x.id===id);return i<0?null:{o,a,i,d:a[i]}};
 async function dwSave(done){if(!DW||DW.busy)return false;if(!assets){toast('저장은 다음 단계(구글 연결) 뒤에 돼요');return false}const w=DW;w.busy=true;const bt=document.querySelector(`.dw [data-dw="${done?'done':'save'}"]`),tx=bt.textContent;bt.textContent='저장 중…';
-try{const h=()=>drawOf(w.kind,w.o.id,w.p,w.d.id);if(!h())throw{code:'gone'};if(dwDirty()||!w.d.ann&&w.ops.length){const c=document.createElement('canvas');c.width=w.W;c.height=w.H;dwPaint(c.getContext('2d'),w.W,w.H,w.img,w.ops);const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88));const r=await assets.upload(blob);const x=h();if(!x)throw{code:'gone'};const old=x.d.ann;Object.assign(x.d,{ann:r.id,ops:w.ops,w:w.W,h:w.H,edited:today()});if(x.d.ai)x.d.ai.old=true;save(w.kind,x.o);if(old)assets.delete(old).catch(()=>{})}
+try{const h=()=>drawOf(w.kind,w.o.id,w.p,w.d.id);if(!h())throw{code:'gone'};if(dwDirty()||w.ops.length&&(!w.d.ann||w.d.v!==2)){const c=document.createElement('canvas');c.width=w.W;c.height=w.H;dwPaint(c.getContext('2d'),w.W,w.H,w.img,w.ops);const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88));const r=await assets.upload(blob);const x=h();if(!x)throw{code:'gone'};const old=x.d.ann;Object.assign(x.d,{ann:r.id,v:2,ops:w.ops,w:w.W,h:w.H,edited:today()});if(x.d.ai)x.d.ai.old=true;save(w.kind,x.o);if(old)assets.delete(old).catch(()=>{})}
 dwDraft(null);closeDraw();rePanel();toast('도면을 저장했어요');if(done)drawDone(w.kind,w.o.id,w.p,w.d.id);return true}
 catch(x){w.busy=false;bt.textContent=tx;toast(x&&x.code==='quota_exceeded'?'저장 공간이 가득 찼어요':x&&x.code==='gone'?'이 도면이 다른 기기에서 지워졌어요':'저장 실패, 다시 눌러 주세요',4000);return false}}
 function closeDraw(){document.getElementById('dw')?.remove();window.removeEventListener('resize',dwFit);DW=null;ovSync()}
@@ -1270,17 +1311,17 @@ if(q){q.remove();return}if(ovOn()){ovBack=true;history.back()}});
 
 /* ---------- 완성한 도면 정리 ---------- */
 /* AI가 없어도 찍은 기호는 앱이 바로 센다 */
-function drawCount(d){const I=(d.ops||[]).filter(x=>x.t==='i'),n={};I.forEach(x=>n[x.k]=(n[x.k]||0)+1);const tx=(d.ops||[]).filter(x=>x.t==='x').map(x=>'- '+x.v);return{local:true,summary:tx.join('\n'),items:I.map(x=>({type:x.k,name:ICONS[x.k],x:x.x*100,y:x.y*100})),rows:Object.entries(n).map(([k,q])=>({type:k,name:ICONS[k],qty:q+'개'}))}}
+function drawCount(d){const I=liveOps(d.ops||[],d.w||1600,d.h||1100).filter(x=>x.t==='i'),n={};I.forEach(x=>n[x.k]=(n[x.k]||0)+1);const tx=(d.ops||[]).filter(x=>x.t==='x').map(x=>'- '+x.v);return{local:true,summary:tx.join('\n'),items:I.map(x=>({type:x.k,name:ICONS[x.k],x:x.x*100,y:x.y*100})),rows:Object.entries(n).map(([k,q])=>({type:k,name:ICONS[k],qty:q+'개'}))}}
 async function drawDone(kind,oid,p,id){const x=drawOf(kind,oid,p,id);if(!x)return;if(sample&&imgOK&&(x.d.ann||x.d.src)){toast('AI가 도면을 정리하는 중…',90000);if(await aiDrawRun(kind,oid,p,id))return}
 const y=drawOf(kind,oid,p,id);if(!y)return;const c=drawCount(y.d);if(!c.items.length&&!c.summary){if(!sample)toast('저장했어요. AI를 연결하면 손글씨까지 정리돼요',4000);return}y.d.ai=c;save(kind,y.o);if(O()&&O().id===oid){rePanel();if(!ovOpen())viewDraw(p,y.i)}}
-function viewDraw(p,i){const d=getP(O(),p)[i];if(!d)return;const im=d.ann||d.src,base=d.src||d.ann;sheet(`<h2>${esc(d.name||'도면')}</h2>${d.ai?`<p class="note">${d.ai.old?'도면을 고친 뒤예요. 그리기에서 완성을 누르면 다시 정리돼요.':d.ai.local?'도면에 찍은 기호를 모아 정리했어요.'+(sample?'':' AI를 연결하면 손글씨까지 읽어요.'):'AI가 정리한 도면이에요. 실제 도면과 한 번 맞춰 보세요.'}</p><div class="mk">${base?`<img src="_blob/${encodeURIComponent(base)}" alt="" style="opacity:.45">`:'<div style="aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:8px"></div>'}${(d.ai.items||[]).filter(x=>x.x!=null&&x.y!=null).map(x=>`<i style="left:${Math.max(0,Math.min(100,num(x.x)))}%;top:${Math.max(0,Math.min(100,num(x.y)))}%" title="${esc((x.room||'')+' '+(x.name||ICONS[x.type]||''))}">${iconSVG(x.type)}</i>`).join('')}</div>${aiBox(d.ai)}`:im?`<img class="lb" src="_blob/${encodeURIComponent(im)}" alt="">`:'<p class="note">아직 그린 내용이 없어요.</p>'}<div class="acts full">${im?`<a class="btn" href="_blob/${encodeURIComponent(im)}" target="_blank" rel="noopener">${d.ann?'그린 도면':'원본'} 열기</a>`:''}<button class="btn acc" data-act="dedit" data-p="${p}" data-i="${i}">✎ 그리기</button><button class="btn" data-act="close">닫기</button></div>`).classList.add('wide1')}
+function viewDraw(p,i){const d=getP(O(),p)[i];if(!d)return;const im=d.ann||d.src,has=(d.ops||[]).some(x=>x.t==='i'),base=has?im:d.src||d.ann,opa=has?1:.6;sheet(`<h2>${esc(d.name||'도면')}</h2>${d.ai?`<p class="note">${d.ai.old?'도면을 고친 뒤예요. 그리기에서 완성을 누르면 다시 정리돼요.':d.ai.local?'도면에 찍은 기호를 모아 정리했어요.'+(sample?'':' AI를 연결하면 손글씨까지 읽어요.'):'AI가 정리한 도면이에요. 실제 도면과 한 번 맞춰 보세요.'}</p><div class="mk">${base?`<img src="_blob/${encodeURIComponent(base)}" alt="" style="opacity:${opa}">`:'<div style="aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:8px"></div>'}${(has?[]:d.ai.items||[]).filter(x=>x.x!=null&&x.y!=null).map(x=>`<i style="left:${Math.max(0,Math.min(100,num(x.x)))}%;top:${Math.max(0,Math.min(100,num(x.y)))}%" title="${esc((x.room||'')+' '+(x.name||ICONS[x.type]||''))}">${iconSVG(x.type)}</i>`).join('')}</div>${aiBox(d.ai)}`:im?`<img class="lb" src="_blob/${encodeURIComponent(im)}" alt="">`:'<p class="note">아직 그린 내용이 없어요.</p>'}<div class="acts full">${im?`<a class="btn" href="_blob/${encodeURIComponent(im)}" target="_blank" rel="noopener">${d.ann?'그린 도면':'원본'} 열기</a>`:''}<button class="btn acc" data-act="dedit" data-p="${p}" data-i="${i}">✎ 그리기</button><button class="btn" data-act="close">닫기</button></div>`).classList.add('wide1')}
 
 /* ---------- AI ---------- */
 async function askJSON(prompt,opt){try{return await sample.json(prompt,opt)}catch(x){if(x&&x.code==='not_granted')throw x;const t=await sample(prompt,opt);return JSON.parse(((t&&t.text)||'').match(/\{[\s\S]*\}/)[0])}}
 const aiErr=x=>x&&x.code==='not_granted'?'AI 사용을 허용해 주세요':x&&x.code==='bad_key'?'AI 키가 맞지 않아요. 관리자 › 설정에서 다시 넣어 주세요':x&&x.code==='too_large'?'녹음이 너무 길어요':x&&x.code==='rate_limited'?'잠시 후 다시 눌러 주세요':'AI가 읽지 못했어요. 다시 시도해 주세요';
 const blobOf=id=>fetch('_blob/'+encodeURIComponent(id)).then(r=>r.blob());
 async function aiDraw(p,i,btn){const o=O(),d=getP(o,p)[i];if(!d||!sample)return;btn.disabled=true;btn.textContent='AI가 정리하는 중…';if(!await aiDrawRun(kindOf(),o.id,p,d.id)){btn.disabled=false;btn.textContent='AI로 정리'}}
-async function aiDrawRun(kind,oid,p,id){const h=drawOf(kind,oid,p,id),im=h&&(h.d.ann||h.d.src);if(!im||!sample)return false;try{const blob=await blobOf(im),ex=(h.d.ops||[]).filter(x=>x.t!=='p'&&x.t!=='e').slice(0,150).map(x=>`${x.t==='x'?'글자 "'+x.v+'"':x.k+' '+ICONS[x.k]} (${Math.round(x.x*100)}, ${Math.round(x.y*100)})`);
+async function aiDrawRun(kind,oid,p,id){const h=drawOf(kind,oid,p,id),im=h&&(h.d.ann||h.d.src);if(!im||!sample)return false;try{const blob=await blobOf(im),ex=liveOps(h.d.ops||[],h.d.w||1600,h.d.h||1100).filter(x=>x.t!=='p'&&x.t!=='e').slice(0,150).map(x=>`${x.t==='x'?'글자 "'+x.v+'"':x.k+' '+ICONS[x.k]} (${Math.round(x.x*100)}, ${Math.round(x.y*100)})`);
 const r=await askJSON(`이미지는 조명 인테리어 현장의 도면(또는 손으로 그린 평면도)이고, 그 위에 체크 표시, 펜 손글씨, 조명 기호가 표시되어 있습니다. 사람이 표시한 조명·기구와 체크, 손글씨를 모두 읽어 아래 JSON 하나로만 답하세요. 설명이나 코드블록 없이. 도면에 없는 내용은 지어내지 마세요.
 ${ex.length?`사용자가 앱에서 찍은 표시의 정확한 목록입니다. 괄호는 가로, 세로 위치 퍼센트입니다. 개수와 위치는 이 목록을 그대로 따르세요: ${ex.join(' / ')}\n`:''}type은 check(체크 표시), round(원형 우물조명), square(사각 우물조명), line(라인·간접조명), dl(다운라이트), fan(실링팬), pendant(펜던트), sw(스위치), sensor(센서), cb(커튼박스 조명), etc(기타) 중 하나.
 {"summary":"체크한 곳과 손글씨 메모를 방별로 정리한 텍스트. 줄마다 '- '로 시작","items":[{"room":"거실·주방·안방 등 위치","type":"round","name":"구체적 이름 (예: 원형 우물 T5 2줄)","qty":"수량 (모르면 빈 문자열)","note":"치수·색온도 등 메모","x":이미지 안 가로 위치 0~100 퍼센트,"y":세로 위치 0~100 퍼센트}]}`,{images:[blob],modelTier:'default'});
@@ -1311,7 +1352,7 @@ async function autoAI(){
     if(!L.length)break;const{c,e}=L[0];aiSkip.add(e.id);await aiCall(e,c,null,true);soft()}
   }catch(x){/* 한도·인터넷 문제면 다음에 앱을 열 때 다시 한다 */}
   aiBusy=false}
-async function mailCall(e,c,s,auto){if(!mcp||!myMail()){toast('관리자 › 설정에서 이메일을 먼저 넣어 주세요');return false}const ph=c?fmtPh(c.phone):(s&&s.info.phone)||'',nm=(s&&s.name)||(c&&(c.addr||c.name))||ph;const body=[`[${e.tag||'통화 기록'}] ${nm}`,`고객 번호: ${ph}`,`주소: ${(s&&s.info.address)||(c&&c.addr)||'-'}`,`통화: ${e.date} ${ctime(e)}`,'',e.points||e.summary||'','',' 요약','' ,e.summary||'','','앱에서 보기: https://gn-design.kr/app/'].join('\n');
+async function mailCall(e,c,s,auto){if(!mcp||!myMail()){toast('관리자 › 설정에서 이메일을 먼저 넣어 주세요');return false}const ph=c?fmtPh(c.phone):(s&&s.info.phone)||'',nm=(s&&s.name)||(c&&(c.addr||c.name))||ph;const body=[`[${e.tag||'통화 기록'}] ${nm}`,`고객 번호: ${ph}`,`주소: ${(s&&s.info.address)||(c&&c.addr)||'-'}`,`통화: ${e.date} ${ctime(e)}`,'',e.points||e.summary||'','',' 요약','' ,e.summary||'','','앱에서 보기: https://gn-design.kr/app/#'+(s?'site-'+s.id:'c-'+(c?c.id:''))].join('\n');
 try{await mcp.callTool('Gmail','send_message',{to:[myMail()],subject:`[공간누리] ${e.tag||'통화'} · ${nm} (${md(e.date)})`,body});e.mailed=Date.now();toast(auto?`중요 통화라 이메일로 보냈어요`:'이메일로 보냈어요',3000);return true}catch(x){const k=x&&x.code;toast(k==='server_not_connected'?'Gmail이 연결되어 있지 않아요. claude.ai 설정 → 커넥터에서 연결해 주세요':k==='approval_required'||k==='not_in_manifest'?'Gmail 사용을 허용해 주세요':'이메일 보내기 실패',5000);return false}}
 
 /* ---------- 파일 ---------- */
@@ -1402,13 +1443,17 @@ const drvOn=()=>{try{return localStorage.getItem('gnapp-drive')==='1'}catch(e){r
 const drvUrl={};
 async function drvPlay(b){const id=b.dataset.id,box=b.parentElement;if(!mcp){toast('다음 단계(구글 연결) 뒤에 들을 수 있어요');return}b.disabled=true;b.textContent='불러오는 중…';try{const d=findB64(await mcp.callTool('Google Drive','download_file_content',{fileId:id}));if(!d)throw{code:'empty'};drvUrl[id]=URL.createObjectURL(b64Blob(d,'audio/mp4'));box.innerHTML=`<audio controls src="${drvUrl[id]}"></audio>`;const a=box.firstChild;a.play&&Promise.resolve(a.play()).catch(()=>{})}catch(e){b.disabled=false;b.textContent='▶ 듣기';const k=e&&e.code;if(['server_not_connected','needs_reauth','approval_required','not_in_manifest'].includes(k))drvErr(e);else toast('여기서 재생하지 못했어요. 옆의 드라이브에서 열기로 들어 주세요',4500)}}
 /* 녹음 파일을 고객 기록에 붙이기. 받는 동안 화면·서버 내용이 바뀔 수 있어 저장 직전에 다시 읽음 */
+/* 클로드가 만든 텍스트 파일은 [주소] [요약] [중요] [핵심] [텍스트]로 나뉘어 있다. 그런 표시가 없으면 전체가 통화 텍스트다 */
+function readTalk(t){const o={},m=t.split(/^\[(주소|이름|희망일|요약|중요|핵심|텍스트)\][ \t]*/m);if(m.length<3||m[0].trim())return{텍스트:t};for(let i=1;i<m.length;i+=2)o[m[i]]=(m[i+1]||'').trim();return o}
+function putTalk(c,e,t){const o=readTalk(t),has=v=>String(v||'').trim();if(!has(e.transcript)&&o['텍스트'])e.transcript=o['텍스트'];if(!has(e.summary)&&o['요약'])e.summary=o['요약'];if(!has(e.points)&&o['핵심'])e.points=o['핵심'];if(o['중요']&&!e.tag){e.important=true;e.tag=o['중요']}if(o['주소']&&!has(c.addr))c.addr=o['주소'];if(o['이름']&&!has(c.name))c.name=o['이름'];if(/^\d{4}-\d\d-\d\d$/.test(o['희망일']||'')&&!c.planDate)c.planDate=o['희망일']}
+async function talkMail(cid,eid){const c=S.consults[cid],e=c&&c.entries.find(x=>x.id===eid);if(e&&e.important&&!e.mailed&&e.date>=today(-2)&&costs.mailAuto!==false&&mcp&&myMail()&&await mailCall(e,c,S.sites[c.siteId],true)){const k=S.consults[cid],x=k&&k.entries.find(y=>y.id===eid);if(x){x.mailed=Date.now();save('consults',k)}}}
 const drvTaken=new Set();
 async function drvAttach(cid,files){let n=0;for(const x of files){const key=cid+'/'+x.id,c0=S.consults[cid];if(!c0)break;if(drvTaken.has(key)||(c0.driveIds||[]).includes(x.id))continue;drvTaken.add(key);const rd=recDate(x),txt=isTxt(x);let aud=null,text='';
 try{if(txt){const b=findB64(await mcp.callTool('Google Drive','download_file_content',{fileId:x.id}));if(b)text=(await b64Blob(b,'text/plain').text()).replace(/^\uFEFF/,'').trim();if(!text){drvTaken.delete(key);continue}}
 else{aud={id:'',name:x.title,date:rd.d,time:rd.t,drive:x.id,url:/^https:\/\//.test(x.viewUrl||'')?x.viewUrl:''};}}catch(e){drvTaken.delete(key);continue}
 const c=S.consults[cid];if(!c)break;c.driveIds=c.driveIds||[];if(c.driveIds.includes(x.id))continue;
-const same=c.entries.filter(e=>e.kind==='전화'&&e.date===rd.d);let e=txt?(same.find(e=>!e.transcript.trim()&&(e.time===rd.t||(e.audio||[]).some(a=>a.time===rd.t)))||same.find(e=>!e.transcript.trim())):same.find(e=>!(e.audio||[]).some(a=>a.drive)&&(!e.time||e.time===rd.t));
-if(!e){e=entry('전화',rd.d);c.entries.unshift(e)}if(!e.time)e.time=rd.t;if(txt)e.transcript=text;else e.audio.push(aud);c.driveIds.push(x.id);n++;save('consults',c)}if(n)setTimeout(autoAI,1500);return n}
+const same=c.entries.filter(e=>e.kind==='전화'&&e.date===rd.d);let e=txt?(same.find(e=>e.time===rd.t||(e.audio||[]).some(a=>a.time===rd.t))||same.find(e=>!e.time&&!e.transcript.trim())):same.find(e=>!(e.audio||[]).some(a=>a.drive)&&(!e.time||e.time===rd.t));
+if(!e){e=entry('전화',rd.d);c.entries.unshift(e)}if(!e.time)e.time=rd.t;if(txt){putTalk(c,e,text);const id=e.id;setTimeout(()=>talkMail(cid,id),2500)}else e.audio.push(aud);c.driveIds.push(x.id);n++;save('consults',c)}if(n)setTimeout(autoAI,1500);return n}
 const byOld=a=>a.slice().reverse();
 /* 한 고객만 찾기: 버튼을 누르거나 고객 화면을 열 때 */
 async function driveImport(c,quiet,first){if(!mcp){quiet||toast('드라이브 연동은 다음 단계(구글 연결) 뒤에 돼요');return 0}const terms=custNums(c).flatMap(n=>[fmtPh(n),n]),nm=(c.contactName||'').trim();if(nm.length>1)terms.push(nm);quiet||toast('드라이브에서 녹음을 찾는 중…',20000);
