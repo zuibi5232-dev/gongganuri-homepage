@@ -486,6 +486,10 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 
 /* 스케줄 간단 등록 */
 .qkd{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 10px;font-size:18px}
+
+/* 저장할지 묻는 창 */
+.askw{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:70}
+.askw>div{width:100%;max-width:420px;background:var(--bg);border-radius:20px;padding:22px}.askw h2{margin:0;font-size:21px}.askw .note{margin:8px 0 0}
 [hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:#1d1c1a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate h1{font-size:26px;margin:14px 0 6px}#gate p{color:#cfcabf;margin:0 0 20px}#gate .btn{min-width:240px;min-height:52px;font-size:17px}@media(max-width:480px){.top h1{font-size:22px;white-space:nowrap}}
 </style>
 </head>
@@ -1587,6 +1591,73 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="qk"]
   if(a==='qkk'){QK.k=v;qkSheet()}
   else if(a==='qkroom'){QK.rooms=QK.rooms.includes(v)?QK.rooms.filter(x=>x!==v):TROOM.filter(x=>x===v||QK.rooms.includes(x));qkSheet()}
   else if(a==='qkback')qkSheet();else if(a==='qksave')qkSave();else if(a==='qkgo')qkSave(v)});
+/* ---------- 고치다가 나갈 때 저장할지 묻기 ----------
+   현장·상담 같은 화면은 고치는 대로 저장된다(앱이 꺼져도 안 잃게). 나갈 때 물어서 '저장 안 함'이면 들어오기 전으로 되돌린다.
+   되돌리는 것은 사용자가 칸에 넣거나 고른 것뿐이다. 그 사이 자동으로 들어온 녹음·문자·캘린더 기록은 그대로 둔다 */
+const BK_ACT=new Set(['setv','throom','thdel','thprod','thset','afadd','must','mustall','mustno','crewadd','ptpick','memoadd','estmat','pplus','add','prepadd','madd','dladd','ptadd','fadd','cadd','asadd','citem','vat','iadd','padd','invcancel','qadd','qdel','tadd','tdelyes','eadd']),
+  /* 되돌리면 안 되는 단계. 여기까지 고친 것은 저장한 것으로 본다 */
+  BK_DONE=new Set(['confirm','endsec','endday','sdone','qsite','delyes','cdelyes','invdelyes','vdelyes']);
+let W=null;
+const bkKey=h=>{const m=/^#?(site|smart|c|inv|v)-(.+)$/.exec(decodeURIComponent(h||''));return m?({site:'sites',smart:'sites',c:'consults',inv:'invoices',v:'vendors'})[m[1]]+'/'+m[2]:/^#?(costs|settings|people)$/.test(h||'')?'costs':/^#?msgs$/.test(h||'')?'tpl':''};
+const bkObj=()=>{if(!W)return null;if(W.key==='costs')return costs;if(W.key==='tpl')return tpl;const[k,i]=W.key.split('/');return S[k][i]||null};
+const bkSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b),bkMap=o=>!!o&&typeof o==='object'&&!Array.isArray(o),bkIds=a=>Array.isArray(a)&&a.every(x=>bkMap(x)&&x.id);
+/* p에서 c로 바뀐 만큼만 b에 옮긴다 */
+function bkApply(p,c,b){
+  if(bkSame(p,c))return b;
+  if(bkMap(p)&&bkMap(c)&&bkMap(b)){for(const k of new Set([...Object.keys(p),...Object.keys(c)])){if(!(k in c))delete b[k];else b[k]=k in p&&k in b?bkApply(p[k],c[k],b[k]):clone(c[k])}return b}
+  if(bkIds(p)&&bkIds(c)&&bkIds(b)){const P=new Map(p.map(x=>[x.id,x])),C=new Map(c.map(x=>[x.id,x])),R=b.filter(x=>C.has(x.id)||!P.has(x.id)).map(x=>P.has(x.id)&&C.has(x.id)?bkApply(P.get(x.id),C.get(x.id),x):x),have=new Set(R.map(x=>x.id));
+    const add=c.filter(x=>!P.has(x.id)&&!have.has(x.id)).map(clone);return add.length&&c[0].id===add[0].id?[...add,...R]:[...R,...add]}
+  return clone(c)}
+/* 자동으로 바뀐 것을 기준에 옮겨 둔다 */
+function bkSync(){const o=bkObj();if(!o)return;if(!bkSame(W.prev,o)){W.base=bkApply(W.prev,o,W.base);W.prev=clone(o)}}
+/* 화면을 그릴 때마다 부른다. 같은 현장 안에서 옮겨 다니면 이어 간다 */
+function bkTrack(){const k=RO()||mode==='loading'?'':bkKey(location.hash);if(W&&W.key===k){W.hash=location.hash;return}W=k?{key:k,hash:location.hash}:null;const o=bkObj();if(o){W.base=clone(o);W.prev=clone(o)}else W=null}
+const bkPlain=o=>{if(!bkMap(o))return o;const x={...o};delete x.updated;return x};
+const bkMemo=()=>{const m=document.getElementById('cmemo');return m&&m.value.trim()?m:null};
+function bkDirty(){if(!W||RO())return false;const o=bkObj();if(!o)return false;bkSync();return!!bkMemo()||!bkSame(bkPlain(W.base),bkPlain(o))}
+/* 0 자동, 1 사용자가 고침, 2 되돌리지 않는 단계. 누른 버튼은 화면을 다시 그리며 사라질 수 있어 먼저 가려 둔다 */
+function bkOwn(e){const t=e.target;if(!t.closest)return 0;if(e.type!=='click')return t.closest('#app')&&(t.dataset.k||t.dataset.t!=null||t.dataset.cm)?1:0;
+  const b=t.closest('[data-act]'),a=b&&b.dataset.act;return!a?0:BK_DONE.has(a)?2:BK_ACT.has(a)||a==='del'&&!/^(sites|consults)\//.test(W.key)?1:0}
+/* 버튼을 누르면 화면을 다시 그리면서 고치던 칸의 change가 안에서 또 난다. 그때는 바깥 것이 끝날 때 한 번만 적는다 */
+let bkNow=0,bkEv=null;
+['input','change','click'].forEach(t=>{window.addEventListener(t,e=>{if(!W||bkEv)return;bkSync();bkNow=bkOwn(e);if(bkNow){bkEv=e;setTimeout(()=>{if(bkEv===e)bkEv=null},0)}},true);
+  window.addEventListener(t,e=>{if(bkEv!==e)return;bkEv=null;const o=bkObj();if(!o)return;if(bkNow===2)W.base=clone(o);W.prev=clone(o)})});
+function bkSave(){const m=bkMemo();if(m)document.querySelector('[data-act="memoadd"]')?.click();const k=W.key;W=null;if(k.includes('/')&&pending.has(k)){clearTimeout(timers[k]);flush(k)}toast('저장했어요')}
+function bkDrop(){
+  const o=bkObj(),b=W.base,key=W.key,was=o&&o.consultId;W=null;if(!o)return;const m=bkMemo();if(m)m.value='';
+  if(key==='tpl'){tpl.splice(0,tpl.length,...b);saveTpl()}
+  else{for(const k of Object.keys(o))if(!(k in b))delete o[k];Object.assign(o,b);
+    if(key==='costs')saveCosts();
+    else{const kind=key.split('/')[0];
+      /* 번호를 잘못 넣어 새로 생긴 고객도 함께 거둔다 */
+      if(kind==='sites'&&was&&was!==o.consultId){const c=S.consults[was];if(c&&c.siteId===o.id){if(c.entries.length){c.siteId='';c.status=0;save('consults',c)}else remove('consults',was)}}
+      save(kind,o);if(kind==='sites')schedChanged(o);clearTimeout(timers[key]);flush(key)}}
+  toast('고치기 전으로 되돌렸어요')}
+
+/* 묻는 창 */
+const askOff=()=>{const q=document.querySelector('.askw');if(q)q.remove();return!!q};
+function askSave(note,F){askOff();const d=document.createElement('div');d.className='askw';d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="바꾼 내용을 저장할까요?"><h2>바꾼 내용을 저장할까요?</h2>${note?`<p class="note">${note}</p>`:''}<div class="leave"><button class="btn acc" data-ask="save">저장</button><button class="btn del" data-ask="drop">저장 안 함</button><button class="btn" data-ask="stay">계속 고치기</button></div></div>`;
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b&&e.target!==d)return;askOff();const f=F[b?b.dataset.ask:'stay'];f&&f()});document.body.appendChild(d);d.querySelector('button').focus({preventScroll:true})}
+const bkAsk=go=>askSave('저장 안 함을 누르면 이 화면에 들어오기 전으로 돌아가요. 올린 사진과 휴지통으로 옮긴 것은 그대로예요.',{save:()=>{bkSave();go()},drop:()=>{bkDrop();go()}});
+/* 뒤로 가기로 주소가 이미 바뀐 뒤다. 주소를 제자리로 돌려놓고 묻는다 */
+function bkHold(){
+  if(!W||bkKey(location.hash)===W.key)return false;
+  const open=askOff();if(!open&&!bkDirty())return false;
+  history.pushState(null,'',W.hash);if(!open)bkAsk(()=>history.back());return true}
+
+/* ---------- 입력 창 ---------- */
+const SH_SAVE='[data-act="qksave"],[data-act="evsave"],[data-act="tdsave"],[data-act="lsave"],[data-act="cnewok"],[data-act="callsave"],[data-savebtn]';
+const elDirty=e=>e.type==='checkbox'||e.type==='radio'?e.checked!==e.defaultChecked:e.tagName==='SELECT'?e.selectedIndex!==Math.max(0,[...e.options].findIndex(o=>o.defaultSelected)):e.type!=='file'&&e.value!==e.defaultValue;
+function shDirty(q){if(!q||RO()||!q.querySelector(SH_SAVE))return false;return[...q.querySelectorAll('input,select,textarea')].some(elDirty)||!!(q.querySelector('[data-act="qksave"]')&&QK&&(QK.ph||QK.tm||QK.mm||QK.rooms.length))}
+/* 고친 것이 있으면 묻고 true */
+function shAsk(go){const q=document.querySelector('.sheet');if(!shDirty(q))return false;askSave('',{save:()=>q.querySelector(SH_SAVE).click(),drop:go||closeSheet});return true}
+function shLeave(){if(!shAsk())closeSheet()}
+
+/* 화면 안의 이동 버튼은 옮기기 전에 묻는다 */
+window.addEventListener('click',e=>{const t=e.target;if(!t.closest||RO()||t.closest('.askw'))return;
+  const inS=t.closest('.sheet'),a=t.closest('a[href^="#"]'),stop=()=>{e.preventDefault();e.stopImmediatePropagation()};
+  if(inS){const x=t.closest('[data-act="evday"]')||(a&&!a.dataset.act?a:null);if(x&&shAsk(()=>{inS.querySelectorAll('input,select,textarea').forEach(i=>i.disabled=true);inS.querySelector(SH_SAVE).remove();x.click()}))stop();return}
+  if(!a||a.dataset.act||!W||bkKey(a.getAttribute('href'))===W.key||!bkDirty())return;stop();bkAsk(()=>a.click())},true);
 /* ---------- 아이콘 ---------- */
 const ICONS={check:'체크',round:'원형 우물조명',square:'사각 우물조명',line:'라인·간접조명',dl:'다운라이트',fan:'실링팬',pendant:'펜던트',sw:'스위치',sensor:'센서',cb:'커튼박스 조명'};
 const ICP={check:'M4 13L10 19L21 5',round:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0',square:'M3 3h18v18H3zM7 7h10v10H7z',line:'M2 10h20v4H2z',dl:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 2v4M12 18v4M2 12h4M18 12h4',fan:'M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 10C10 6 10 3 12 2C14 3 14 6 12 10M14 12C18 10 21 10 22 12C21 14 18 14 14 12M12 14C14 18 14 21 12 22C10 21 10 18 12 14M10 12C6 14 3 14 2 12C3 10 6 10 10 12',pendant:'M12 2v8M5 18a7 7 0 0 1 14 0z',sw:'M7 3h10v18H7zM10 8h4v8h-4z',sensor:'M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 7a9 9 0 0 0 0 10M19 7a9 9 0 0 1 0 10',cb:'M2 8h20M2 16h20M5 8v8M19 8v8'};
@@ -1671,7 +1742,7 @@ function dwLeave(){if(!DW||DW.busy)return;if(dwDirty())askLeave();else closeDraw
 function askLeave(){sheet(`<h2>그린 내용을 저장할까요?</h2><p>저장하지 않고 나가면 방금 그린 표시가 사라져요.</p><div class="leave"><button class="btn acc" data-act="dwq" data-k2="save">저장하고 나가기</button><button class="btn" data-act="close">계속 그리기</button><button class="btn del" data-act="dwq" data-k2="drop">저장 안 하고 나가기</button></div>`).classList.add('up1')}
 function dwDrop(){const w=DW;dwDraft(null);closeDraw();const x=drawOf(w.kind,w.o.id,w.p,w.d.id);if(x&&!x.d.src&&!x.d.ann){x.a.splice(x.i,1);save(w.kind,x.o)}rePanel()}
 window.addEventListener('beforeunload',e=>{if(dwDirty())e.preventDefault()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.sheet'))closeSheet();else if(DW)dwLeave()}else if(DW&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&e.target.id!=='dwt'){e.preventDefault();if(!DW.busy&&DW.ops.length){DW.ops.pop();dwChanged()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(askOff())return;if(document.querySelector('.sheet'))shLeave();else if(DW)dwLeave()}else if(DW&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&e.target.id!=='dwt'){e.preventDefault();if(!DW.busy&&DW.ops.length){DW.ops.pop();dwChanged()}}});
 
 /* ---------- 뒤로가기: 창이나 도면이 열려 있으면 화면을 옮기지 않고 그것부터 닫는다 ---------- */
 let ovT=0,ovBack=false;
@@ -1680,7 +1751,7 @@ function ovPush(){if(!ovOn())history.pushState({ov:1},'')}
 function ovSync(){clearTimeout(ovT);ovT=setTimeout(()=>{if(!ovOpen()&&ovOn()){ovBack=true;history.back()}},30)}
 window.addEventListener('popstate',()=>{if(ovBack){ovBack=false;if(ovOpen())ovPush();return}
 const q=document.querySelector('.sheet');if(DW){if(DW.busy||q){q&&q.remove();ovPush()}else if(dwDirty()){ovPush();askLeave()}else closeDraw();return}
-if(q){q.remove();return}if(ovOn()){ovBack=true;history.back()}});
+if(q){const k=q.querySelector('[data-act="qkback"]');if(askOff()||shAsk()||k){ovPush();k&&k.click();return}q.remove();return}if(ovOn()){ovBack=true;history.back()}});
 
 /* ---------- 완성한 도면 정리 ---------- */
 /* AI가 없어도 찍은 기호는 앱이 바로 센다 */
@@ -2066,9 +2137,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act^
 function route(scroll=true){let h=decodeURIComponent(location.hash.slice(1));h={consult:'home',book:'sched',sites:'home',fin:'ops'}[h]||h;cur=null;curC=null;curX=null;const gd=/^sched-(\d{4}-\d\d-\d\d)$/.exec(h);if(gd){h='sched';if(pd(gd[1])&&ymd(pd(gd[1]))===gd[1]&&goDay!==gd[1]){goDay=selDay=gd[1];const d=pd(selDay);calY=d.getFullYear();calM=d.getMonth()}}else goDay='';if(TEAM()&&!/^(home|sched|me|site-.*|)$/.test(h)||RO()&&['settings','share'].includes(h))h='home';const sw=(p,k)=>h.startsWith(p)&&S[k][h.slice(p.length)];
 if(h==='trash'){view='trash'}else if(h==='settings'||h==='people'||h==='admin'||h==='share'||h==='me'){view=h}else if(sw('site-','sites')){view='site';cur=S.sites[h.slice(5)]}else if(sw('smart-','sites')){view='smart';cur=S.sites[h.slice(6)]}else if(sw('c-','consults')){view='c';curC=S.consults[h.slice(2)];if(curC.id!==lastCid){lastCid=curC.id;const l=lastE(curC);cKind=l.kind||'전화';cEid=l.id||''}}else if(sw('inv-','invoices')){view='inv';curX=S.invoices[h.slice(4)]}else if(sw('v-','vendors')){view='vendor';curX=S.vendors[h.slice(2)]}else if(['sched','ops','msgs','mat','costs','after'].includes(h))view=h;else view='home';
 document.body.dataset.view=view;({home:rHome,admin:rAdmin,share:rShare,me:rMe,people:rPeople,c:rConsult,sched:rSched,ops:rOps,site:rSite,smart:rSmart,after:rAfter,trash:rTrash,settings:rSettings,msgs:rMsgs,mat:rMat,inv:rInv,vendor:rVendor,costs:rCosts})[view]();grow();
-if(view==='c'&&mcp&&!driveSeen.has(curC.id)){driveSeen.add(curC.id);if(drvOn())driveImport(curC,true)}navHTML();if(scroll)window.scrollTo(0,0);openGoDay()}
-function soft(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#app,.sheet')&&ae.matches('input,textarea,select'))return;if(dayLive())return;if(document.querySelector('.sheet')||DW)return;const y=window.scrollY;route(false);window.scrollTo(0,y)}
-function sheet(html){document.querySelector('.sheet')?.remove();const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div>${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d);ovPush();return d}
+if(view==='c'&&mcp&&!driveSeen.has(curC.id)){driveSeen.add(curC.id);if(drvOn())driveImport(curC,true)}navHTML();if(scroll)window.scrollTo(0,0);bkTrack();openGoDay()}
+function soft(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#app,.sheet')&&ae.matches('input,textarea,select'))return;if(dayLive())return;if(document.querySelector('.sheet,.askw')||DW)return;const y=window.scrollY;route(false);window.scrollTo(0,y)}
+function sheet(html){document.querySelector('.sheet')?.remove();const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div>${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)shLeave()});document.body.appendChild(d);ovPush();return d}
 function closeSheet(){document.querySelector('.sheet')?.remove();ovSync()}
 function newFor(list){if(/\.items$/.test(list))return{name:'',qty:'1',price:''};if(list==='adds')return{type:'추가',name:'',amount:'',date:today()};return{t:'',done:false}}
 function onField(e){const el=e.target;if(el.tagName==='TEXTAREA'&&el.classList.contains('ag')){el.style.height='auto';el.style.height=Math.max(el.classList.contains('one')?46:96,el.scrollHeight+2)+'px'}
@@ -2203,7 +2274,7 @@ else if(a==='vdel'){sheet(`<p><b>${esc(curX.name||'이 업체')}</b>를 삭제�
 else if(a==='vdelyes'){closeSheet();const v=curX;Object.values(S.invoices).forEach(x=>{if(x.vendorId===v.id){x.vendorName=v.name;x.vendorId='';save('invoices',x)}});remove('vendors',v.id);location.hash='mat';toast('삭제했어요')}});
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.fd;if(k){e.target.open?dtOpen.add(k):dtOpen.delete(k);if(e.target.open)grow()}},true);
 async function tplImgs(inp){const t=tpl[+inp.dataset.tup],fs=[...inp.files];if(!assets||!t||!fs.length)return;let n=0;for(const f of fs){toast(`올리는 중… ${n+1}/${fs.length}`,90000);try{const r=await assets.upload(await shrink(f,2000));(t.imgs=t.imgs||[]).push(r.id);n++;saveTpl()}catch(e){toast('이미지를 올리지 못했어요. 다시 해 주세요',4000)}}if(view==='msgs')rMsgs();n&&toast(`${n}장 넣었어요`)}
-window.addEventListener('hashchange',()=>{closeSheet();if(DW&&!dwDirty()&&!DW.busy)closeDraw();route();if(DW&&!DW.busy)askLeave()});
+window.addEventListener('hashchange',()=>{if(bkHold())return;closeSheet();if(DW&&!dwDirty()&&!DW.busy)closeDraw();route();if(DW&&!DW.busy)askLeave()});
 
 /* ---------- 시작 ---------- */
 try{Object.keys(S).forEach(k=>JSON.parse(localStorage.getItem('gnapp-'+k)||'[]').forEach(o=>{if(o&&o.id)S[k][o.id]=norm(k,o)}));tpl=JSON.parse(localStorage.getItem('gnapp-tpl')||'[]');costs=fill(JSON.parse(localStorage.getItem('gnapp-costs')||'{}'),COST0)}catch(e){}
