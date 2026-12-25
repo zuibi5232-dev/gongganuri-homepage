@@ -483,6 +483,14 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 .thp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:6px}.thp .chp{padding:0;font-size:14px}
 .thb .files+.f,.thb .up+.f{margin-top:12px}.thb .grid.two2+.f{margin-top:12px}
 @media(min-width:1000px){#thsec{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}#thsec .fd{border-bottom:0}}
+
+/* 스케줄 간단 등록 */
+.qkd{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 10px;font-size:18px}
+.qkl{display:grid;gap:6px;margin-top:8px}
+.qkp{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:46px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left}
+.qkp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qkp span{flex:none;color:var(--mut);font-size:14px}
+.qkon{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--panel)}
+.qkon b,.qkon span{display:block}.qkon span{color:var(--mut);font-size:14px}.qkon .btn{flex:none}
 [hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:#1d1c1a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate h1{font-size:26px;margin:14px 0 6px}#gate p{color:#cfcabf;margin:0 0 20px}#gate .btn{min-width:240px;min-height:52px;font-size:17px}@media(max-width:480px){.top h1{font-size:22px;white-space:nowrap}}
 </style>
 </head>
@@ -753,7 +761,7 @@ function monthCells(y,m){const first=new Date(y,m,1),start=new Date(y,m,1-first.
 function rSched(){const ev=evts(),by={};ev.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));const t0=today();const cells=monthCells(calY,calM);gmeLoad(ymd(cells[0]),ymd(cells[cells.length-1]));const dayEv=by[selDay]||[];
 const cal=`<div class="mh"><button class="btn sm" data-act="mon" data-i="-1" aria-label="이전 달">‹</button><b>${calY}년 ${calM+1}월</b><button class="btn sm" data-act="mon" data-i="1" aria-label="다음 달">›</button></div><div class="mcal">${WEEK.map(w=>`<div class="wd">${w}</div>`).join('')}${cells.map(d=>{const k=ymd(d),e=by[k]||[];return`<button data-act="day" data-d="${k}" class="${d.getMonth()!==calM?'out ':''}${k===t0?'td ':''}${k===selDay?'sel':''}"><b>${d.getDate()}</b>${e.slice(0,3).map(x=>`<span class="ec ${x.k}">${esc(x.l)}</span>`).join('')}${e.length>3?`<span class="ec more">+${e.length-3}</span>`:''}</button>`}).join('')}</div>`;
 const lg=`<div class="lg">${(TEAM()?[['w','시공'],['t','온도조절기'],['y','2차시공'],['as','A/S']]:[['c','상담'],['w','시공'],['t','온도조절기'],['p','입금'],['pt','협력'],['as','A/S'],['y','2차·희망일'],['me','개인']]).map(([k,n])=>`<span><i class="ec k-${k}">${n}</i></span>`).join('')}</div>`;
-$app.innerHTML=`<div class="top">${topRow('스케줄',TEAM()?'시공·2차시공·A/S':'상담·시공·결제·협력업체·A/S·개인',RO()?'':'<button class="btn acc" data-act="tnew">+ 개인 일정</button>')}</div><div class="sec sgrid"><div>${cal}${lg}</div><div><h2 style="margin-top:14px">${esc(dlabel(selDay))}</h2>${dayEv.length?dayEv.map(evRow).join(''):'<p class="note">일정이 없어요.</p>'}
+$app.innerHTML=`<div class="top">${topRow('스케줄',TEAM()?'시공·2차시공·A/S':'상담·시공·결제·협력업체·A/S·개인',RO()?'':'<button class="btn acc" data-act="qknew">+ 일정 등록</button>')}</div><div class="sec sgrid"><div>${cal}${lg}</div><div><h2 style="margin-top:14px">${esc(dlabel(selDay))}</h2>${dayEv.length?dayEv.map(evRow).join(''):'<p class="note">일정이 없어요.</p>'}
 ${RO()?'':`<h2 style="margin-top:22px">구글캘린더</h2><label class="sw"><input type="checkbox" id="gauto"${gOn?' checked':''}> 현장 일정이 바뀌면 자동으로 반영</label><div class="acts"><button class="btn ink" data-act="gall">모든 현장 지금 반영</button></div><p class="note">상담(쇼룸·현장), 시공, 온도조절기, 2차시공, 받을 돈, 협력업체, A/S, 개인 일정이 올라가요. 앱에서 지우면 캘린더에서도 지워져요.</p>`}</div></div>`}
 
 /* ---------- 운영관리 ---------- */
@@ -1476,7 +1484,7 @@ document.addEventListener('click',e=>{
 const wide=()=>window.innerWidth>=1000;
 const evRow=x=>`<a class="ev" href="${x.act?'#sched':x.href}" ${x.act?`data-act="${x.act}" data-id="${esc(x.id)}"`:`data-act="evo" data-o="${esc(x.o)}" data-w="${esc(x.ed[0])}" data-id="${esc(x.ed[1]||'')}"`}><div class="d"><span class="ec ${x.k}" style="font-size:12px">${esc(x.l.split(' ')[0])}</span></div><div><div class="l">${esc(x.l.split(' ').slice(1).join(' '))}</div>${x.sub?`<div class="s">${esc(x.sub)}</div>`:''}</div></a>`;
 function dayHTML(d){const L=evts().filter(e=>e.d===d);
-  return`<h2>${esc(dlabel(d))}</h2>${L.length?L.map(evRow).join(''):`<p class="note">${mode==='db'&&!loaded.sites?'일정을 불러오는 중이에요.':'이날은 일정이 없어요.'}</p>`}<div class="acts full">${RO()?'':'<button class="btn" data-act="tnew">+ 개인 일정</button>'}<button class="btn ink" data-act="close">닫기</button></div>`}
+  return`<h2>${esc(dlabel(d))}</h2>${L.length?L.map(evRow).join(''):`<p class="note">${mode==='db'&&!loaded.sites?'일정을 불러오는 중이에요.':'이날은 일정이 없어요.'}</p>`}<div class="acts full">${RO()?'':'<button class="btn acc" data-act="qknew">+ 일정 등록</button>'}<button class="btn ink" data-act="close">닫기</button></div>`}
 function dayOpen(){sheet(dayHTML(selDay)).dataset.day=selDay}
 /* 열려 있는 그날 창은 자료가 새로 오면 같이 바뀐다 */
 function dayLive(){const q=document.querySelector('.sheet');if(!q||!q.dataset.day||view!=='sched')return false;q.firstElementChild.innerHTML=dayHTML(q.dataset.day);const y=window.scrollY;rSched();window.scrollTo(0,y);return true}
@@ -1517,6 +1525,81 @@ function evSave(){
   selDay=d;const x=pd(d);calY=x.getFullYear();calM=x.getMonth();dayBack();toast(n?'저장했어요':'바뀐 내용이 없어요')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='evo'){e.preventDefault();evOpen(b.dataset.o,b.dataset.w,b.dataset.id)}else if(a==='evday')dayBack();else if(a==='evsave')evSave()});
+/* ---------- 스케줄에서 간단히 등록: 종류 + 번호 + 시간 ----------
+   날짜는 스케줄에서 고른 날. 없는 고객·현장은 자동으로 만들고, 주소는 문자에서 찾는다. 자세한 내용은 나중에 그 화면에서 넣는다 */
+const QKS=[['build','시공'],['close','2차시공'],['pt:도배','도배'],['thermo','온도조절기'],['ct:쇼룸','쇼룸상담'],['ct:현장','현장상담'],['as','A/S'],['pt:필름','필름'],['pt:목공','목공'],['pt:전기','전기'],['pt:기타','기타 업체']];
+let QK=null;
+const qkOpenSite=s=>!(s.done&&s.doneDate);
+/* 번호의 주인: 상담과 현장. 마감하지 않은 현장을 먼저 고른다 */
+function qkFind(d){const L=Object.values(S.sites).filter(s=>digits(s.info.phone)===d||s.consultId===d).sort((a,b)=>qkOpenSite(b)-qkOpenSite(a)||((a.sched.start||'')<(b.sched.start||'')?1:-1)),c=S.consults[d]||L[0]&&consultOf(L[0])||null;return{c,s:L[0]||c&&S.sites[c.siteId]||null}}
+const qkWho=()=>QK.sid?{s:S.sites[QK.sid],c:consultOf(S.sites[QK.sid]||{})||null}:qkFind(digits(QK.ph));
+const qkRow=(id,k,t,sub)=>`<button type="button" class="qkp" data-act="qkpick" data-k2="${k}" data-id="${esc(id)}"><b>${esc(t)}</b><span>${esc(sub)}</span></button>`;
+function qkHint(){
+  const d=digits(QK.ph);
+  if(QK.sid){const s=S.sites[QK.sid];return s?`<div class="qkon"><div><b>${esc(s.name||'현장')}</b><span>${esc([fmtPh(s.info.phone),s.info.address!==s.name&&s.info.address].filter(Boolean).join(' · '))}</span></div><button type="button" class="btn sm" data-act="qkun">바꾸기</button></div>`:''}
+  if(d.length>=9){const {c,s}=qkFind(d);
+    if(s)return`<p class="note">등록된 현장이에요: <b>${esc(s.name||'현장')}</b></p>`;
+    if(c)return`<p class="note">등록된 고객이에요: <b>${esc(who(c))}</b></p>`;
+    const x=smsAdrOf({phone:d,siteId:''});return`<p class="note">${x?`새 고객 · 문자에서 찾은 주소: <b>${esc(x.a)}</b>`:smsL.last?'새 고객이에요. 주소는 문자에서 찾아 넣을게요. 문자에 없으면 비워 둬요.':'새 고객이에요. 주소는 비워 두고 등록해요.'}</p>`}
+  /* 번호를 덜 쳤으면 맞는 고객, 비었으면 요즘 현장 */
+  const has=n=>d.length<3||digits(n).includes(d),sites=Object.values(S.sites).filter(s=>has(s.info.phone)&&(d.length>=3||QK.k==='as'||qkOpenSite(s))).sort((a,b)=>(b.updated||0)-(a.updated||0)),used=new Set(sites.map(s=>s.consultId)),cons=d.length<3&&!/^(ct|build)/.test(QK.k)?[]:Object.values(S.consults).filter(c=>c.status<2&&!used.has(c.id)&&has(c.phone)).sort((a,b)=>(b.updated||0)-(a.updated||0));
+  const L=[...sites.slice(0,4).map(s=>qkRow(s.id,'s',s.name||'현장',s.sched.start?'시공 '+md(s.sched.start):fmtPh(s.info.phone)||'날짜 없음')),...cons.slice(0,3).map(c=>qkRow(c.phone,'c',who(c),'상담 중'))].slice(0,5);
+  return L.length?`<div class="qkl"><span class="note">${d.length>=3?'이 고객인가요?':'등록된 곳이면 눌러서 고르세요'}</span>${L.join('')}</div>`:''}
+const qkTake=()=>{const V=x=>{const e=document.getElementById(x);return e?e.value:null};if(V('qph')!=null)QK.ph=V('qph');if(V('qtm')!=null)QK.tm=V('qtm');if(V('qmm')!=null)QK.mm=V('qmm')};
+function qkSheet(){
+  const k=QK.k,th=k==='thermo'&&(()=>{const {c,s}=qkWho();return s?thOf(s):c?c.thermo:thermo0()})();
+  sheet(`<h2>일정 등록</h2><p class="qkd"><b>${esc(dlabel(QK.d))}</b><span class="note">다른 날이면 달력에서 그 날을 먼저 누르세요</span></p>
+<div class="chipw">${QKS.map(([v,n])=>`<button type="button" class="chp${k===v?' on':''}" data-act="qkk" data-k2="${v}" aria-pressed="${k===v}">${n}</button>`).join('')}<button type="button" class="chp" data-act="tnew">개인 일정</button></div>
+${QK.sid?'':`<label class="f w" style="margin-top:12px"><span>고객 전화번호</span><input id="qph" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" value="${esc(QK.ph)}"></label>`}<div id="qkw">${qkHint()}</div>
+${th&&!thHas(th)?`<div class="f w"><span>설치 공간 (제품은 나중에 골라요)</span><div class="chipw" style="margin-top:4px">${TROOM.map(r=>`<button type="button" class="chp${QK.rooms.includes(r)?' on':''}" data-act="qkroom" data-k2="${r}">${r}</button>`).join('')}</div></div>`:''}
+<div class="grid two2" style="margin-top:10px">${k==='as'?'':`<label class="f"><span>시간</span><input id="qtm" type="time" value="${esc(QK.tm)}"></label>`}<label class="f${k==='as'?' w':''}"><span>메모 (없어도 돼요)</span><input id="qmm" value="${esc(QK.mm)}" autocomplete="off"></label></div>
+<div class="acts full"><button class="btn acc" data-act="qksave">등록</button><button class="btn" data-act="close">취소</button></div><p class="note">자세한 내용은 등록한 뒤 일정을 눌러 넣으면 돼요.</p>`).classList.add('evs')}
+function qkOpen(){QK={k:'build',d:selDay||today(),ph:'',tm:'',mm:'',sid:'',rooms:[]};qkSheet()}
+
+/* 상담은 있는데 현장이 없으면 가장 알맞은 상담으로 현장을 만든다(견적·도면도 넘어간다) */
+function qkSite(c,st){const es=c.entries.slice().sort((a,b)=>a.date<b.date?1:-1),e=es.find(x=>x.est.items.length||x.est.pages.length)||es.find(x=>x.kind!=='전화')||es[0],was=curC;curC=c;doConfirm(e?e.id:'',{q:!!c.quote.items.length,...st});curC=was;return S.sites[c.siteId]}
+function qkSave(how){
+  const {k,d,tm,mm}=QK,[a,b]=k.split(':'),ph=digits(QK.ph);let {c,s}=qkWho(),fresh=false;
+  if(!QK.sid&&!/^0\d{8,10}$/.test(ph)){toast('전화번호를 확인해 주세요');return}
+  if(k==='thermo'&&!thHas(s?thOf(s):c?c.thermo:thermo0())&&!QK.rooms.length){toast('설치 공간을 하나 이상 골라 주세요');return}
+  const shut=s&&!qkOpenSite(s);
+  /* 이미 잡힌 시공을 말없이 옮기지 않는다 */
+  if(k==='build'&&s&&!how&&(shut||s.sched.start&&s.sched.start!==d)){
+    sheet(`<h2>${shut?'마감한 현장이 있어요':'이미 잡힌 시공이 있어요'}</h2><p><b>${esc(s.name||'현장')}</b><br>시공 ${esc(s.sched.start?schedTxt(s):'날짜 없음')}</p><p>${esc(dlabel(d))} 일정을 어떻게 넣을까요?</p><div class="acts full"><button class="btn acc" data-act="qkgo" data-k2="close">2차시공으로 추가</button></div><div class="acts full">${shut?'<button class="btn" data-act="qkgo" data-k2="new">새 현장으로 등록</button>':'<button class="btn" data-act="qkgo" data-k2="move">시공 날짜를 이날로 바꾸기</button>'}</div><div class="acts full"><button class="btn" data-act="qkback">이전</button></div>`);return}
+  const kind=how==='close'?'close':a;
+  if(how==='new'){const o=s;s=blank(o.info.address||o.name);Object.assign(s.info,{customer:o.info.customer,phone:o.info.phone,address:o.info.address});normS(s);S.sites[s.id]=s}
+  else if(!c&&!s){c=normC({id:ph,phone:ph,entries:[]});S.consults[ph]=c;smsFill(c);fresh=true;if(kind!=='ct')save('consults',c)}
+  if(kind==='ct'){
+    if(s&&(!shut||!c)){s.after.push({id:uid(),kind:b,date:d,time:tm,memo:mm,done:false});save('sites',s)}
+    else{const e=entry(b,d);e.time=tm;e.summary=mm;c.entries.unshift(e);save('consults',c)}}
+  else{
+    const th=kind==='thermo';
+    if(th&&!thHas(s?thOf(s):c.thermo)){const t=s?thOf(s):c.thermo;t.rooms=QK.rooms.map(r=>({r,p:''}));if(fresh)t.only='온도조절기만'}
+    if(!s)s=qkSite(c,kind==='build'||th&&fresh?{start:d,time:tm}:{});
+    if(kind==='build'){
+      if(s.sched.end&&s.sched.start){const n=Math.round((pd(s.sched.end)-pd(s.sched.start))/864e5),x=pd(d);x.setDate(x.getDate()+n);s.sched.end=ymd(x)}
+      s.sched.start=d;if(tm)s.sched.time=tm;if(mm)s.field.note=[s.field.note,mm].filter(Boolean).join('\n')}
+    else if(th){const t=thOf(s);if(thOnly(t)){s.sched.start=d;if(tm)s.sched.time=tm}else{t.date=d;t.time=tm}if(mm)s.field.note=[s.field.note,mm].filter(Boolean).join('\n');const o=consultOf(s);if(o)save('consults',o)}
+    else if(kind==='close'){let x=s.closes.find(x=>!x.date);if(!x)s.closes.push(x={id:uid()});Object.assign(x,{date:d,time:tm,memo:[x.memo,mm].filter(Boolean).join('\n')})}
+    else if(kind==='pt'){let x=s.partners.find(x=>!x.date&&x.kind===b);if(!x)s.partners.push(x={id:uid(),kind:b,vendor:'',qty:'1',unit:'',cost:'',price:'',status:'예정',memo:'',inEst:false});x.date=d;x.time=tm;if(mm)x.range=[x.range,mm].filter(Boolean).join(', ')}
+    else if(kind==='as')s.as.unshift({id:uid(),date:d,t:mm,done:false});
+    save('sites',s);if(kind==='build'||kind==='pt')schedChanged(s);if(th)teamLater()}
+  /* 번호로 지난 통화와 문자 주소를 찾는다 */
+  if(fresh)driveNew(c);
+  if(c&&!c.addr){const id=c.id;smsNew(c).then(()=>{const o=S.consults[id],x=o&&S.sites[o.siteId];if(x&&x.info.address&&x.name===fmtPh(x.info.phone)){x.name=x.info.address;save('sites',x);soft()}})}
+  /* 등록하고 바로 앱을 닫아도 구글 캘린더에 들어가게 기다리지 않고 올린다 */
+  if(gOn&&mcp&&mode==='db')s&&(kind!=='ct'||!shut||!c)?gsync(s,null,true):gsync(c,null,true,'consults');
+  selDay=d;const x=pd(d);calY=x.getFullYear();calM=x.getMonth();QK=null;dayBack();toast('등록했어요. 일정을 누르면 자세히 넣을 수 있어요',4000)}
+document.addEventListener('input',e=>{if(e.target.id==='qph'&&QK){QK.ph=e.target.value;document.getElementById('qkw').innerHTML=qkHint()}});
+/* 온도조절기는 고객에 따라 공간 칸이 있고 없어서 번호를 다 치면 다시 그린다 */
+document.addEventListener('change',e=>{if(e.target.id==='qph'&&QK&&QK.k==='thermo'){qkTake();const n=document.activeElement&&document.activeElement.id;setTimeout(()=>{if(QK&&document.getElementById('qph')){qkTake();qkSheet();const x=n&&document.getElementById(n);x&&x.focus()}},150)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="qk"]');if(!b||RO())return;const a=b.dataset.act,v=b.dataset.k2;
+  if(a==='qknew'){qkOpen();return}if(!QK)return;qkTake();
+  if(a==='qkk'){QK.k=v;qkSheet()}
+  else if(a==='qkroom'){QK.rooms=QK.rooms.includes(v)?QK.rooms.filter(x=>x!==v):TROOM.filter(x=>x===v||QK.rooms.includes(x));qkSheet()}
+  else if(a==='qkpick'){if(v==='s')QK.sid=b.dataset.id;else QK.ph=fmtPh(b.dataset.id);qkSheet()}
+  else if(a==='qkun'){QK.sid='';QK.ph='';qkSheet()}
+  else if(a==='qkback')qkSheet();else if(a==='qksave')qkSave();else if(a==='qkgo')qkSave(v)});
 /* ---------- 아이콘 ---------- */
 const ICONS={check:'체크',round:'원형 우물조명',square:'사각 우물조명',line:'라인·간접조명',dl:'다운라이트',fan:'실링팬',pendant:'펜던트',sw:'스위치',sensor:'센서',cb:'커튼박스 조명'};
 const ICP={check:'M4 13L10 19L21 5',round:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0',square:'M3 3h18v18H3zM7 7h10v10H7z',line:'M2 10h20v4H2z',dl:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 2v4M12 18v4M2 12h4M18 12h4',fan:'M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 10C10 6 10 3 12 2C14 3 14 6 12 10M14 12C18 10 21 10 22 12C21 14 18 14 14 12M12 14C14 18 14 21 12 22C10 21 10 18 12 14M10 12C6 14 3 14 2 12C3 10 6 10 10 12',pendant:'M12 2v8M5 18a7 7 0 0 1 14 0z',sw:'M7 3h10v18H7zM10 8h4v8h-4z',sensor:'M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 7a9 9 0 0 0 0 10M19 7a9 9 0 0 1 0 10',cb:'M2 8h20M2 16h20M5 8v8M19 8v8'};
