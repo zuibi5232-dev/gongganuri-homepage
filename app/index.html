@@ -1880,7 +1880,7 @@ const smsCardHome=()=>!RO()&&smsDir&&smsDirSt==='ask'?`<div class="item"><b>새 
 
 /* ---------- 새 문자 파일 읽기 ---------- */
 let smsBusy=null,smsLast=0,smsErr='';
-setTimeout(()=>smsDirLoad().then(()=>{if(smsDirSt==='ask')soft()}),3000);
+setTimeout(()=>smsDirLoad().then(()=>{if(smsDirSt==='ask'||smsDir&&view==='settings')soft();if(smsDirSt==='on'&&!smsL.last)smsSweep(true).then(()=>{if(view==='settings')soft()})}),3000);
 function smsSweep(force){force=force===true;if(smsBusy)return smsBusy;if(!mcp||RO()||mode!=='db'||!loaded.consults||!loaded.ledger||!loaded.invoices||!loaded.costs||!force&&Date.now()-smsLast<3e5)return Promise.resolve();smsLast=Date.now();return smsBusy=smsRun().catch(e=>{smsErr=String((e&&e.message)||e).slice(0,120)}).finally(()=>{smsBusy=null})}
 async function smsRun(){
   const from=new Date(Date.now()-120*864e5).toISOString(),key=f=>f.id+'|'+f.modifiedTime;
@@ -1916,8 +1916,9 @@ function smsBox(){if(RO())return'';const C=smsC(),by={};smsAll().forEach(x=>by[x
 ${C.from?`<label class="f"><span>이 날짜부터 온 카드 문자를 넣기</span><input type="date" id="smsfrom" value="${esc(C.from)}"></label>`:''}${L.map(k=>`<label class="sw"><input type="checkbox" data-smscard="${esc(k)}"${C.off[k]?'':' checked'}> ${esc(k)} <span class="note">${by[k]}건</span></label>${C.off[k]&&by[k]?`<button class="btn sm" data-act="smsoff" data-card="${esc(k)}">이미 들어온 ${by[k]}건도 휴지통으로</button>`:''}`).join('')}${L.length?'<p class="note">개인 카드는 체크를 풀면 앞으로 지출에 안 들어가요.</p>':''}<div class="acts">${smsAble()?`<button class="btn${smsDir?'':' acc'}" data-act="smsdir">${smsDir?'폴더 다시 고르기':'문자 폴더 고르기'}</button>`:''}<button class="btn" data-act="smsgo">문자 지금 확인</button></div>`}
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.smscard!=null){const C=smsC(),k=el.dataset.smscard;if(el.checked)delete C.off[k];else C.off[k]=1;saveCosts();rSettings()}else if(el.id==='smsfrom'&&el.value){smsC().from=el.value;saveCosts();smsL.seen={};smsKeep();toast('그 날짜부터 다시 확인할게요');smsSweep(true).then(soft)}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act^="sms"]');if(!b)return;const a=b.dataset.act,k=b.dataset.id&&smsC().hold[b.dataset.id];
-  if(a==='smsdir'){try{const h=await window.showDirectoryPicker({id:'gnsms',mode:'read'});await smsIdb('readwrite',s=>s.put(h,'dir'));smsDir=h;smsDirSt='on';try{localStorage.setItem('gnapp-smsdir','1')}catch(x){}smsL.seen={};smsL.last=''}catch(x){if(x.name!=='AbortError')toast('폴더를 열지 못했어요. ('+x.name+')',5000);return}}
-  if(a==='smsgo'||a==='smsdir'){if(smsDir&&!await smsAsk()){toast('허용을 눌러야 문자를 가져올 수 있어요',4000);return}b.disabled=true;toast('문자를 확인하는 중…',30000);const was=smsL.last;await smsSweep(true);if(view==='settings')rSettings();else if(view==='home')route(false);if(smsErr)toast('문자를 읽지 못했어요. '+smsErr,5000);else if(!smsL.last)toast(smsDir?'이 폴더에 문자 백업 파일이 없어요. 백업 앱에서 [지금 백업]을 누르거나 폴더를 다시 골라 주세요':'문자 백업을 아직 못 찾았어요. 폰에서 문자 폴더를 골라 주세요',6000);else if(was===smsL.last)toast('새로 넘어온 문자가 없어요',3000);else toast('문자를 확인했어요',2500)}
+  /* 고르는 화면이 떠 있는 동안 폰이 크롬을 끄지 않게, 무거운 앱 화면을 닫고 가벼운 화면에서 고른다 */
+  if(a==='smsdir'){location.replace('folder.html');return}
+  if(a==='smsgo'){if(smsDir&&!await smsAsk()){toast('허용을 눌러야 문자를 가져올 수 있어요',4000);return}b.disabled=true;toast('문자를 확인하는 중…',30000);const was=smsL.last;await smsSweep(true);if(view==='settings')rSettings();else if(view==='home')route(false);if(smsErr)toast('문자를 읽지 못했어요. '+smsErr,5000);else if(!smsL.last)toast(smsDir?'이 폴더에 문자 백업 파일이 없어요. 백업 앱에서 [지금 백업]을 누르거나 폴더를 다시 골라 주세요':'문자 백업을 아직 못 찾았어요. 폰에서 문자 폴더를 골라 주세요',6000);else if(was===smsL.last)toast('새로 넘어온 문자가 없어요',3000);else toast('문자를 확인했어요',2500)}
   else if(a==='smsok'&&k){if(!k.amt){ledSheet(smsObj(k));toast('원화 금액을 넣고 저장해 주세요',4000);return}delete smsC().hold[k.id];saveCosts();smsLed(k);toast('지출로 넣었어요');rOps()}
   else if(a==='smsno'&&k){smsDone(k.id);rOps()}
   else if(a==='smsoff'){const L=smsAll().filter(x=>x.card===b.dataset.card);L.forEach(smsTrash);rSettings();toast(L.length+'건을 휴지통으로 옮겼어요')}});
