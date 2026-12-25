@@ -486,11 +486,6 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 
 /* 스케줄 간단 등록 */
 .qkd{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 10px;font-size:18px}
-.qkl{display:grid;gap:6px;margin-top:8px}
-.qkp{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:46px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left}
-.qkp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qkp span{flex:none;color:var(--mut);font-size:14px}
-.qkon{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--panel)}
-.qkon b,.qkon span{display:block}.qkon span{color:var(--mut);font-size:14px}.qkon .btn{flex:none}
 [hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:#1d1c1a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate h1{font-size:26px;margin:14px 0 6px}#gate p{color:#cfcabf;margin:0 0 20px}#gate .btn{min-width:240px;min-height:52px;font-size:17px}@media(max-width:480px){.top h1{font-size:22px;white-space:nowrap}}
 </style>
 </head>
@@ -1533,35 +1528,28 @@ let QK=null;
 const qkOpenSite=s=>!(s.done&&s.doneDate);
 /* 번호의 주인: 상담과 현장. 마감하지 않은 현장을 먼저 고른다 */
 function qkFind(d){const L=Object.values(S.sites).filter(s=>digits(s.info.phone)===d||s.consultId===d).sort((a,b)=>qkOpenSite(b)-qkOpenSite(a)||((a.sched.start||'')<(b.sched.start||'')?1:-1)),c=S.consults[d]||L[0]&&consultOf(L[0])||null;return{c,s:L[0]||c&&S.sites[c.siteId]||null}}
-const qkWho=()=>QK.sid?{s:S.sites[QK.sid],c:consultOf(S.sites[QK.sid]||{})||null}:qkFind(digits(QK.ph));
-const qkRow=(id,k,t,sub)=>`<button type="button" class="qkp" data-act="qkpick" data-k2="${k}" data-id="${esc(id)}"><b>${esc(t)}</b><span>${esc(sub)}</span></button>`;
+const qkWho=()=>qkFind(digits(QK.ph));
 function qkHint(){
-  const d=digits(QK.ph);
-  if(QK.sid){const s=S.sites[QK.sid];return s?`<div class="qkon"><div><b>${esc(s.name||'현장')}</b><span>${esc([fmtPh(s.info.phone),s.info.address!==s.name&&s.info.address].filter(Boolean).join(' · '))}</span></div><button type="button" class="btn sm" data-act="qkun">바꾸기</button></div>`:''}
-  if(d.length>=9){const {c,s}=qkFind(d);
+  const d=digits(QK.ph);if(d.length<9)return'';const {c,s}=qkFind(d);
     if(s)return`<p class="note">등록된 현장이에요: <b>${esc(s.name||'현장')}</b></p>`;
     if(c)return`<p class="note">등록된 고객이에요: <b>${esc(who(c))}</b></p>`;
     const x=smsAdrOf({phone:d,siteId:''});return`<p class="note">${x?`새 고객 · 문자에서 찾은 주소: <b>${esc(x.a)}</b>`:smsL.last?'새 고객이에요. 주소는 문자에서 찾아 넣을게요. 문자에 없으면 비워 둬요.':'새 고객이에요. 주소는 비워 두고 등록해요.'}</p>`}
-  /* 번호를 덜 쳤으면 맞는 고객, 비었으면 요즘 현장 */
-  const has=n=>d.length<3||digits(n).includes(d),sites=Object.values(S.sites).filter(s=>has(s.info.phone)&&(d.length>=3||QK.k==='as'||qkOpenSite(s))).sort((a,b)=>(b.updated||0)-(a.updated||0)),used=new Set(sites.map(s=>s.consultId)),cons=d.length<3&&!/^(ct|build)/.test(QK.k)?[]:Object.values(S.consults).filter(c=>c.status<2&&!used.has(c.id)&&has(c.phone)).sort((a,b)=>(b.updated||0)-(a.updated||0));
-  const L=[...sites.slice(0,4).map(s=>qkRow(s.id,'s',s.name||'현장',s.sched.start?'시공 '+md(s.sched.start):fmtPh(s.info.phone)||'날짜 없음')),...cons.slice(0,3).map(c=>qkRow(c.phone,'c',who(c),'상담 중'))].slice(0,5);
-  return L.length?`<div class="qkl"><span class="note">${d.length>=3?'이 고객인가요?':'등록된 곳이면 눌러서 고르세요'}</span>${L.join('')}</div>`:''}
 const qkTake=()=>{const V=x=>{const e=document.getElementById(x);return e?e.value:null};if(V('qph')!=null)QK.ph=V('qph');if(V('qtm')!=null)QK.tm=V('qtm');if(V('qmm')!=null)QK.mm=V('qmm')};
 function qkSheet(){
   const k=QK.k,th=k==='thermo'&&(()=>{const {c,s}=qkWho();return s?thOf(s):c?c.thermo:thermo0()})();
   sheet(`<h2>일정 등록</h2><p class="qkd"><b>${esc(dlabel(QK.d))}</b><span class="note">다른 날이면 달력에서 그 날을 먼저 누르세요</span></p>
 <div class="chipw">${QKS.map(([v,n])=>`<button type="button" class="chp${k===v?' on':''}" data-act="qkk" data-k2="${v}" aria-pressed="${k===v}">${n}</button>`).join('')}<button type="button" class="chp" data-act="tnew">개인 일정</button></div>
-${QK.sid?'':`<label class="f w" style="margin-top:12px"><span>고객 전화번호</span><input id="qph" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" value="${esc(QK.ph)}"></label>`}<div id="qkw">${qkHint()}</div>
+<label class="f w" style="margin-top:12px"><span>고객 전화번호</span><input id="qph" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" value="${esc(QK.ph)}"></label><div id="qkw">${qkHint()}</div>
 ${th&&!thHas(th)?`<div class="f w"><span>설치 공간 (제품은 나중에 골라요)</span><div class="chipw" style="margin-top:4px">${TROOM.map(r=>`<button type="button" class="chp${QK.rooms.includes(r)?' on':''}" data-act="qkroom" data-k2="${r}">${r}</button>`).join('')}</div></div>`:''}
 <div class="grid two2" style="margin-top:10px">${k==='as'?'':`<label class="f"><span>시간</span><input id="qtm" type="time" value="${esc(QK.tm)}"></label>`}<label class="f${k==='as'?' w':''}"><span>메모 (없어도 돼요)</span><input id="qmm" value="${esc(QK.mm)}" autocomplete="off"></label></div>
 <div class="acts full"><button class="btn acc" data-act="qksave">등록</button><button class="btn" data-act="close">취소</button></div><p class="note">자세한 내용은 등록한 뒤 일정을 눌러 넣으면 돼요.</p>`).classList.add('evs')}
-function qkOpen(){QK={k:'build',d:selDay||today(),ph:'',tm:'',mm:'',sid:'',rooms:[]};qkSheet()}
+function qkOpen(){QK={k:'build',d:selDay||today(),ph:'',tm:'',mm:'',rooms:[]};qkSheet()}
 
 /* 상담은 있는데 현장이 없으면 가장 알맞은 상담으로 현장을 만든다(견적·도면도 넘어간다) */
 function qkSite(c,st){const es=c.entries.slice().sort((a,b)=>a.date<b.date?1:-1),e=es.find(x=>x.est.items.length||x.est.pages.length)||es.find(x=>x.kind!=='전화')||es[0],was=curC;curC=c;doConfirm(e?e.id:'',{q:!!c.quote.items.length,...st});curC=was;return S.sites[c.siteId]}
 function qkSave(how){
   const {k,d,tm,mm}=QK,[a,b]=k.split(':'),ph=digits(QK.ph);let {c,s}=qkWho(),fresh=false;
-  if(!QK.sid&&!/^0\d{8,10}$/.test(ph)){toast('전화번호를 확인해 주세요');return}
+  if(!/^0\d{8,10}$/.test(ph)){toast('전화번호를 확인해 주세요');return}
   if(k==='thermo'&&!thHas(s?thOf(s):c?c.thermo:thermo0())&&!QK.rooms.length){toast('설치 공간을 하나 이상 골라 주세요');return}
   const shut=s&&!qkOpenSite(s);
   /* 이미 잡힌 시공을 말없이 옮기지 않는다 */
@@ -1598,8 +1586,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="qk"]
   if(a==='qknew'){qkOpen();return}if(!QK)return;qkTake();
   if(a==='qkk'){QK.k=v;qkSheet()}
   else if(a==='qkroom'){QK.rooms=QK.rooms.includes(v)?QK.rooms.filter(x=>x!==v):TROOM.filter(x=>x===v||QK.rooms.includes(x));qkSheet()}
-  else if(a==='qkpick'){if(v==='s')QK.sid=b.dataset.id;else QK.ph=fmtPh(b.dataset.id);qkSheet()}
-  else if(a==='qkun'){QK.sid='';QK.ph='';qkSheet()}
   else if(a==='qkback')qkSheet();else if(a==='qksave')qkSave();else if(a==='qkgo')qkSave(v)});
 /* ---------- 아이콘 ---------- */
 const ICONS={check:'체크',round:'원형 우물조명',square:'사각 우물조명',line:'라인·간접조명',dl:'다운라이트',fan:'실링팬',pendant:'펜던트',sw:'스위치',sensor:'센서',cb:'커튼박스 조명'};
