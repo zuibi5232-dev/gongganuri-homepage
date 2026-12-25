@@ -776,7 +776,7 @@ $app.innerHTML=`<div class="top">${topRow('운영관리','매출·지출·마진
 <div class="ops3"><div><span>매출 (공급가)</span><b>${won(sup)}</b></div><div><span>부가세 (별도)</span><b>${won(vat)}</b></div><div><span>지출</span><b>${won(out)}</b></div><div style="grid-column:1/-1"><span>순이익 (공급가 − 지출)</span><b style="font-size:24px;${sup-out<0?'color:var(--red)':''}">${won(sup-out)}원</b></div></div>${smsHoldBox()}${view2}
 ${opsMode!=='y'?`<h2 style="margin-top:18px">${opsMode==='d'?'이날 내역':esc(dlabel(opsSel))+' 내역'}</h2>${list.length?list.map(e=>`<a class="ev" ${e.led?`href="#ops" data-act="ledit" data-id="${esc(e.led)}"`:`href="${e.href}"`}><div class="d" style="font-size:14px">${e.io>0?'<span class="ec k-in">매출</span>':`<span class="ec k-p">${esc(e.cat)}</span>`}</div><div style="display:flex;justify-content:space-between;gap:8px"><span class="l">${esc(e.l)}</span><b class="${e.io>0?'am-in':'am-out'}" style="white-space:nowrap">${e.io>0?'+'+won(e.sup):'−'+won(e.amt)}</b></div></a>`).join(''):'<p class="note">내역이 없어요.</p>'}`:''}
 <h2 style="margin-top:18px">지출 분류</h2>${catL.length?catL.map(([c,a])=>`<div class="hb"><span>${esc(c)}</span><div class="hbt"><i style="width:${Math.round(a/cmax*100)}%"></i></div><b>${won(a)}</b></div>`).join(''):'<p class="note">지출이 없어요.</p>'}
-<div class="acts"><button class="btn acc" data-act="lnew">+ 직접 등록 (수입·지출)</button></div><p class="note" style="margin-top:8px">현장 지출은 각 현장의 사용자재·마감준비·투입인원·협력업체·현장 경비·연결된 명세서에서 자동으로 계산돼요. 원본을 고치면 바로 바뀌어요.</p>${RO()?'':'<p class="note"><a href="#settings">카드 문자 자동 등록 설정</a></p>'}</div>`}
+<div class="acts"><button class="btn acc" data-act="lnew">+ 직접 등록 (수입·지출)</button></div><p class="note" style="margin-top:8px">현장 지출은 각 현장의 사용자재·마감준비·투입인원·협력업체·현장 경비·연결된 명세서에서 자동으로 계산돼요. 원본을 고치면 바로 바뀌어요.</p>${RO()?'':'<p class="note"><a href="#settings">카드·입출금 문자 자동 등록 설정</a></p>'}</div>`}
 function ledSheet(x){const isNew=!x;x=x||{id:uid(),date:opsSel||today(),type:'지출',cat:'자재',amount:'',method:'카드',memo:'',siteId:''};
 sheet(`<h2>${isNew?'직접 등록':'내역 수정'}</h2><div class="seg lt" id="lt">${['수입','지출'].map(t=>`<button type="button" class="${x.type===t?'on':''}" data-act="ltype" data-k2="${t}">${t}</button>`).join('')}</div><div class="grid" style="margin-top:10px"><label class="f"><span>날짜</span><input id="ld" type="date" value="${esc(x.date)}"></label><label class="f"><span>금액(원)</span><input id="la" inputmode="numeric" value="${esc(x.amount)}" placeholder="0"></label><label class="f"><span>항목</span><select id="lc">${catOpts(x.type,x.cat)}</select></label><label class="f"><span>결제수단</span><select id="lm">${['카드','계좌이체','현금','기타'].map(o=>`<option${o===x.method?' selected':''}>${o}</option>`).join('')}</select></label><label class="f w"><span>메모</span><input id="lme" value="${esc(x.memo)}" placeholder="예: 공구 구매"></label></div>${smsSrc(x)}<div class="acts full"><button class="btn acc" data-act="lsave" data-id="${esc(x.id)}">저장</button>${isNew?'':`<button class="btn del" data-act="ldel" data-id="${esc(x.id)}">삭제</button>`}<button class="btn" data-act="close">취소</button></div>`);document.getElementById('lt').dataset.t=x.type}
 
@@ -840,10 +840,10 @@ function rConsult(){
       +`<section class="bx fdx">${fold('dr',cKind==='쇼룸'?'조명 배치·회로분리 도면':'도면',e.draws.length?e.draws.length+'장':'없음',drawsBlock(p+'.draws',{toSite:!!site}))}${cKind==='현장'?fold('pt','현장 사진',(e.photos||[]).length?e.photos.length+'장':'없음',upBtn(p+'.photos','현장 사진 올리기','image/*')+files(p+'.photos')):''}${fold('es','견적서',e.est.items.length?won(es.tot)+'원':e.est.pages.length?'원본 있음':'없음',estBlock(p+'.est'))}${fold('mg','기록 관리','',`<label class="f"><span>상담 종류 바꾸기</span><select data-k="${p}.kind">${KINDS.map(k=>`<option${k===e.kind?' selected':''}>${k}</option>`).join('')}</select></label><button class="btn del wide" data-act="edel" data-i="${i}">이 상담 기록 삭제</button>`)}</section>`}
   else ent=`<div class="empty">${ph?'통화 기록이 없어요. 통화 녹음이 들어오면 자동으로 나와요.':`${cKind}상담 기록이 없어요.<div class="acts" style="justify-content:center"><button class="btn ink" data-act="eadd" data-kind="${cKind}">+ ${cKind}상담 잡기</button></div>`}</div>`;
   const info=[c.planDate?'희망 '+md(c.planDate):c.planText?'희망 '+c.planText:'',c.wall?'도배 '+c.wall:'',c.name].filter(Boolean).map(esc).join(' · ')||'이름, 시공 희망일, 도배, 메모';
-  $app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#home">← 홈</a><span style="flex:1"></span><button class="btn ghost sm" data-act="cdelask">삭제</button></div><div class="big">${esc(fmtPh(c.phone))}</div><input class="dk" data-k="addr" value="${esc(c.addr)}" placeholder="현장 주소 (예: 래미안 101동 1203호)" aria-label="현장 주소">${smsNote(c)}${quick(c.phone,c.addr)}
-<div class="two" style="margin:12px 0 0"><button class="btn ghost" data-act="send" data-ch="sms" data-cat="상담">문구 보내기</button><button class="btn ghost" data-act="send" data-ch="sms" data-cat="가견적서">가견적서 보내기</button></div>${smsTalkBtn(c)}</div>
+  $app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#home">← 홈</a><span style="flex:1"></span><button class="btn ghost sm" data-act="cdelask">삭제</button></div><div class="big">${esc(fmtPh(c.phone))}${smsBtn(c.phone)}</div><input class="dk" data-k="addr" value="${esc(c.addr)}" placeholder="현장 주소 (예: 래미안 101동 1203호)" aria-label="현장 주소">${smsNote(c)}${quick(c.phone,c.addr)}
+<div class="two" style="margin:12px 0 0"><button class="btn ghost" data-act="send" data-ch="sms" data-cat="상담">문구 보내기</button><button class="btn ghost" data-act="send" data-ch="sms" data-cat="가견적서">가견적서 보내기</button></div></div>
 <div class="sec cons">${smsDepBox(c)}${site?`<a class="golink" href="#site-${esc(site.id)}" data-tabgo="book"><span>확정한 현장 · ${esc(site.name)}</span><b>열기</b></a>`:`<button class="btn acc big2" data-act="cstat" data-i="2" style="margin-top:0">시공 확정하기</button>`}
-<section class="bx fdx">${fold('ci','고객 정보',info,`<div class="grid">${fld('고객 이름','name',c.name)}${fld('폰 저장 이름','contactName',c.contactName,{ph:'폰과 똑같이'})}<label class="f"><span>시공 희망일</span><input type="date" data-k="planDate" value="${esc(c.planDate)}"></label><label class="f"><span>날짜 미정이면</span><input data-k="planText" value="${esc(c.planText)}" placeholder="예: 3월 초"></label><div class="f w"><span>도배</span>${seg('wall',c.wall,['유','무'])}</div>${area('메모','memo',c.memo,'고객 성향, 요청사항')}</div>`)}${site?'':fold('cd','계약금',smsDepTxt(c.dep),`<div class="grid two2">${fld('금액(원)','dep.amount',c.dep.amount,{num:1})}${fld('받은 날','dep.date',c.dep.date,{t:'date'})}</div><div class="grid">${fld('받은 계좌','dep.acct',c.dep.acct,{w:1,ph:'예: 신한 110-123-456789'})}</div>${ck('dep.paid',c.dep.paid,'입금 완료')}<p class="note">시공을 확정하면 현장의 결제 칸으로 옮겨져요.</p>`)}</section>
+<section class="bx fdx">${fold('ci','고객 정보',info,`<div class="grid">${fld('고객 이름','name',c.name)}${fld('폰 저장 이름','contactName',c.contactName,{ph:'폰과 똑같이'})}<label class="f"><span>시공 희망일</span><input type="date" data-k="planDate" value="${esc(c.planDate)}"></label><label class="f"><span>날짜 미정이면</span><input data-k="planText" value="${esc(c.planText)}" placeholder="예: 3월 초"></label><div class="f w"><span>도배</span>${seg('wall',c.wall,['유','무'])}</div>${area('메모','memo',c.memo,'고객 성향, 요청사항')}</div>`)}${site?'':fold('cd','계약금',smsDepTxt(c.dep),`<div class="grid two2">${fld('금액(원)','dep.amount',c.dep.amount,{num:1})}${fld('받은 날','dep.date',c.dep.date,{t:'date'})}</div><div class="grid">${fld('받은 계좌','dep.acct',c.dep.acct,{w:1,ph:'예: 신한 110-123-456789'})}</div>${ck('dep.paid',c.dep.paid,'입금 완료')}<p class="note">시공을 확정하면 현장의 결제 칸으로 옮겨져요.</p>`)}</section>${smsTalkBox(c)}
 <div class="kt" role="group" aria-label="상담 종류">${KINDS.map(k=>{const n=kShown(c,k).length;return`<button class="${k===cKind?'on':''}" data-act="ckind" data-k2="${k}">${k}상담${n?`<small>${n}</small>`:''}</button>`}).join('')}</div>
 ${ks.length?`<div class="dchips">${ks.map(x=>`<button class="dchip${sel&&x.e.id===sel.e.id?' on':''}" data-act="esel" data-id="${esc(x.e.id)}">${esc(dt(x.e.date,ctime(x.e)))}</button>`).join('')}${ph?'':`<button class="dchip" data-act="eadd" data-kind="${cKind}">+ 추가</button>`}</div>`:''}${ent}${thSec()}</div>`;grow()}
 
@@ -979,7 +979,7 @@ function roPrep(s){const p=s.prep,li=(a,b)=>`<div class="ln"><span>${esc(a)}</sp
 function rSite(){
   if(!T[tab])tab='book';if(TEAM()&&!TABS_ON().some(([k])=>k===tab))tab='prep';const s=cur,g=stageOf(s);
   $app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#home">← 홈</a><span style="flex:1"></span><span class="ld">${RO()?'보기 전용':mode==='db'?'자동 저장':''}</span><button class="btn ghost sm" data-act="mailask">이메일</button><button class="btn ghost sm" data-act="delask">삭제</button></div>
-<input class="nm" data-k="name" value="${esc(s.name)}" placeholder="현장명 (예: 래미안 101동 1203호)" aria-label="현장명"><div class="hd1">시공 ${esc(schedTxt(s))}</div>${quick(s.info.phone,s.info.address)}
+<div style="display:flex;align-items:flex-end;gap:12px"><input class="nm" style="min-width:0" data-k="name" value="${esc(s.name)}" placeholder="현장명 (예: 래미안 101동 1203호)" aria-label="현장명">${!TEAM()&&s.name===fmtPh(s.info.phone)?smsBtn(s.info.phone):''}</div><div class="hd1">시공 ${esc(schedTxt(s))}</div>${TEAM()||!digits(s.info.phone)||s.name===fmtPh(s.info.phone)?'':`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px"><b style="font-size:18px">${esc(fmtPh(s.info.phone))}</b>${smsBtn(s.info.phone)}</div>`}${quick(s.info.phone,s.info.address)}
 <div class="steps">${STAGES.map((n,i)=>TEAM()&&(!i||i===4)?'':i===g&&!TEAM()?`<button class="cur" data-act="tab" data-k2="${STAGE_TAB[i]}">${n}</button>`:`<span class="${i===g?'cur':i<g?'past':''}">${n}</span>`).join('')}</div></div>
 <nav class="tabs" id="tabs"${TEAM()?' style="grid-template-columns:repeat(3,minmax(0,1fr))"':''}>${TABS_ON().map(([k,l])=>`<button class="tab${k===tab?' on':''}${k==='field'&&isToday(s)?' today':''}" data-act="tab" data-k2="${k}">${l}<sup>${cnt(k)}</sup></button>`).join('')}</nav><div class="sec" id="panel">${T[tab]()}</div>`;grow()}
 
@@ -1965,13 +1965,15 @@ function smsCard(x){const t=x.t.normalize('NFC');
 const smsAll=()=>Object.values(S.ledger).filter(x=>x.card);
 const smsHold=(k,why)=>{smsC().hold[k.id]={...k,why};saveCosts()};
 function smsDone(id){const C=smsC();C.gone[id]=Date.now();delete C.hold[id];for(const k in C.gone)if(Date.now()-C.gone[k]>200*864e5)delete C.gone[k];saveCosts()}
-const smsObj=k=>({id:k.id,date:k.d,type:'지출',cat:smsCat(k.shop),amount:k.amt,method:'카드',siteId:'',memo:k.shop||k.card,card:k.card,time:k.tm,sms:k.src,at:k.at});
+const smsObj=k=>({id:k.id,date:k.d,type:k.io>0?'수입':'지출',cat:k.io>0?'기타 수입':smsCat(k.shop),amount:k.amt,method:k.io&&!k.ck?'계좌이체':'카드',siteId:'',memo:k.shop||k.card,card:k.card,time:k.tm,sms:k.src,at:k.at});
 const smsLed=k=>{const o=smsObj(k);S.ledger[o.id]=o;save('ledger',o);return o};
 /* 내역 창에서 저장할 때 카드·원문을 그대로 이어 준다 */
 function smsKeepOn(id){const h=smsC().hold[id];if(h){delete costs.sms.hold[id];saveCosts();return smsObj(h)}return S.ledger[id]||{}}
 const smsSrc=x=>x.sms?`<details class="note" style="margin-top:10px"><summary>${esc(x.card)} 문자에서 자동으로 넣었어요. 원문 보기</summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(x.sms)}</p></details>`:'';
 function smsTrash(x){trashPut({type:'doc',kind:'ledger',doc:clone(x),label:'운영 내역 '+md(x.date)+' '+(x.memo||x.cat)});smsDone(x.id);remove('ledger',x.id)}
 function smsPut(k){const C=smsC();if(S.ledger[k.id]||C.gone[k.id]||C.hold[k.id]||k.at<+new Date(C.from+'T00:00:00')||C.off[k.card])return 0;
+  /* 체크카드 출금 문자가 먼저 들어와 있으면 같은 결제다 */
+  if(!k.no&&k.amt&&smsAll().some(x=>/통장$/.test(x.card)&&x.type==='지출'&&num(x.amount)===num(k.amt)&&Math.abs(x.at-k.at)<6e5))return 0;
   if(k.no){const was=smsAll().filter(x=>x.card===k.card&&k.amt&&num(x.amount)===num(k.amt)&&x.at<=k.at).sort((a,b)=>(b.memo===k.shop)-(a.memo===k.shop)||b.at-a.at)[0];
     if(was){smsTrash(was);smsDone(k.id);return 1}
     const h=Object.values(C.hold).find(x=>!x.no&&x.card===k.card&&x.amt===k.amt&&x.fx===k.fx);if(h){smsDone(h.id);smsDone(k.id);return 1}
@@ -2031,8 +2033,53 @@ function smsPaid(x){const t=x.t.replace(/\s+/g,' ');return t.split(/(?<=[.!?~])\
   if(x.o)return new RegExp('(입금|송금|'+DEPW+')\\s*(이|은|을|금|금은|금이)?\\s*(\\d[\\d,]*\\s*만?\\s*원)?\\s*(잘\\s*)?(확인\\s*(했|하였|됐|되었|완료)|받았|들어왔|완료)').test(s)&&!/(확인|완료|입금)\s*(되면|하시면|후|해\s*주)/.test(s);
   if(/(입금|송금|이체)\s*(을|은|도|금은)?\s*(완료|했(?!는지)|하였|드렸|해\s*드렸|해\s*놨|해\s*놓았|됐|되었)/.test(s)&&!/(하면|되면|후에)/.test(s))return true;
   return new RegExp('('+DEPW+'|입금액|돈|\\d\\s*만\\s*원?|\\d원).{0,14}(보냈|보내\\s*드렸|부쳤|넣었|쐈)').test(s)&&!/사진|도면|주소|파일|링크|영상|메일/.test(s)})}
-/* 은행 입금 알림 문자 */
-function smsBank(x){if(smsMob(x.n)||!/입금/.test(x.t)||/입금\s*(예정|요청|안내|바랍|부탁)|광고|인증/.test(x.t))return 0;const m=/입금\s*(?:액)?[\s:]*(\d[\d,]{4,})\s*원?/.exec(x.t)||/(?<![\d*-])(\d{1,3}(?:,\d{3})+)\s*원?\s*입금/.exec(x.t);return m?num(digits(m[1])):0}
+/* ---------- 은행 입금·출금 문자 ----------
+   매출은 현장 공사금액으로 계산하므로 고객 입금은 수입으로 또 넣지 않고 그 현장의 결제 칸에 '입금 완료'로 적는다.
+   출금은 지출로 넣되, 카드 대금·내 통장끼리 옮긴 돈처럼 이미 셌거나 지출이 아닌 것은 거른다 */
+function smsBankX(x){if(/^0(1\d|50|70)/.test(x.n)&&x.n.length>=10)return null;const t=x.t.normalize('NFC');
+  if(!/입금|출금/.test(t)||/예정|안내|실패|미납|연체|인증|광고|청구|요청|바랍|부탁|불가|부족|신청|한도/.test(t))return null;
+  if(!/잔액|\d{1,2}[/.-]\d{1,2}|\*{2,}/.test(t))return null;
+  const body=t.replace(/(출금\s*가능액?|거래\s*후\s*잔액|잔액|잔고)\s*[:：]?\s*-?[\d,]+\s*원?/g,'\n'),im=body.search(/입금/),om=body.search(/출금/),io=om<0?1:im<0?-1:im<om?1:-1;if(im<0&&om<0||/승인/.test(body))return null;const w=io>0?'입금':'출금';
+  const am=new RegExp(w+'\\s*액?[\\s:]*(\\d[\\d,]*)\\s*원?(?![\\d*/:.-])').exec(body)||/(?<![\d*/:.,-])(\d{1,3}(?:,\d{3})+)(?![\d*/:-])/.exec(body)||/(?<![\d*/:.,-])(\d+)\s*원/.exec(body);if(!am||!num(digits(am[1])))return null;
+  const bk=new RegExp(BANKS).exec(t),card=(bk?smsBk(bk[0]):'은행')+' 통장',dm=/(\d{1,2})[/.-](\d{1,2})[\s,]*(\d{1,2}):(\d{2})/.exec(body),got=smsDay(x.d);let d=got.d,tm=got.t;
+  if(dm){const g=new Date(x.d);let y=g.getFullYear();if(+dm[1]===12&&g.getMonth()===0)y--;const k=`${y}-${pad(+dm[1])}-${pad(+dm[2])}`,k0=pd(k);if(k0&&Math.abs(k0-g)<4*864e5){d=k;tm=pad(+dm[3])+':'+dm[4]}}
+  const cut=body.replace(/\s*(→|->).*/g,'').replace(am[0],m=>m.replace(am[1],'\n')).replace(/\[?(Web|국제|국외)발신\]?/gi,'\n').replace(dm?dm[0]:'\u0000','\n').replace(new RegExp('\\[?('+BANKS+')\\s*(은행|뱅크)?\\]?','g'),(m,b,c,i,z)=>/^\s?카드/.test(z.slice(i+m.length))?m:'\n').replace(/\d*[-\d]*\*+[-*\d]*|\d{1,2}:\d{2}(:\d{2})?|\d{2,4}[/.-]\d{1,2}([/.-]\d{1,2})?|\d[\d-]{6,}/g,'\n').replace(/(전자금융|스마트|인터넷|모바일|타행|당행|자동이체|체크카드|체크|공동|FBS|CMS|ATM|폰뱅킹|오픈뱅킹|펌뱅킹|대체|이체)?\s*(입금|출금)(액|되었습니다|완료)?|님|원(?![가-힣])|계좌|통장|받는\s*분|보낸\s*분|적요/g,'\n').split('\n').map(s=>s.replace(/^[\s()[\]:,./|·\-]+|[\s([\]:,/|·\-]+$/g,'').trim()).filter(s=>/[가-힣A-Za-z]{2}/.test(s));
+  return{id:smsId(x.d,x.n,x.t),io,d,tm,card,amt:digits(am[1]),shop:(cut.sort((a,b)=>b.length-a.length)[0]||'').slice(0,40),ck:/체크/.test(t),no:/취소|정정/.test(t),src:x.t.slice(0,400),at:x.d}}
+const smsBank=x=>{const b=smsBankX(x);return b&&b.io>0&&!b.no?num(b.amt):0};
+const smsNames=L=>[...new Set(L.flatMap(s=>String(s||'').match(/[가-힣]{2,4}/g)||[]))].filter(s=>!/고객|사장|사모|대표|조명|현장|상담|시공|아파트|선생|실장|전화|문의|주방|거실/.test(s));
+/* 대표님 통장의 예금주 이름. 고객에게 보낸 계좌 안내 문자에서 안다 */
+const smsMe=()=>new Set(Object.values(S.consults).map(c=>((c.smsF||{}).acct||'').split(' ').pop()).filter(s=>/^[가-힣]{2,4}/.test(s)).map(s=>s.replace(/\(.*/,'')));
+/* 이 입금의 주인일 수 있는 곳: 아직 안 받은 결제 칸이 있는 현장, 시공 전 상담 */
+function smsOwed(){const L=[];Object.values(S.sites).forEach(s=>{const c=consultOf(s)||{};PAYS.forEach(([k,l])=>L.push({s,c,k,l,p:s.pay[k],nm:smsNames([s.info.customer,c.name,c.contactName,(c.smsF||{}).cn]),amt:num(s.pay[k].amount)||(k==='dep'&&!s.pay[k].paid&&(c.smsF||{}).amt||0),t:s.name||'현장'}))});
+  Object.values(S.consults).forEach(c=>{if(c.siteId&&S.sites[c.siteId])return;L.push({c,k:'dep',l:'계약금',p:c.dep,nm:smsNames([c.name,c.contactName,(c.smsF||{}).cn]),amt:num(c.dep.amount)||(c.smsF||{}).amt||0,t:who(c)})});return L}
+function smsPaidTo(o,k){const p=o.p;p.paid=true;p.date=k.d;if(!num(p.amount))p.amount=k.amt;p.sms=k.src;if(o.s)save('sites',o.s);else save('consults',o.c);smsDone(k.id)}
+const smsOKey=o=>(o.s?'s|'+o.s.id:'c|'+o.c.id)+'|'+o.k;
+function smsBankPut(k,all){const C=smsC();if(S.ledger[k.id]||C.gone[k.id]||C.hold[k.id]||k.at<+new Date(C.from+'T00:00:00')||C.off[k.card])return 0;
+  const near=(a,b)=>Math.abs(a-b)<6e5,hold=(w,sg)=>{smsHold({...k,sg:sg||''},w);return 0};
+  if(k.no)return hold('취소·정정 문자예요. 이미 들어간 내역이 있는지 봐 주세요');
+  if([...smsMe()].some(n=>k.shop.replace(/\s/g,'')===n)||all.some(x=>x!==k&&x.io!==k.io&&x.amt===k.amt&&near(x.at,k.at)))return hold('내 통장끼리 옮긴 돈일 수 있어요');
+  if(k.io<0){
+    if(/카드\s*(대금|값|결제|출금)?$|카드대금/.test(k.shop)&&!k.ck){smsDone(k.id);return 0}
+    /* 체크카드는 카드 승인 문자로 이미 들어왔으면 뺀다 */
+    if(smsAll().some(x=>!/통장$/.test(x.card)&&num(x.amount)===num(k.amt)&&near(x.at,k.at)))return 0;
+    if(/적금|예금|펀드|증권|대출|저축/.test(k.shop))return hold('저축·대출로 보여요');
+    if(!k.shop||/현금|CD|ATM/i.test(k.shop))return hold('현금 인출이거나 받는 곳이 안 적혀 있어요');
+    if(Object.values(S.ledger).some(x=>!x.card&&x.type==='지출'&&x.date===k.d&&num(x.amount)===num(k.amt)))return hold('같은 날 직접 넣은 지출과 금액이 같아요');
+    if(Object.values(S.invoices).some(v=>!v.canceled&&(Math.round(invSum(v).tot)===num(k.amt)||invVen(v)&&k.shop.includes(invVen(v)))))return hold('등록한 자재 명세서의 결제일 수 있어요');
+    const W=Object.values(S.sites).flatMap(s=>[...s.crew.map(r=>r.who),...s.partners.map(p=>p.vendor)]).concat(Object.values(S.vendors||{}).map(v=>v.name)).filter(n=>String(n||'').trim().length>1);
+    if(W.some(n=>k.shop.includes(n.trim())))return hold('현장 인건비·협력업체·명세서에 이미 들어 있을 수 있어요');
+    smsLed(k);return 1}
+  const O=smsOwed(),by=O.filter(o=>o.nm.some(n=>k.shop.includes(n))),a=num(k.amt);
+  if(by.some(o=>o.p.paid&&num(o.p.amount)===a&&o.p.date&&Math.abs(pd(o.p.date)-pd(k.d))<4*864e5)){smsDone(k.id);return 0}
+  const eq=by.filter(o=>!o.p.paid&&o.amt===a);if(eq.length===1){smsPaidTo(eq[0],k);return 1}
+  const first=by.filter(o=>!o.p.paid)[0],sg=eq[0]||first;if(sg)return hold('보낸 사람 이름이 고객과 같아요',smsOKey(sg));
+  const am=O.filter(o=>!o.p.paid&&o.amt===a);if(am.length===1)return hold('받을 금액과 같아요',smsOKey(am[0]));
+  return hold('어느 고객이 보낸 돈인지 골라 주세요')}
+/* 주인을 모르던 입금은 고객 이름이나 계약금을 알게 되면 다시 맞춰 본다 */
+function smsReHold(){const H=smsC().hold;Object.values(H).filter(k=>k.io>0&&!k.sg&&/^어느/.test(k.why)).forEach(k=>{delete H[k.id];smsBankPut(k,[])});saveCosts()}
+/* 입금을 넣을 곳 고르기 */
+function smsPaySheet(k){const L=smsOwed().filter(o=>!o.p.paid).filter((o,i,A)=>A.findIndex(x=>(x.s||x.c)===(o.s||o.c))===i&&!(o.s&&o.s.done&&o.s.doneDate)).sort((a,b)=>((b.s||b.c).updated||0)-((a.s||a.c).updated||0)).slice(0,30);
+  sheet(`<h2>${esc(k.shop||k.card)} ${won(num(k.amt))}원</h2><p class="note">어느 고객이 보낸 돈인가요? 누르면 그 결제 칸에 입금 완료로 적혀요.</p>${L.map(o=>`<button class="btn wide0" style="justify-content:space-between;margin-top:8px" data-act="smspay" data-id="${esc(k.id)}" data-to="${esc(smsOKey(o))}"><span>${esc(o.t)}</span><span class="note">${o.l}</span></button>`).join('')||'<p class="note">아직 안 받은 결제가 있는 고객이 없어요.</p>'}<div class="acts full"><button class="btn" data-act="close">닫기</button></div>`)}
 /* 대화를 옛것부터 보며 최신 값을 남긴다. 새 문자만 와도 앞서 찾은 값에 이어서 본다 */
 function smsMine(c,msgs,bank){const F=clone(c.smsF||{}),was=JSON.stringify(F),q=x=>({d:x.d,t:x.t.slice(0,300),o:x.o?1:0});F.no=F.no||{};
   msgs.slice().sort((a,b)=>a.d-b.d).forEach(x=>{const t=x.t.normalize('NFC');if(x.c&&!/unknown|^null$/i.test(x.c)&&smsNum(x.c)!==x.n&&x.c!=='~')F.cn=x.c.trim().slice(0,40);
@@ -2040,7 +2087,7 @@ function smsMine(c,msgs,bank){const F=clone(c.smsF||{}),was=JSON.stringify(F),q=
     let a=smsAmt(t),w=0;if(!a&&ac&&!REST.test(t)){const L=smsWons(t);if(L.length===1){a=L[0].v;w=1}}
     if(a&&(!w||!F.amt||F.weak)&&!(F.paid&&x.d>F.paidS.d&&!w&&a!==F.amt&&!x.o)){if(a!==F.amt&&F.amtS&&x.d>=F.amtS.d){delete F.paid;delete F.paidS}F.amt=a;F.amtS=q(x);if(w)F.weak=1;else delete F.weak}
     if(F.amt&&!F.paid&&x.d>=F.amtS.d&&x.d-F.amtS.d<60*864e5&&smsPaid({t,o:x.o})){F.paid=smsDay(x.d).d;F.paidS=q(x)}});
-  if(F.amt){const nm=[...new Set([c.name,c.contactName,F.cn].flatMap(s=>String(s||'').match(/[가-힣]{2,4}/g)||[]))].filter(s=>!/고객|사장|대표|조명|현장|상담|시공|아파트|선생|실장/.test(s));
+  if(F.amt){const nm=smsNames([c.name,c.contactName,F.cn]);
     const b=(bank||[]).filter(x=>smsBank(x)===F.amt&&x.d>F.amtS.d-864e5&&x.d<F.amtS.d+30*864e5&&(nm.some(n=>x.t.includes(n))||F.paidS&&Math.abs(x.d-F.paidS.d)<864e5)).sort((a,b)=>a.d-b.d)[0];if(b){F.paid=smsDay(b.d).d;F.paidS={...q(b),b:1}}}
   if(JSON.stringify(F)===was||!F.amt&&!F.acct&&!F.cn)return false;c.smsF=F;save('consults',c);return true}
 function smsMineAll(talk,bank){const by={};talk.forEach(x=>(by[x.n]=by[x.n]||[]).push(x));let n=0;Object.values(S.consults).forEach(c=>{const L=custNums(c).flatMap(k=>by[k]||[]);if(L.length&&smsMine(c,L,bank))n++});if(n)soft()}
@@ -2056,18 +2103,35 @@ function smsPro(c){const F=c&&c.smsF;if(!F)return[];const D=smsDepOf(c),L=[],no=
   if(F.paid&&!D.paid&&(!num(D.amount)||num(D.amount)===F.amt))add('paid','입금 확인',F.paid,md(F.paid),F.paidS);
   if(F.acct&&!D.acct)add('acct','받은 계좌',F.acct,F.acct,F.acctS);
   if(F.cn&&!c.contactName)add('cn','폰 저장 이름',F.cn,F.cn);return L}
-function smsDepBox(c){if(!c||RO())return'';const P=smsPro(c);if(!P.length)return'';
-  return box('문자에서 찾은 내용',P.map(p=>`<div class="item"><label class="sw"><input type="checkbox" data-smsp="${p.k}" checked> <span>${p.l} <b>${esc(p.s)}</b></span></label>${p.q?`<details class="note"><summary>${esc(md(smsDay(p.q.d).d))} ${p.q.b?'은행 알림':p.q.o?'보낸 문자':'받은 문자'} 보기</summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(p.q.t)}</p></details>`:''}</div>`).join('')+`<div class="acts full"><button class="btn acc" data-act="smsput" data-id="${esc(c.id)}">체크한 내용 넣기</button><button class="btn" data-act="smsskip" data-id="${esc(c.id)}">안 넣기</button></div>`)}
-function smsPick(id,yes,b){const c=S.consults[id];if(!c)return;const P=smsPro(c),D=smsDepOf(c),s=c.siteId&&S.sites[c.siteId],F=c.smsF;F.no=F.no||{};let n=0;
-  P.forEach(p=>{const el=b.closest('.bx').querySelector(`[data-smsp="${p.k}"]`);if(!yes||!el||!el.checked){F.no[p.k]=p.v;return}n++;
+/* 화면에는 한 줄로 알리고, 내용은 팝업에서 보고 저장한다 */
+function smsDepBox(c){if(!c||RO())return'';const P=smsPro(c);return P.length?`<div class="item" style="margin-top:0"><b>문자에서 찾은 내용이 있어요</b><p class="note" style="margin:2px 0 0">${P.map(p=>p.l).join(', ')}</p><div class="acts"><button class="btn acc" data-act="smstalk" data-id="${esc(c.id)}">확인하고 저장</button></div></div>`:''}
+/* 번호 옆 버튼 */
+const smsBtn=d=>!RO()&&digits(d).length>=9&&(smsDirOn()||Object.values(S.consults).some(c=>c.smsF||c.talk&&c.talk.length))?`<button class="btn acc sm" style="flex:none" data-act="smstalk" data-ph="${esc(digits(d))}">문자 내용 저장</button>`:'';
+/* 상담 없이 만든 현장이면 고객 기록을 만들어 잇는다 */
+function smsWho(b){if(b.dataset.id)return S.consults[b.dataset.id];const d=b.dataset.ph;if(view==='site'&&cur){let c=consultOf(cur)||S.consults[d];if(!c){c=normC({id:d,phone:d,addr:cur.info.address||'',name:cur.info.customer||'',status:2,siteId:cur.id,entries:[]});S.consults[d]=c;save('consults',c)}if(!cur.consultId){cur.consultId=c.id;if(!c.siteId)c.siteId=cur.id;save('sites',cur)}return c}return S.consults[d]}
+const smsTopic=[['일정',/\d{1,2}\s*월\s*\d{1,2}\s*일|\d{1,2}\/\d{1,2}|[월화수목금토일]요일|오전|오후|\d{1,2}\s*시(?!공)|입주|이사|도배/],['금액·결제',/\d\s*만\s*원?|\d,\d{3}|\d원|계약금|예약금|잔금|견적|입금|계좌|할인/],['공사 내용',/조명|우물|간접|다운라이트|T5|실링팬|콘센트|스위치|센서|커튼|온도조절|몰딩|거실|안방|주방|화장실|현관|인치|철거|타공/i]];
+const smsBub=x=>`<div style="display:flex;justify-content:${x.o?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:82%;padding:9px 12px;border-radius:14px;background:${x.o?'#ffe9a8':'#efece4'};color:#1d1c1a;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text">${esc(x.t.slice(0,1500))}<div class="note" style="text-align:right">${smsDay(x.d).t}</div></div></div>`;
+const smsBubs=R=>R.map((x,i)=>{const g=smsDay(x.d).d;return(i&&smsDay(R[i-1].d).d===g?'':`<p class="note" style="text-align:center;margin:14px 0 6px">${esc(dt(g))}</p>`)+smsBub(x)}).join('');
+/* 고객 기록에 남기는 대화: 최근 200통, 합쳐서 6만 자까지 */
+function smsTrim(L){const R=[];let n=0;for(const x of L.slice(-200).reverse()){const t=x.t.slice(0,600);if((n+=t.length)>6e4)break;R.unshift({d:x.d,t,o:x.o?1:0})}return R}
+const smsFold=(title,sub,h)=>`<details class="fd"><summary><b>${title}</b><span>${sub}</span></summary><div class="fdb">${h}</div></details>`;
+let smsTk=null;
+async function smsTalkSheet(c){if(!c)return;let L=[],e='';await smsDirLoad();if(smsDir){if(!await smsAsk()){toast('허용을 눌러야 문자를 볼 수 있어요',4000);return}toast('문자를 찾는 중…',20000);try{L=await smsScan(c)}catch(x){e=String(x.message||x).slice(0,80)}}
+  c=S.consults[c.id];if(!c)return;const old=c.talk||[];if(!L.length)L=old.map(x=>({...x}));const P=smsPro(c),s=c.siteId&&S.sites[c.siteId],now=(s?s.info.address:c.addr)||'',ad=smsAdrOf(c);smsTk={id:c.id,L,ad:ad&&ad.a};
+  if(!L.length&&!P.length){toast(e?'문자를 읽지 못했어요. '+e:smsDir?'이 번호와 나눈 문자가 백업에 없어요. 백업 앱에서 [지금 백업]을 누른 뒤 다시 해 주세요':'문자는 폰의 업무 앱에서 볼 수 있어요',6000);return}
+  toast(L.length?`문자 ${L.length}통을 정리했어요`:'문자에서 찾은 내용이에요',2000);
+  const row=(k,l,v,on,q,sub)=>`<div class="item" style="margin:0 0 6px;padding:4px 12px 8px"><label class="sw"><input type="checkbox" data-smsp="${k}"${on?' checked':''}> <span>${l} <b>${esc(v)}</b></span></label>${sub?`<p class="note" style="margin:0">${sub}</p>`:''}${q?`<details class="note"><summary>${esc(md(smsDay(q.d).d))} ${q.b?'은행 알림':q.o?'보낸 문자':'받은 문자'} 보기</summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(q.t)}</p></details>`:''}</div>`;
+  const nw=smsTrim(L),fresh=nw.length&&JSON.stringify(nw)!==JSON.stringify(old),D=smsDepOf(c),have=[num(D.amount)?`계약금 ${won(num(D.amount))}원${D.paid?' 입금 완료':''}`:'',D.acct||'',now&&(!ad||ad.a===now)?now:''].filter(Boolean);
+  const T=smsTopic.map(([n,r])=>[n,L.filter(x=>r.test(x.t)&&!/https?:\/\//.test(x.t)).slice(-12)]).filter(x=>x[1].length);
+  sheet(`<h2>고객 문자 정리</h2><p class="note">${esc(fmtPh(c.phone))} · 맞는 것만 체크하고 저장을 누르세요.</p>${ad&&ad.a!==now?row('addr','주소',ad.a,!now,ad,now?'지금 적힌 주소: '+esc(now)+'<br>체크하면 이 주소로 바뀌어요.':''):''}${P.map(p=>row(p.k,p.l,p.s,true,p.q)).join('')}${fresh?row('talk','문자 대화',(old.length?'새로 온 것까지 ':'')+nw.length+'통',true,null,'고객 기록에 남겨서 PC에서도 볼 수 있어요.'):''}${have.length?`<p class="note">이미 저장된 내용: ${have.map(esc).join(' · ')}</p>`:''}${T.map(([n,R])=>smsFold(n+' 이야기',R.length+'통',smsBubs(R))).join('')}${L.length?smsFold('전체 대화',(L.length>200?'최근 200통':L.length+'통'),smsBubs(L.slice(-200))):''}<div class="acts full"><button class="btn acc" data-savebtn data-act="smsput" data-id="${esc(c.id)}">저장</button><button class="btn" data-act="close">닫기</button></div>${P.length?`<div class="acts full"><button class="btn" data-act="smsskip" data-id="${esc(c.id)}">찾은 내용 다시 안 보기</button></div>`:''}`)}
+function smsPick(id,yes,b){const c=S.consults[id];if(!c)return;const P=smsPro(c),D=smsDepOf(c),s=c.siteId&&S.sites[c.siteId],F=c.smsF||{},root=b.closest('.sheet'),on=k=>{const e=root.querySelector(`[data-smsp="${k}"]`);return yes&&e&&e.checked};let n=0;
+  P.forEach(p=>{if(!yes){F.no=F.no||{};F.no[p.k]=p.v;return}if(!on(p.k))return;n++;
     if(p.k==='amt')D.amount=String(p.v);else if(p.k==='acct')D.acct=p.v;else if(p.k==='paid'){D.paid=true;D.date=p.v}else c.contactName=p.v});
-  save('consults',c);if(s)save('sites',s);toast(n?'문자 내용을 넣었어요':yes?'체크한 내용이 없어요':'넣지 않았어요');route(false)}
+  if(smsTk&&smsTk.id===id){if(on('addr')&&smsTk.ad){const a=smsTk.ad;n++;if(s){if(!s.name||s.name===fmtPh(s.info.phone)||s.name===s.info.address)s.name=a;s.info.address=a}c.addr=a}if(on('talk')){n++;c.talk=smsTrim(smsTk.L)}}
+  if(yes&&!n){toast('체크한 내용이 없어요');return}save('consults',c);if(s)save('sites',s);smsTk=null;smsReHold();closeSheet();toast(yes?'문자 내용을 저장했어요':'다시 보여 드리지 않을게요');route(false)}
+const smsTalkBox=c=>c&&c.talk&&c.talk.length?`<section class="bx fdx">${fold('tk','고객 문자','저장한 '+c.talk.length+'통',smsBubs(c.talk))}</section>`:'';
 /* 상담에 적은 계약금을 새 현장으로 옮긴다 */
 function smsDepTo(c,s){const d=c&&c.dep;if(d&&(num(d.amount)||d.acct||d.paid)&&!num(s.pay.dep.amount))Object.assign(s.pay.dep,{amount:d.amount,date:d.date,paid:!!d.paid,acct:d.acct||''})}
-const smsTalkBtn=c=>smsDir&&!RO()?`<button class="btn ghost wide0" style="margin-top:8px" data-act="smstalk" data-id="${esc(c.id)}">고객과 나눈 문자 보기</button>`:'';
-async function smsTalkSheet(id){const c=S.consults[id];if(!c)return;if(!await smsAsk()){toast('허용을 눌러야 문자를 볼 수 있어요',4000);return}toast('문자를 찾는 중…',20000);let L;try{L=await smsScan(c)}catch(e){toast('문자를 읽지 못했어요. '+String(e.message||e).slice(0,80),5000);return}
-  soft();toast(L.length?`문자 ${L.length}통을 찾았어요`:'이 번호와 나눈 문자가 백업에 없어요',3000);if(!L.length)return;const R=L.slice(-80);
-  sheet(`<h2>고객과 나눈 문자</h2><p class="note">${L.length>80?`최근 80통이에요. `:''}폰에서 바로 읽은 것이라 앱에 저장되지 않아요.</p>${R.map((x,i)=>{const g=smsDay(x.d),p=i&&smsDay(R[i-1].d).d===g.d;return`${p?'':`<p class="note" style="text-align:center;margin:14px 0 6px">${esc(dt(g.d))}</p>`}<div style="display:flex;justify-content:${x.o?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:82%;padding:9px 12px;border-radius:14px;background:${x.o?'#ffe9a8':'#efece4'};color:#1d1c1a;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text">${esc(x.t.slice(0,1500))}<div class="note" style="text-align:right">${g.t}</div></div></div>`}).join('')}<div class="acts full"><button class="btn" data-act="close">닫기</button></div>`);const el=document.querySelector('.sheet');if(el)setTimeout(()=>{const k=el.querySelector('.acts:last-child');k&&k.scrollIntoView()},60)}
 
 /* ---------- 폰의 문자 백업 폴더 ----------
    폰에서는 백업 앱이 저장한 폴더를 한 번 고르면 드라이브를 거치지 않고 바로 읽는다(드라이브가 꽉 차도 된다) */
@@ -2087,7 +2151,7 @@ const smsCardHome=()=>!RO()&&smsDir&&smsDirSt==='ask'?`<div class="item"><b>새 
 
 /* ---------- 새 문자 파일 읽기 ---------- */
 /* 고객 대화까지 보도록 바뀐 뒤 한 번은 처음부터 다시 읽는다 */
-if(smsL.v!==2){smsL.v=2;smsL.seen={};smsKeep()}
+if(smsL.v!==3){smsL.v=3;smsL.seen={};smsKeep()}
 let smsBusy=null,smsLast=0,smsErr='';
 setTimeout(()=>smsDirLoad().then(()=>{if(smsDirSt==='ask'||smsDir&&view==='settings')soft();if(smsDirSt==='on'&&!smsL.last)smsSweep(true).then(()=>{if(view==='settings')soft()})}),3000);
 function smsSweep(force){force=force===true;if(smsBusy)return smsBusy;if(!mcp||RO()||mode!=='db'||!loaded.consults||!loaded.ledger||!loaded.invoices||!loaded.costs||!force&&Date.now()-smsLast<3e5)return Promise.resolve();smsLast=Date.now();return smsBusy=smsRun().catch(e=>{smsErr=String((e&&e.message)||e).slice(0,120)}).finally(()=>{smsBusy=null})}
@@ -2098,13 +2162,13 @@ async function smsRun(){
   const D=smsDir?[]:(await drvSearch(`title contains 'sms' and modifiedTime > '${from}' and trashed = false`,10)).filter(f=>/^sms.*\.xml$/i.test(f.title)).sort(byNew),F=P.concat(D);
   if(!F.length)return;
   const C=smsC();if(!C.from){C.from=today();saveCosts()}
-  let n=0;const got=[],seen={},talk=[],bank=[],who=new Set(Object.values(S.consults).flatMap(custNums));
+  let n=0;const got=[],seen={},talk=[],bank=[],wire=[],who=new Set(Object.values(S.consults).flatMap(custNums));
   for(const f of F){
     if(smsL.seen[key(f)]){if(smsL.seen[key(f)]===2)break;continue}
     if(f.size>45e6){smsErr='문자 파일이 너무 커요. 백업 앱에서 첨부 파일 및 미디어를 꺼 주세요';seen[key(f)]=1;continue}
     let xml;if(f.read)xml=await f.read();else{const b=findB64(await mcp.callTool('Google Drive','download_file_content',{fileId:f.id}));xml=b?await b64Blob(b,'text/xml').text():''}
     const min=Date.now()-180*864e5,have=new Set(smsL.adr.map(x=>x.n+x.d)),cards=[];
-    for(const x of smsRead(xml)){if(who.has(x.n)&&x.d>Date.now()-SMSY)talk.push(x);if(x.o)continue;if(smsBank(x))bank.push(x);if(x.d<min)continue;if(smsMob(x.n)){if(have.has(x.n+x.d))continue;const a=smsAdr(x.t);if(a){smsL.adr.push({n:x.n,d:x.d,a:a.a,p:a.p,t:x.t.slice(0,300)});have.add(x.n+x.d)}}else{const k=smsCard(x);if(k)cards.push(k)}}
+    for(const x of smsRead(xml)){if(who.has(x.n)&&x.d>Date.now()-SMSY)talk.push(x);if(x.o)continue;const bx=smsBankX(x);if(bx){bank.push(x);wire.push(bx);continue}if(x.d<min)continue;if(smsMob(x.n)){if(have.has(x.n+x.d))continue;const a=smsAdr(x.t);if(a){smsL.adr.push({n:x.n,d:x.d,a:a.a,p:a.p,t:x.t.slice(0,300)});have.add(x.n+x.d)}}else{const k=smsCard(x);if(k)cards.push(k)}}
     got.push(...cards);
     /* 전체 백업 파일에는 그 전 문자가 다 들어 있어 더 옛 파일은 볼 필요가 없다 */
     const full=/<smses\b[^>]*\stype="full"/.test(xml.slice(0,2000));seen[key(f)]=full?2:1;if(full)break}
@@ -2114,23 +2178,28 @@ async function smsRun(){
   smsL.last=F[0].modifiedTime;smsL.heavy=D.filter(f=>f.size>2e6&&f.modifiedTime>new Date(Date.now()-3*864e5).toISOString()).length>6;const live=new Set(F.map(key));for(const k in smsL.seen)if(!live.has(k))delete smsL.seen[k];
   got.sort((a,b)=>a.at-b.at).forEach(k=>n+=smsPut(k));smsKeep();
   let ad=0;Object.values(S.consults).forEach(c=>{if(smsFill(c))ad++});if(talk.length)smsMineAll(talk,bank);
-  if(n||ad){soft();toast(['문자에서',n?`카드 내역 ${n}건`:'',ad?`고객 주소 ${ad}건`:''].filter(Boolean).join(', ')+'을 반영했어요',4000)}}
+  /* 카드 문자를 먼저 넣은 뒤에 봐야 같은 돈을 두 번 넣지 않는다 */
+  let m=0;wire.sort((a,b)=>a.at-b.at).forEach(k=>m+=smsBankPut(k,wire));if(Object.values(smsC().hold).some(k=>k.io>0&&!k.sg))smsReHold();if(m&&!n&&!ad)soft();
+  if(n||ad||m){soft();toast(['문자에서',n?`카드 내역 ${n}건`:'',m?`입출금 ${m}건`:'',ad?`고객 주소 ${ad}건`:''].filter(Boolean).join(', ')+'을 반영했어요',4000)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)smsSweep()});
 setInterval(()=>{if(!document.hidden)smsSweep()},6e4);
 
 /* ---------- 화면 ---------- */
-function smsHoldBox(){const L=Object.values(smsC().hold).sort((a,b)=>b.at-a.at);if(!L.length||RO())return'';return`<section class="bx"><div class="bh"><h2>확인할 카드 문자 ${L.length}건</h2></div>${L.map(k=>`<div class="item"><div class="hd"><b>${esc(k.shop||k.card)} ${k.amt?won(num(k.amt))+'원':esc(k.fx)}${k.no?' 취소':''}</b><span class="note">${esc(md(k.d))} · ${esc(k.card)}</span></div><p class="note">${esc(k.why)}</p><div class="acts" style="margin-top:0">${k.no?'':`<button class="btn sm acc" data-act="smsok" data-id="${esc(k.id)}">지출로 넣기</button>`}<button class="btn sm" data-act="smsno" data-id="${esc(k.id)}">${k.no?'확인':'빼기'}</button></div></div>`).join('')}</section>`}
+const smsInBtn=k=>{const o=k.sg&&smsOwed().find(o=>smsOKey(o)===k.sg&&!o.p.paid);return`${o?`<button class="btn sm acc" data-act="smspay" data-id="${esc(k.id)}" data-to="${esc(k.sg)}">${esc(o.t)} ${o.l}으로 넣기</button>`:''}<button class="btn sm${o?'':' acc'}" data-act="smswho" data-id="${esc(k.id)}">고객 고르기</button><button class="btn sm" data-act="smsok" data-id="${esc(k.id)}">기타 수입으로</button>`};
+function smsHoldBox(){const L=Object.values(smsC().hold).sort((a,b)=>b.at-a.at);if(!L.length||RO())return'';return`<section class="bx"><div class="bh"><h2>확인할 입출금 문자 ${L.length}건</h2></div>${L.map(k=>`<div class="item"><div class="hd"><b>${k.io?(k.io>0?'입금 · ':'출금 · '):''}${esc(k.shop||k.card)} ${k.amt?won(num(k.amt))+'원':esc(k.fx)}${k.no?' 취소':''}</b><span class="note">${esc(md(k.d))} · ${esc(k.card)}</span></div><p class="note">${esc(k.why)}</p><div class="acts" style="margin-top:0">${k.no?'':k.io>0?smsInBtn(k):`<button class="btn sm acc" data-act="smsok" data-id="${esc(k.id)}">지출로 넣기</button>`}<button class="btn sm" data-act="smsno" data-id="${esc(k.id)}">${k.no?'확인':'빼기'}</button></div></div>`).join('')}</section>`}
 function smsBox(){if(RO())return'';const C=smsC(),by={};smsAll().forEach(x=>by[x.card]=(by[x.card]||0)+1);[...Object.keys(C.off),...Object.values(C.hold).map(x=>x.card)].forEach(k=>by[k]=by[k]||0);const L=Object.keys(by).sort(),l=smsL.last&&smsDay(smsL.last);
-  return`<h2 style="margin-top:22px" id="smsset">문자 자동 등록</h2>${l?`<p class="note">폰 문자가 연결됐어요. 마지막으로 넘어온 때는 ${esc(md(l.d))} ${l.t}예요. 카드 문자는 운영관리 지출로, 고객이 문자로 보낸 주소는 빈 주소 칸에 들어가요.</p>`:`<p class="note">${smsAble()?'SMS Backup &amp; Restore 앱이 문자를 저장한 폰 폴더를 한 번만 골라 주세요. 드라이브는 쓰지 않아요.':'폰에 설치한 업무 앱에서 문자 폴더를 고르면 시작돼요. 들어온 내역은 여기서도 보여요.'}</p>`}${smsDir?`<p class="note">폰의 '${esc(smsDir.name)}' 폴더에서 바로 읽고 있어요.</p>`:''}${smsErr?`<p class="note" style="color:var(--red)">${esc(smsErr)}</p>`:''}${smsL.heavy?'<p class="note" style="color:var(--red)">큰 백업 파일이 자주 쌓여 드라이브가 금방 찰 수 있어요. 백업 앱의 백업 유형을 증분 백업으로 바꿔 주세요.</p>':''}
-${C.from?`<label class="f"><span>이 날짜부터 온 카드 문자를 넣기</span><input type="date" id="smsfrom" value="${esc(C.from)}"></label>`:''}${L.map(k=>`<label class="sw"><input type="checkbox" data-smscard="${esc(k)}"${C.off[k]?'':' checked'}> ${esc(k)} <span class="note">${by[k]}건</span></label>${C.off[k]&&by[k]?`<button class="btn sm" data-act="smsoff" data-card="${esc(k)}">이미 들어온 ${by[k]}건도 휴지통으로</button>`:''}`).join('')}${L.length?'<p class="note">개인 카드는 체크를 풀면 앞으로 지출에 안 들어가요.</p>':''}<div class="acts">${smsAble()?`<button class="btn${smsDir?'':' acc'}" data-act="smsdir">${smsDir?'폴더 다시 고르기':'문자 폴더 고르기'}</button>`:''}<button class="btn" data-act="smsgo">문자 지금 확인</button></div>`}
+  return`<h2 style="margin-top:22px" id="smsset">문자 자동 등록</h2>${l?`<p class="note">폰 문자가 연결됐어요. 마지막으로 넘어온 때는 ${esc(md(l.d))} ${l.t}예요. 카드·출금 문자는 운영관리 지출로, 고객 입금은 그 현장의 결제 칸으로, 고객이 문자로 보낸 주소는 빈 주소 칸에 들어가요.</p>`:`<p class="note">${smsAble()?'SMS Backup &amp; Restore 앱이 문자를 저장한 폰 폴더를 한 번만 골라 주세요. 드라이브는 쓰지 않아요.':'폰에 설치한 업무 앱에서 문자 폴더를 고르면 시작돼요. 들어온 내역은 여기서도 보여요.'}</p>`}${smsDir?`<p class="note">폰의 '${esc(smsDir.name)}' 폴더에서 바로 읽고 있어요.</p>`:''}${smsErr?`<p class="note" style="color:var(--red)">${esc(smsErr)}</p>`:''}${smsL.heavy?'<p class="note" style="color:var(--red)">큰 백업 파일이 자주 쌓여 드라이브가 금방 찰 수 있어요. 백업 앱의 백업 유형을 증분 백업으로 바꿔 주세요.</p>':''}
+${C.from?`<label class="f"><span>이 날짜부터 온 카드·입출금 문자를 넣기</span><input type="date" id="smsfrom" value="${esc(C.from)}"></label>`:''}${L.map(k=>`<label class="sw"><input type="checkbox" data-smscard="${esc(k)}"${C.off[k]?'':' checked'}> ${esc(k)} <span class="note">${by[k]}건</span></label>${C.off[k]&&by[k]?`<button class="btn sm" data-act="smsoff" data-card="${esc(k)}">이미 들어온 ${by[k]}건도 휴지통으로</button>`:''}`).join('')}${L.length?'<p class="note">개인 카드나 개인 통장은 체크를 풀면 앞으로 안 들어가요.</p>':''}<div class="acts">${smsAble()?`<button class="btn${smsDir?'':' acc'}" data-act="smsdir">${smsDir?'폴더 다시 고르기':'문자 폴더 고르기'}</button>`:''}<button class="btn" data-act="smsgo">문자 지금 확인</button></div>`}
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.smscard!=null){const C=smsC(),k=el.dataset.smscard;if(el.checked)delete C.off[k];else C.off[k]=1;saveCosts();rSettings()}else if(el.id==='smsfrom'&&el.value){smsC().from=el.value;saveCosts();smsL.seen={};smsKeep();toast('그 날짜부터 다시 확인할게요');smsSweep(true).then(soft)}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act^="sms"]');if(!b)return;const a=b.dataset.act,k=b.dataset.id&&smsC().hold[b.dataset.id];
   /* 고르는 화면이 떠 있는 동안 폰이 크롬을 끄지 않게, 무거운 앱 화면을 닫고 가벼운 화면에서 고른다 */
   if(a==='smsdir'){location.replace('folder.html');return}
   if(a==='smsgo'){if(smsDir&&!await smsAsk()){toast('허용을 눌러야 문자를 가져올 수 있어요',4000);return}b.disabled=true;toast('문자를 확인하는 중…',30000);const was=smsL.last;await smsSweep(true);if(view==='settings')rSettings();else if(view==='home')route(false);if(smsErr)toast('문자를 읽지 못했어요. '+smsErr,5000);else if(!smsL.last)toast(smsDir?'이 폴더에 문자 백업 파일이 없어요. 백업 앱에서 [지금 백업]을 누르거나 폴더를 다시 골라 주세요':'문자 백업을 아직 못 찾았어요. 폰에서 문자 폴더를 골라 주세요',6000);else if(was===smsL.last)toast('새로 넘어온 문자가 없어요',3000);else toast('문자를 확인했어요',2500)}
   else if(a==='smsput'||a==='smsskip')smsPick(b.dataset.id,a==='smsput',b);
-  else if(a==='smstalk')smsTalkSheet(b.dataset.id);
-  else if(a==='smsok'&&k){if(!k.amt){ledSheet(smsObj(k));toast('원화 금액을 넣고 저장해 주세요',4000);return}delete smsC().hold[k.id];saveCosts();smsLed(k);toast('지출로 넣었어요');rOps()}
+  else if(a==='smstalk')smsTalkSheet(smsWho(b));
+  else if(a==='smswho'&&k)smsPaySheet(k);
+  else if(a==='smspay'&&k){const o=smsOwed().find(o=>smsOKey(o)===b.dataset.to);if(!o)return;smsPaidTo(o,k);closeSheet();toast(`${o.t} ${o.l} 입금 완료로 적었어요`,3500);route(false)}
+  else if(a==='smsok'&&k){if(!k.amt){ledSheet(smsObj(k));toast('원화 금액을 넣고 저장해 주세요',4000);return}delete smsC().hold[k.id];saveCosts();smsLed(k);toast(k.io>0?'수입으로 넣었어요':'지출로 넣었어요');rOps()}
   else if(a==='smsno'&&k){smsDone(k.id);rOps()}
   else if(a==='smsoff'){const L=smsAll().filter(x=>x.card===b.dataset.card);L.forEach(smsTrash);rSettings();toast(L.length+'건을 휴지통으로 옮겼어요')}});
 /* ---------- 라우팅·이벤트 ---------- */
