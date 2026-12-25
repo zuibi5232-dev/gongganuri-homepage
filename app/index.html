@@ -572,7 +572,7 @@ const RO=()=>role!=='owner',TEAM=()=>role==='team',TABS_ON=()=>TEAM()?TABS.filte
 let curX=null;let tpl=[];let costs=clone(COST0);
 let db=null,assets=null,sample=null,mcp=null,mode='loading',view='home',cur=null,curC=null,imgOK=false;
 let sendCh='sms',sendSel=[],sendTo=null,sendCat='';
-let mainStage=-1,cq='',calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay=today();
+let goDay='',mainStage=-1,cq='',calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay=today();
 let cKind='전화',cEid='',lastCid='',homeY=0,homeM=0;let tab='consult';try{tab=localStorage.getItem('gnapp-tab2')||'consult'}catch(e){}
 let opsMode='m',opsY=new Date().getFullYear(),opsM=new Date().getMonth(),opsSel=today(),finSel=today();
 const pending=new Set(),timers={},chains={};
@@ -621,20 +621,20 @@ const tlabel=t=>t?' '+t:'';
 /* 현장 일정. w:1 은 시공과 관련된 일정(홈의 준비 달력에 보인다) */
 function siteEv(s){
   const e=[],n=s.name||'현장',h='#site-'+s.id,a=s.sched.start,b=s.sched.end||a,th=thOf(s),only=thOnly(th);
-  if(a&&b>=a){let d=a,i=0;while(d<=b&&i<60){e.push({d,w:1,b:1,s,t:only?'온도조절기 시공':'시공',time:s.sched.time,l:(only?'온도조절기 ':a===b?'시공 ':d===a?'시공시작 ':d===b?'시공끝 ':'시공 ')+n,k:only?'k-t':'k-w',href:h});d=nextDay(d);i++}}
-  if(thHas(th)&&!only&&thDay(s,th))e.push({d:thDay(s,th),w:1,s,t:'온도조절기',time:th.time,l:'온도조절기 '+n,k:'k-t',href:h,sub:thGroup(th).map(([p,L])=>(p?p+' ':'')+L.join('·')).join(', ')});
-  s.closes.forEach((c,j)=>c.date&&e.push({d:c.date,w:1,s,t:`${j+2}차시공`,time:c.time,l:`${j+2}차시공${tlabel(c.time)} ${n}`,k:'k-y',href:h,sub:c.memo}));
-  if(!a&&s.sched.planDate&&pd(s.sched.planDate))e.push({d:s.sched.planDate,w:1,s,t:'시공 희망',l:'시공 희망 '+n,k:'k-y',href:h});
-  PAYS.forEach(([k,l])=>{const p=s.pay[k];p.date&&!p.paid&&e.push({d:p.date,l:l.replace(' ','')+' '+n,k:'k-p',href:h})});
-  s.partners.forEach(p=>p.date&&e.push({d:p.date,w:1,s,t:p.kind||'협력업체',time:p.time,l:(p.kind||'협력')+' '+n,k:'k-pt',href:h,sub:[p.vendor,p.range].filter(Boolean).join(' · ')}));
-  s.after.forEach(x=>x.date&&!x.done&&x.kind!=='전화'&&e.push({d:x.date,l:`${x.kind}상담${tlabel(x.time)} ${n}`,k:'k-c',href:h,sub:x.memo}));
-  s.as.forEach(x=>x.date&&!x.done&&e.push({d:x.date,l:'A/S '+n,k:'k-as',href:h,sub:x.t}));
-  return e}
+  if(a&&b>=a){let d=a,i=0;while(d<=b&&i<60){e.push({d,w:1,b:1,ed:['build'],s,t:only?'온도조절기 시공':'시공',time:s.sched.time,l:(only?'온도조절기 ':a===b?'시공 ':d===a?'시공시작 ':d===b?'시공끝 ':'시공 ')+n,k:only?'k-t':'k-w',href:h});d=nextDay(d);i++}}
+  if(thHas(th)&&!only&&thDay(s,th))e.push({d:thDay(s,th),w:1,ed:['thermo'],s,t:'온도조절기',time:th.time,l:'온도조절기 '+n,k:'k-t',href:h,sub:thGroup(th).map(([p,L])=>(p?p+' ':'')+L.join('·')).join(', ')});
+  s.closes.forEach((c,j)=>c.date&&e.push({d:c.date,w:1,ed:['close',c.id],s,t:`${j+2}차시공`,time:c.time,l:`${j+2}차시공${tlabel(c.time)} ${n}`,k:'k-y',href:h,sub:c.memo}));
+  if(!a&&s.sched.planDate&&pd(s.sched.planDate))e.push({d:s.sched.planDate,w:1,ed:['plan'],s,t:'시공 희망',l:'시공 희망 '+n,k:'k-y',href:h});
+  PAYS.forEach(([k,l])=>{const p=s.pay[k];p.date&&!p.paid&&e.push({d:p.date,ed:['pay',k],l:l.replace(' ','')+' '+n,k:'k-p',href:h})});
+  s.partners.forEach(p=>p.date&&e.push({d:p.date,w:1,ed:['pt',p.id],s,t:p.kind||'협력업체',time:p.time,l:(p.kind||'협력')+' '+n,k:'k-pt',href:h,sub:[p.vendor,p.range].filter(Boolean).join(' · ')}));
+  s.after.forEach(x=>x.date&&!x.done&&x.kind!=='전화'&&e.push({d:x.date,ed:['after',x.id],time:x.time,l:`${x.kind}상담${tlabel(x.time)} ${n}`,k:'k-c',href:h,sub:x.memo}));
+  s.as.forEach(x=>x.date&&!x.done&&e.push({d:x.date,ed:['as',x.id],l:'A/S '+n,k:'k-as',href:h,sub:x.t}));
+  e.forEach(x=>x.o='sites/'+s.id);return e}
 function evts(){
   const e=Object.values(S.sites).flatMap(siteEv),t0=today(-60);
   Object.values(S.consults).forEach(c=>{const h='#c-'+c.id;
-    c.entries.forEach(x=>x.date>=t0&&x.kind!=='전화'&&e.push({d:x.date,time:x.time,l:x.kind+'상담'+tlabel(x.time)+' '+who(c),k:'k-c',href:h}));
-    if(c.status<2&&c.planDate)e.push({d:c.planDate,l:'시공희망 '+who(c),k:'k-y',href:h})});
+    c.entries.forEach(x=>x.date>=t0&&x.kind!=='전화'&&e.push({d:x.date,o:'consults/'+c.id,ed:['entry',x.id],time:x.time,l:x.kind+'상담'+tlabel(x.time)+' '+who(c),k:'k-c',href:h}));
+    if(c.status<2&&c.planDate)e.push({d:c.planDate,o:'consults/'+c.id,ed:['cplan'],l:'시공희망 '+who(c),k:'k-y',href:h})});
   e.push(...todoEv(),...gmeEv());
   return e.sort((a,b)=>(a.d+(a.time||''))<(b.d+(b.time||''))?-1:1)}
 
@@ -753,7 +753,7 @@ function monthCells(y,m){const first=new Date(y,m,1),start=new Date(y,m,1-first.
 function rSched(){const ev=evts(),by={};ev.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));const t0=today();const cells=monthCells(calY,calM);gmeLoad(ymd(cells[0]),ymd(cells[cells.length-1]));const dayEv=by[selDay]||[];
 const cal=`<div class="mh"><button class="btn sm" data-act="mon" data-i="-1" aria-label="이전 달">‹</button><b>${calY}년 ${calM+1}월</b><button class="btn sm" data-act="mon" data-i="1" aria-label="다음 달">›</button></div><div class="mcal">${WEEK.map(w=>`<div class="wd">${w}</div>`).join('')}${cells.map(d=>{const k=ymd(d),e=by[k]||[];return`<button data-act="day" data-d="${k}" class="${d.getMonth()!==calM?'out ':''}${k===t0?'td ':''}${k===selDay?'sel':''}"><b>${d.getDate()}</b>${e.slice(0,3).map(x=>`<span class="ec ${x.k}">${esc(x.l)}</span>`).join('')}${e.length>3?`<span class="ec more">+${e.length-3}</span>`:''}</button>`}).join('')}</div>`;
 const lg=`<div class="lg">${(TEAM()?[['w','시공'],['t','온도조절기'],['y','2차시공'],['as','A/S']]:[['c','상담'],['w','시공'],['t','온도조절기'],['p','입금'],['pt','협력'],['as','A/S'],['y','2차·희망일'],['me','개인']]).map(([k,n])=>`<span><i class="ec k-${k}">${n}</i></span>`).join('')}</div>`;
-$app.innerHTML=`<div class="top">${topRow('스케줄',TEAM()?'시공·2차시공·A/S':'상담·시공·결제·협력업체·A/S·개인',RO()?'':'<button class="btn acc" data-act="tnew">+ 개인 일정</button>')}</div><div class="sec sgrid"><div>${cal}${lg}</div><div><h2 style="margin-top:14px">${esc(dlabel(selDay))}</h2>${dayEv.length?dayEv.map(x=>`<a class="ev" href="${x.href}"${x.act?` data-act="${x.act}" data-id="${esc(x.id)}"`:''}><div class="d"><span class="ec ${x.k}" style="font-size:12px">${esc(x.l.split(' ')[0])}</span></div><div><div class="l">${esc(x.l.split(' ').slice(1).join(' '))}</div>${x.sub?`<div class="s">${esc(x.sub)}</div>`:''}</div></a>`).join(''):'<p class="note">일정이 없어요.</p>'}
+$app.innerHTML=`<div class="top">${topRow('스케줄',TEAM()?'시공·2차시공·A/S':'상담·시공·결제·협력업체·A/S·개인',RO()?'':'<button class="btn acc" data-act="tnew">+ 개인 일정</button>')}</div><div class="sec sgrid"><div>${cal}${lg}</div><div><h2 style="margin-top:14px">${esc(dlabel(selDay))}</h2>${dayEv.length?dayEv.map(evRow).join(''):'<p class="note">일정이 없어요.</p>'}
 ${RO()?'':`<h2 style="margin-top:22px">구글캘린더</h2><label class="sw"><input type="checkbox" id="gauto"${gOn?' checked':''}> 현장 일정이 바뀌면 자동으로 반영</label><div class="acts"><button class="btn ink" data-act="gall">모든 현장 지금 반영</button></div><p class="note">상담(쇼룸·현장), 시공, 온도조절기, 2차시공, 받을 돈, 협력업체, A/S, 개인 일정이 올라가요. 앱에서 지우면 캘린더에서도 지워져요.</p>`}</div></div>`}
 
 /* ---------- 운영관리 ---------- */
@@ -1257,7 +1257,7 @@ async function shareText(t){try{if(navigator.share){await navigator.share({text:
 /* 진짜 잠금은 서버 규칙(firestore.rules)이 한다. 여기서는 화면만 맞춘다 */
 const ROLES={team:'팀원',viewer:'부관리자'};
 /* 보기 전용에서 눌러도 되는 버튼. 나머지는 감춘다 */
-const LOOK=new Set(['mst','hmon','hday','mon','day','close','cpy','fsub','msub','csub','psub','xsub','isub','gopost','tab','dview','dplay','omode','omv','oday','omon','mtab','mper','callv','esel','ckind','tview','meout']);
+const LOOK=new Set(['mst','hmon','hday','mon','day','close','cpy','fsub','msub','csub','psub','xsub','isub','gopost','tab','dview','dplay','omode','omv','oday','omon','mtab','mper','callv','esel','ckind','tview','meout','evo','evday']);
 function lookOnly(){
   if(!RO())return;
   document.querySelectorAll('[data-act]').forEach(b=>{if(!LOOK.has(b.dataset.act)&&b.dataset.act!=='ledit')b.hidden=true});
@@ -1313,14 +1313,16 @@ const spanD=(a,b)=>{const L=[];let d=a;while(d&&L.length<60){L.push(d);if(!b||d>
 const todoEv=()=>Object.values(S.todos).filter(t=>pd(t.date)).flatMap(t=>spanD(t.date,t.end).map(d=>({d,time:t.time,l:`개인${tlabel(t.time)} ${t.done?'✓ ':''}${t.title}`,k:'k-me',href:'#sched',sub:t.memo,act:'tview',id:t.id})));
 function todoSheet(x){
   const isNew=!S.todos[x.id];
-  if(RO()||x.g){sheet(`<h2>${esc(x.title||'개인 일정')}</h2><dl class="kv"><dt>날짜</dt><dd>${esc(dt(x.date,x.time)+(x.end&&x.end>x.date?' ~ '+dt(x.end):''))}</dd>${x.addr?`<dt>장소</dt><dd>${esc(x.addr)}</dd>`:''}</dl>${x.memo?`<div class="ai pre">${esc(x.memo)}</div>`:''}${x.g&&!RO()?'<p class="note">구글 캘린더에서 넣은 일정이에요. 고치기와 지우기는 구글 캘린더에서 해 주세요.</p>':''}<div class="acts full"><button class="btn" data-act="close">닫기</button></div>`);return}
+  if(RO()||x.g){sheet(`<h2>${esc(x.title||'개인 일정')}</h2><dl class="kv"><dt>날짜</dt><dd>${esc(dt(x.date,x.time)+(x.end&&x.end>x.date?' ~ '+dt(x.end):''))}</dd>${x.addr?`<dt>장소</dt><dd>${esc(x.addr)}</dd>`:''}</dl>${x.memo?`<div class="ai pre">${esc(x.memo)}</div>`:''}${x.g&&!RO()?'<p class="note">구글 캘린더에서 넣은 일정이에요. 고치기와 지우기는 구글 캘린더에서 해 주세요.</p>':''}<div class="acts full">${x.g&&!RO()?`<a class="btn acc" href="https://calendar.google.com/calendar/r/day/${x.date.split('-').map(Number).join('/')}" target="_blank" rel="noopener">구글 캘린더에서 고치기</a>`:''}<button class="btn" data-act="close">닫기</button></div>`);return}
   sheet(`<h2>${isNew?'개인 일정 등록':'개인 일정'}</h2><div class="grid two2"><label class="f w"><span>할 일</span><input id="tdt" value="${esc(x.title)}" placeholder="예: 세무서 방문" autocomplete="off"></label><label class="f"><span>날짜</span><input id="tdd" type="date" value="${esc(x.date)}"></label><label class="f"><span>시간 (없으면 하루 종일)</span><input id="tdh" type="time" value="${esc(x.time)}"></label><label class="f w"><span>끝나는 날 (하루면 비움)</span><input id="tde" type="date" value="${esc(x.end)}"></label><label class="f w"><span>메모</span><textarea id="tdm" class="ag">${esc(x.memo)}</textarea></label></div>${isNew?'':`<label class="sw"><input type="checkbox" id="tdx"${x.done?' checked':''}> 마쳤어요</label>`}<p class="note">구글 캘린더 '${esc(CALN[calFor('me')]||'')}'에도 들어가요. 팀원에게는 안 보여요.</p><div class="acts full"><button class="btn acc" data-act="tdsave" data-id="${esc(x.id)}">저장</button>${isNew?'':`<button class="btn del" data-act="tddel" data-id="${esc(x.id)}">삭제</button>`}<button class="btn" data-act="close">취소</button></div>`)}
 /* 구글의 '민교 개인일정'에 직접 넣은 일정도 스케줄에 같이 보여준다. 읽기만 한다 */
 let gme={};try{gme=JSON.parse(localStorage.getItem('gnapp-gme')||'{}')}catch(e){}const gmeAt={};
 function gmeLoad(from,to){
   const k=from.slice(0,8)+to;if(!mcp||role!=='owner'||Date.now()-(gmeAt[k]||0)<3e5)return;gmeAt[k]=Date.now();
-  mcp.callTool('Google Calendar','list_events',{from,to}).then(r=>{const L=r.payload&&r.payload.list;if(!Array.isArray(L))return;const old=JSON.stringify(gme);for(const i in gme)if(gme[i].date<=to&&(gme[i].end||gme[i].date)>=from||gme[i].date<today(-120))delete gme[i];L.forEach(x=>gme[x.id]={...x,g:1});if(JSON.stringify(gme)!==old){try{localStorage.setItem('gnapp-gme',JSON.stringify(gme))}catch(e){}if(view==='sched')soft()}}).catch(()=>{gmeAt[k]=0})}
-const gmeEv=()=>role!=='owner'?[]:Object.values(gme).filter(t=>pd(t.date)).flatMap(t=>spanD(t.date,t.end).map(d=>({d,time:t.time,l:`개인${tlabel(t.time)} ${t.title}`,k:'k-me',href:'#sched',sub:t.addr||t.memo,act:'tview',id:t.id})));
+  mcp.callTool('Google Calendar','list_events',{from,to,all:1}).then(r=>{const L=r.payload&&r.payload.list;if(!Array.isArray(L))return;const old=JSON.stringify(gme);for(const i in gme)if(gme[i].date<=to&&(gme[i].end||gme[i].date)>=from||gme[i].date<today(-120))delete gme[i];L.forEach(x=>gme[(x.c||'mine')+x.id]={...x,id:(x.c||'mine')+x.id,g:1});if(JSON.stringify(gme)!==old){try{localStorage.setItem('gnapp-gme',JSON.stringify(gme))}catch(e){}if(view==='sched')soft()}}).catch(()=>{gmeAt[k]=0})}
+/* 캘린더마다 이름표와 색 */
+const GK={main:['시공','k-w'],second:['2차','k-y'],wall:['도배','k-pt'],out:['협력','k-pt'],as:['A/S','k-as'],meet:['견적','k-c'],office:['상담','k-c'],check:['사전점검','k-c'],team:['온도조절기','k-t'],mine:['개인','k-me']};
+const gmeEv=()=>role!=='owner'?[]:Object.values(gme).filter(t=>pd(t.date)).flatMap(t=>{const[n,k]=GK[t.c]||GK.mine;return spanD(t.date,t.end).map(d=>({d,time:t.time,l:`${n}${tlabel(t.time)} ${t.title}`,k,href:'#sched',sub:t.addr||t.memo,act:'tview',id:t.id}))});
 
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,V=x=>document.getElementById(x).value.trim();
@@ -1330,12 +1332,12 @@ document.addEventListener('click',async e=>{
     const x=S.todos[id]||{...todo0(),id},t=V('tdt'),d=V('tdd'),en=V('tde');
     if(!t){toast('할 일을 적어 주세요');return}if(!pd(d)){toast('날짜를 골라 주세요');return}if(en&&en<d){toast('끝나는 날이 시작보다 빨라요');return}
     Object.assign(x,{title:t,date:d,end:en>d?en:'',time:en>d?'':V('tdh'),memo:V('tdm'),done:!!(document.getElementById('tdx')||{}).checked});
-    S.todos[x.id]=x;save('todos',x);closeSheet();selDay=d;const n=pd(d);calY=n.getFullYear();calM=n.getMonth();if(view==='sched')rSched();toast('저장했어요')}
+    S.todos[x.id]=x;save('todos',x);closeSheet();selDay=d;const n=pd(d);calY=n.getFullYear();calM=n.getMonth();if(view==='sched')dayBack();toast('저장했어요')}
   else if(a==='tddel'){
     if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더 누르면 삭제';return}
     const x=S.todos[id];closeSheet();if(!x)return;
     if(mcp)Object.values(x.gcal||{}).forEach(g=>g&&g.id&&mcp.callTool('Google Calendar','delete_event',{eventId:g.id,cal:g.cal,notificationLevel:'NONE'}).catch(()=>{}));
-    trashPut({type:'doc',kind:'todos',doc:{...clone(x),gcal:{}},label:'개인 일정 '+md(x.date)+' '+x.title});remove('todos',id);rSched();toast('삭제했어요')}
+    trashPut({type:'doc',kind:'todos',doc:{...clone(x),gcal:{}},label:'개인 일정 '+md(x.date)+' '+x.title});remove('todos',id);if(view==='sched')dayBack();toast('삭제했어요')}
   else if(a==='shrole'){const n=V('shn'),m=V('she');shR=b.dataset.k2;rShare();document.getElementById('shn').value=n;document.getElementById('she').value=m}
   else if(a==='shadd'){
     const m=V('she').toLowerCase(),n=V('shn');
@@ -1470,6 +1472,51 @@ document.addEventListener('click',e=>{
   thSaved(o,false);rePanel();
   if(a==='throom'&&!v)[...document.querySelectorAll('[data-k^="thermo.rooms."]')].pop()?.focus();
   if(a==='qadd')[...document.querySelectorAll('[data-k^="quote.items."][data-k$=".name"]')].pop()?.focus()});
+/* ---------- 스케줄: 그날 일정 창과 일정 하나 확인·수정 ---------- */
+const wide=()=>window.innerWidth>=1000;
+const evRow=x=>`<a class="ev" href="${x.act?'#sched':x.href}" ${x.act?`data-act="${x.act}" data-id="${esc(x.id)}"`:`data-act="evo" data-o="${esc(x.o)}" data-w="${esc(x.ed[0])}" data-id="${esc(x.ed[1]||'')}"`}><div class="d"><span class="ec ${x.k}" style="font-size:12px">${esc(x.l.split(' ')[0])}</span></div><div><div class="l">${esc(x.l.split(' ').slice(1).join(' '))}</div>${x.sub?`<div class="s">${esc(x.sub)}</div>`:''}</div></a>`;
+function dayHTML(d){const L=evts().filter(e=>e.d===d);
+  return`<h2>${esc(dlabel(d))}</h2>${L.length?L.map(evRow).join(''):`<p class="note">${mode==='db'&&!loaded.sites?'일정을 불러오는 중이에요.':'이날은 일정이 없어요.'}</p>`}<div class="acts full">${RO()?'':'<button class="btn" data-act="tnew">+ 개인 일정</button>'}<button class="btn ink" data-act="close">닫기</button></div>`}
+function dayOpen(){sheet(dayHTML(selDay)).dataset.day=selDay}
+/* 열려 있는 그날 창은 자료가 새로 오면 같이 바뀐다 */
+function dayLive(){const q=document.querySelector('.sheet');if(!q||!q.dataset.day||view!=='sched')return false;q.firstElementChild.innerHTML=dayHTML(q.dataset.day);const y=window.scrollY;rSched();window.scrollTo(0,y);return true}
+/* 고치거나 지운 뒤에는 그날 목록으로 돌아간다. PC는 목록이 달력 옆에 늘 보인다 */
+function dayBack(){rSched();if(wide())closeSheet();else dayOpen()}
+/* 위젯 등에서 #sched-2027-01-03 으로 들어오면 그날을 펼친다. 로그인과 자료를 기다렸다가 한 번만 연다 */
+function openGoDay(){if(!goDay||view!=='sched'||mode==='loading'||DW)return;goDay='';history.replaceState(history.state,'','#sched');dayOpen()}
+
+/* 일정 종류마다 고칠 칸: [이름, 자리, 종류, 넓게]. 자리는 자료 o 안의 경로 */
+function evDef(o,kind,w,id){
+  const at=(l)=>{const a=getP(o,l)||[],i=a.findIndex(x=>x.id===id);return i<0?null:l+'.'+i};
+  if(w==='build')return{t:thOnly(thOf(o))?'온도조절기 시공':'시공',tab:'book',F:[['시작일','sched.start','date'],['시작 시간','sched.time','time'],['종료일 (하루면 비움)','sched.end','date',1],['현장 특이사항','field.note','area']]};
+  if(w==='plan')return{t:'시공 희망일',tab:'book',F:[['희망일','sched.planDate','date',1]]};
+  if(w==='thermo'){const c=!TEAM()&&consultOf(o);return{t:'온도조절기 시공',tab:'field',own:c?['consults',c]:null,auto:o.sched.start,F:[['시공일','thermo.date','date'],['시간','thermo.time','time']]}}
+  if(w==='pay')return PAYS.some(x=>x[0]===id)&&{t:PAYS.find(x=>x[0]===id)[1],tab:'finish',F:[['받을 날','pay.'+id+'.date','date'],['금액(원)','pay.'+id+'.amount','num'],['입금 완료','pay.'+id+'.paid','ck']]};
+  if(w==='cplan')return{t:'시공 희망일',F:[['희망일','planDate','date',1]]};
+  const p=at({close:'closes',pt:'partners',after:'after',as:'as',entry:'entries'}[w]);if(!p)return null;const x=getP(o,p),i=+p.split('.')[1];
+  return{close:{t:`${i+2}차시공`,tab:'second',F:[['날짜',p+'.date','date'],['시간',p+'.time','time'],['할 일',p+'.memo','area']]},
+    pt:{t:[x.kind||'협력업체',x.vendor].filter(Boolean).join(' '),tab:'partner',F:[['시공 날짜',p+'.date','date'],['시간',p+'.time','time'],['시공 범위',p+'.range','text',1],['시공 품목',p+'.item','text',1]]},
+    after:{t:x.kind+'상담',tab:'consult',F:[['날짜',p+'.date','date'],['시간',p+'.time','time'],['내용',p+'.memo','area'],['상담 마침',p+'.done','ck']]},
+    as:{t:'A/S',tab:'manage',F:[['방문일',p+'.date','date',1],['내용',p+'.t','area'],['처리 완료',p+'.done','ck']]},
+    entry:{t:x.kind+'상담',F:[['날짜',p+'.date','date'],['시간',p+'.time','time'],['요약',p+'.summary','area']]}}[w]}
+let EV=null;
+function evOpen(ref,w,id){
+  const [kind,oid]=ref.split('/'),o=S[kind]&&S[kind][oid],D=o&&evDef(o,kind,w,id);if(!D){toast('일정이 바뀌었거나 지워졌어요');dayBack();return}
+  const src=D.own?D.own[1]:o,site=kind==='sites',ph=site?o.info.phone:o.phone,ad=site?o.info.address:o.addr,val=k=>{const v=getP(src,k);return v||(D.auto&&/\.date$/.test(k)?D.auto:v)};EV={ref,w,id,was:D.F.map(([,k])=>val(k)??'')};
+  if(D.tab==='consult')cSub='post';
+  sheet(`<h2>${esc(D.t)}</h2><p style="margin:0 0 4px"><b>${esc(site?o.name||'현장':who(o))}</b></p>${ad&&ad!==(site?o.name:who(o))?`<p class="note" style="margin:0 0 8px">${esc(ad)}</p>`:''}${quick(ph,ad)}<div class="grid two2" style="margin-top:12px">${D.F.map(([l,k,t,w2],i)=>t==='ck'?'':t==='area'?`<label class="f w"><span>${l}</span><textarea class="ag" id="ev${i}">${esc(val(k))}</textarea></label>`:`<label class="f${w2?' w':''}"><span>${l}</span><input id="ev${i}" type="${t==='num'?'text':t}"${t==='num'?' inputmode="numeric"':''} value="${esc(val(k))}"></label>`).join('')}</div>${D.F.map(([l,k,t],i)=>t==='ck'?`<label class="sw"><input type="checkbox" id="ev${i}"${val(k)?' checked':''}> <span>${l}</span></label>`:'').join('')}
+<div class="acts full"><button class="btn acc" data-act="evsave">저장</button><a class="btn ink" href="#${site?'site-':'c-'}${esc(oid)}"${D.tab?` data-tabgo="${D.tab}"`:''}>${site?'현장':'상담'} 열기</a></div><div class="acts full"><button class="btn" data-act="evday">그날 일정으로</button></div>`).classList.add('evs');grow(document.querySelector('.sheet'))}
+function evSave(){
+  const {ref,w,id,was}=EV,[kind,oid]=ref.split('/'),o=S[kind][oid],D=o&&evDef(o,kind,w,id);if(!D){toast('일정이 바뀌었거나 지워졌어요');dayBack();return}
+  const src=D.own?D.own[1]:o,V=D.F.map(([,,t],i)=>{const e=document.getElementById('ev'+i);return t==='ck'?e.checked:t==='num'?digits(e.value):e.value}),d=V[0];
+  if(!pd(d)){toast('날짜를 골라 주세요');return}
+  if(w==='build'){const e=V[2];if(e&&e<d){toast('종료일이 시작일보다 빨라요');return}}
+  /* 내가 바꾼 칸만 적는다. 창을 열어 둔 사이 다른 기기에서 고친 칸은 건드리지 않는다 */
+  let n=0;D.F.forEach(([,k],i)=>{if(V[i]!==(typeof V[i]==='boolean'?!!was[i]:String(was[i]))){setP(src,k,V[i]);n++}});
+  if(n){save(D.own?D.own[0]:kind,src);if(w==='thermo'){autoG(o);remindLater(o);teamLater()}if(w==='build'||w==='pt')schedChanged(o)}
+  selDay=d;const x=pd(d);calY=x.getFullYear();calM=x.getMonth();dayBack();toast(n?'저장했어요':'바뀐 내용이 없어요')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='evo'){e.preventDefault();evOpen(b.dataset.o,b.dataset.w,b.dataset.id)}else if(a==='evday')dayBack();else if(a==='evsave')evSave()});
 /* ---------- 아이콘 ---------- */
 const ICONS={check:'체크',round:'원형 우물조명',square:'사각 우물조명',line:'라인·간접조명',dl:'다운라이트',fan:'실링팬',pendant:'펜던트',sw:'스위치',sensor:'센서',cb:'커튼박스 조명'};
 const ICP={check:'M4 13L10 19L21 5',round:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0',square:'M3 3h18v18H3zM7 7h10v10H7z',line:'M2 10h20v4H2z',dl:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 2v4M12 18v4M2 12h4M18 12h4',fan:'M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 10C10 6 10 3 12 2C14 3 14 6 12 10M14 12C18 10 21 10 22 12C21 14 18 14 14 12M12 14C14 18 14 21 12 22C10 21 10 18 12 14M10 12C6 14 3 14 2 12C3 10 6 10 10 12',pendant:'M12 2v8M5 18a7 7 0 0 1 14 0z',sw:'M7 3h10v18H7zM10 8h4v8h-4z',sensor:'M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 7a9 9 0 0 0 0 10M19 7a9 9 0 0 1 0 10',cb:'M2 8h20M2 16h20M5 8v8M19 8v8'};
@@ -1734,11 +1781,11 @@ if(n||manual)soft();if(n)toast(`새 통화 녹음 ${n}개를 고객 ${who}명에
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)driveSweep(false)});
 setInterval(()=>{if(!document.hidden)driveSweep(false)},6e4);
 /* ---------- 라우팅·이벤트 ---------- */
-function route(scroll=true){let h=decodeURIComponent(location.hash.slice(1));h={consult:'home',book:'sched',sites:'home',fin:'ops'}[h]||h;cur=null;curC=null;curX=null;if(TEAM()&&!/^(home|sched|me|site-.*|)$/.test(h)||RO()&&['settings','share'].includes(h))h='home';const sw=(p,k)=>h.startsWith(p)&&S[k][h.slice(p.length)];
+function route(scroll=true){let h=decodeURIComponent(location.hash.slice(1));h={consult:'home',book:'sched',sites:'home',fin:'ops'}[h]||h;cur=null;curC=null;curX=null;const gd=/^sched-(\d{4}-\d\d-\d\d)$/.exec(h);if(gd){h='sched';if(pd(gd[1])&&ymd(pd(gd[1]))===gd[1]&&goDay!==gd[1]){goDay=selDay=gd[1];const d=pd(selDay);calY=d.getFullYear();calM=d.getMonth()}}else goDay='';if(TEAM()&&!/^(home|sched|me|site-.*|)$/.test(h)||RO()&&['settings','share'].includes(h))h='home';const sw=(p,k)=>h.startsWith(p)&&S[k][h.slice(p.length)];
 if(h==='trash'){view='trash'}else if(h==='settings'||h==='people'||h==='admin'||h==='share'||h==='me'){view=h}else if(sw('site-','sites')){view='site';cur=S.sites[h.slice(5)]}else if(sw('smart-','sites')){view='smart';cur=S.sites[h.slice(6)]}else if(sw('c-','consults')){view='c';curC=S.consults[h.slice(2)];if(curC.id!==lastCid){lastCid=curC.id;const l=lastE(curC);cKind=l.kind||'전화';cEid=l.id||''}}else if(sw('inv-','invoices')){view='inv';curX=S.invoices[h.slice(4)]}else if(sw('v-','vendors')){view='vendor';curX=S.vendors[h.slice(2)]}else if(['sched','ops','msgs','mat','costs','after'].includes(h))view=h;else view='home';
 document.body.dataset.view=view;({home:rHome,admin:rAdmin,share:rShare,me:rMe,people:rPeople,c:rConsult,sched:rSched,ops:rOps,site:rSite,smart:rSmart,after:rAfter,trash:rTrash,settings:rSettings,msgs:rMsgs,mat:rMat,inv:rInv,vendor:rVendor,costs:rCosts})[view]();grow();
-if(view==='c'&&mcp&&!driveSeen.has(curC.id)){driveSeen.add(curC.id);if(drvOn())driveImport(curC,true)}navHTML();if(scroll)window.scrollTo(0,0)}
-function soft(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#app,.sheet')&&ae.matches('input,textarea,select'))return;if(document.querySelector('.sheet')||DW)return;const y=window.scrollY;route(false);window.scrollTo(0,y)}
+if(view==='c'&&mcp&&!driveSeen.has(curC.id)){driveSeen.add(curC.id);if(drvOn())driveImport(curC,true)}navHTML();if(scroll)window.scrollTo(0,0);openGoDay()}
+function soft(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#app,.sheet')&&ae.matches('input,textarea,select'))return;if(dayLive())return;if(document.querySelector('.sheet')||DW)return;const y=window.scrollY;route(false);window.scrollTo(0,y)}
 function sheet(html){document.querySelector('.sheet')?.remove();const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div>${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d);ovPush();return d}
 function closeSheet(){document.querySelector('.sheet')?.remove();ovSync()}
 function newFor(list){if(/\.items$/.test(list))return{name:'',qty:'1',price:''};if(list==='adds')return{type:'추가',name:'',amount:'',date:today()};return{t:'',done:false}}
@@ -1794,7 +1841,7 @@ else if(a==='kself'){shareText(matText(cur))}
 else if(a==='cdelask'){sheet(`<p><b>${esc(fmtPh(curC.phone))}</b> 상담을 삭제할까요? 기록이 지워지고 되돌릴 수 없어요.${curC.siteId?' 만들어진 현장은 남아요.':''}</p><div class="acts full"><button class="btn del" data-act="cdelyes">삭제</button><button class="btn" data-act="close">취소</button></div>`)}
 else if(a==='cdelyes'){closeSheet();if(mcp)Object.values(curC.gcal||{}).forEach(g=>g&&g.id&&mcp.callTool('Google Calendar','delete_event',{eventId:g.id,cal:g.cal,notificationLevel:'NONE'}).catch(()=>{}));trashPut({type:'doc',kind:'consults',doc:clone(curC),label:'상담 '+fmtPh(curC.phone)+(curC.addr?' · '+curC.addr:'')});remove('consults',curC.id);location.hash='home';toast('삭제했어요')}
 else if(a==='mon'){calM+=i;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}rSched()}
-else if(a==='day'){selDay=b.dataset.d;const d=pd(selDay);if(d.getMonth()!==calM){calM=d.getMonth();calY=d.getFullYear()}rSched()}
+else if(a==='day'){selDay=b.dataset.d;const d=pd(selDay);if(d.getMonth()!==calM){calM=d.getMonth();calY=d.getFullYear()}rSched();if(!wide())dayOpen()}
 else if(a==='gall'){gAll(b)}
 else if(a==='gsync'){gsync(cur,b)}
 else if(a==='tadd'){tpl.push({id:uid(),title:'',body:'',link:'',cat:'기타'});saveTpl();rMsgs();const ins=document.querySelectorAll('[data-t$=".title"]');ins[ins.length-1]?.focus()}
