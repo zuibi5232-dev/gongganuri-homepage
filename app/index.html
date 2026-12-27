@@ -512,6 +512,7 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 .rgg .mid{background:light-dark(#dcf5e3,#1f3d29)}.rgg .s,.rgg .e{background:#5fd07f;border-radius:10px}.rgg .s.to{border-radius:10px 0 0 10px}.rgg .e{border-radius:0 10px 10px 0}
 .rgg .s b,.rgg .e b,.rgg .s small,.rgg .e small{color:#0c3318;opacity:1;font-weight:700}.rgg .s i,.rgg .e i{display:none}.rgg .mid b{opacity:1}
 .rgs{margin:8px 2px;font-size:16px}.rgf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rgl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-right:auto}
+.ec.hp{white-space:normal}.ec .pn{display:inline-block;white-space:nowrap}.ec .pn i{font-style:normal}@media(max-width:520px){.ec.hp .tm{white-space:nowrap}.ec .pn{display:block}.ec .pn i{display:none}}
 [hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:#1d1c1a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate h1{font-size:26px;margin:14px 0 6px}#gate p{color:#cfcabf;margin:0 0 20px}#gate .btn{min-width:240px;min-height:52px;font-size:17px}@media(max-width:480px){.top h1{font-size:22px;white-space:nowrap}}
 </style>
 </head>
@@ -519,7 +520,7 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 <div class="wrap" id="app"><div class="top"><h1>공간누리 업무<small>불러오는 중</small></h1></div></div>
 <nav class="bn" id="bn"></nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="cloud.js?v=1da75266"></script>
+<script src="cloud.js?v=5b129ac2"></script>
 <script>
 {
 /* ---------- 기본 ---------- */
@@ -655,11 +656,15 @@ const tlabel=t=>t?' '+t:'';
 const hm=t=>{const m=/^(\d\d?):(\d\d)/.exec(t||'');return m?+m[1]+'시'+(+m[2]?' '+ +m[2]+'분':''):''};
 /* 시공만 종류 대신 시간을 보인다. 시간이 없거나 여러 날 시공의 둘째 날부터는 종류를 그대로 둔다. 제목이 이미 그 시간으로 시작하면 두 번 쓰지 않는다 */
 function evTm(x){if(x.k!=='k-w'||x.nt||!hm(x.time))return null;let r=x.l.slice(x.l.indexOf(' ')+1);if(r.startsWith(x.time+' '))r=r.slice(x.time.length+1);const h=hm(x.time);return[r.startsWith(h)?'':h,r]}
-function evBar(x){const t=evTm(x);return`<span class="ec ${x.k}">${t?(t[0]?`<i class="tm">${t[0]}</i> `:'')+esc(t[1]):esc(x.l)}</span>`}
+/* 달력에서는 현장 이름 대신 전화번호를 보인다(사용자 결정). 번호가 없거나 팀원 화면이면 이름 */
+const evNm=s=>!TEAM()&&digits(s.info.phone).length>8?fmtPh(s.info.phone):s.name||'현장';
+/* 달력 칸은 좁아서 앞자리를 줄인다: 9397-6401, 폰에서는 다음 줄에 6401 */
+const evPh=t=>esc(t).replace(/(^|\s)0\d{1,2}-(\d{3,4}-)(\d{4})$/,'$1<span class="pn"><i>$2</i>$3</span>');
+function evBar(x){const t=evTm(x);const p=x.k==='k-me'?esc:evPh,h=t?(t[0]?`<i class="tm">${t[0]}</i> `:'')+p(t[1]):p(x.l);return`<span class="ec ${x.k}${h.includes('class="pn"')?' hp':''}">${h}</span>`}
 /* 시공 희망일은 정해진 일정이 아니라서 달력에 넣지 않는다(사용자 결정) */
 /* 현장 일정. w:1 은 시공과 관련된 일정(홈의 준비 달력에 보인다) */
 function siteEv(s){
-  const e=[],n=s.name||'현장',h='#site-'+s.id,a=s.sched.start,b=s.sched.end||a,th=thOf(s),only=thOnly(th);
+  const e=[],n=evNm(s),h='#site-'+s.id,a=s.sched.start,b=s.sched.end||a,th=thOf(s),only=thOnly(th);
   if(a&&b>=a){let d=a,i=0;while(d<=b&&i<60){e.push({d,w:1,b:1,ed:['build'],s,t:only?'온도조절기 시공':'시공',time:s.sched.time,nt:i>0,l:(only?'온도조절기 ':a===b?'시공 ':d===a?'시공시작 ':d===b?'시공끝 ':'시공 ')+n,k:only?'k-t':'k-w',href:h});d=nextDay(d);i++}}
   if(thHas(th)&&!only&&thDay(s,th))e.push({d:thDay(s,th),w:1,ed:['thermo'],s,t:'온도조절기',time:th.time,l:'온도조절기 '+n,k:'k-t',href:h,sub:thGroup(th).map(([p,L])=>(p?p+' ':'')+L.join('·')).join(', ')});
   s.closes.forEach((c,j)=>c.date&&e.push({d:c.date,w:1,ed:['close',c.id],s,t:`${j+2}차시공`,time:c.time,l:`${j+2}차시공${tlabel(c.time)} ${n}`,k:'k-y',href:h,sub:c.memo}));
@@ -671,7 +676,7 @@ function siteEv(s){
 function evts(){
   const e=Object.values(S.sites).flatMap(siteEv),t0=today(-60);
   Object.values(S.consults).forEach(c=>{const h='#c-'+c.id;
-    c.entries.forEach(x=>x.date>=t0&&x.kind!=='전화'&&e.push({d:x.date,o:'consults/'+c.id,ed:['entry',x.id],time:x.time,l:x.kind+'상담'+tlabel(x.time)+' '+who(c),k:'k-c',href:h}))});
+    c.entries.forEach(x=>x.date>=t0&&x.kind!=='전화'&&e.push({d:x.date,o:'consults/'+c.id,ed:['entry',x.id],time:x.time,l:x.kind+'상담'+tlabel(x.time)+' '+(fmtPh(c.phone)||who(c)),k:'k-c',href:h}))});
   e.push(...todoEv(),...gmeEv());
   return e.sort((a,b)=>(a.d+(a.time||''))<(b.d+(b.time||''))?-1:1)}
 
@@ -766,10 +771,10 @@ function homeCal(sM){
   workEv().filter(e=>sM(e.s)).forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
   return calHTML(homeY,homeM,by,t0)}
 function calHTML(y,m,by,t0){
-  return`<div class="cbox"><div class="mh"><button class="btn sm" data-act="hmon" data-i="-1" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button class="btn sm" data-act="hmon" data-i="1" aria-label="다음 달">›</button></div><div class="mcal">${WEEK.map(w=>`<div class="wd">${w}</div>`).join('')}${monthCells(y,m).map(d=>{const k=ymd(d),e=by[k]||[];return`<button data-act="hday" data-d="${k}" class="${d.getMonth()!==m?'out ':''}${k===t0?'td ':''}${e.length?'has':''}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${e.length}건"><b>${d.getDate()}</b>${e.slice(0,3).map(x=>`<span class="ec ${x.k}">${esc(x.b?(x.s.name||'현장'):x.t)}</span>`).join('')}${e.length>3?`<span class="ec more">+${e.length-3}</span>`:''}</button>`}).join('')}</div><div class="lg"><span><i class="k-w"></i>시공</span><span><i class="k-t"></i>온도조절기</span><span><i class="k-y"></i>2차시공</span>${TEAM()?'':'<span><i class="k-pt"></i>협력업체</span>'}</div></div>`}
+  return`<div class="cbox"><div class="mh"><button class="btn sm" data-act="hmon" data-i="-1" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button class="btn sm" data-act="hmon" data-i="1" aria-label="다음 달">›</button></div><div class="mcal">${WEEK.map(w=>`<div class="wd">${w}</div>`).join('')}${monthCells(y,m).map(d=>{const k=ymd(d),e=by[k]||[];return`<button data-act="hday" data-d="${k}" class="${d.getMonth()!==m?'out ':''}${k===t0?'td ':''}${e.length?'has':''}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${e.length}건"><b>${d.getDate()}</b>${e.slice(0,3).map(x=>`<span class="ec ${x.k}${x.b&&evNm(x.s)!==x.s.name?' hp':''}">${x.b?evPh(evNm(x.s)):esc(x.t)}</span>`).join('')}${e.length>3?`<span class="ec more">+${e.length-3}</span>`:''}</button>`}).join('')}</div><div class="lg"><span><i class="k-w"></i>시공</span><span><i class="k-t"></i>온도조절기</span><span><i class="k-y"></i>2차시공</span>${TEAM()?'':'<span><i class="k-pt"></i>협력업체</span>'}</div></div>`}
 function daySheet(d){
   const g={};workEv().filter(e=>e.d===d).forEach(e=>(g[e.s.id]=g[e.s.id]||[]).push(e));const L=Object.values(g);
-  sheet(`<h2>${esc(dlabel(d))} 시공 일정</h2>${L.map(E=>{const s=E[0].s,pk=packList(s),n=pk.filter(x=>x.ok).length;return`<div class="dayc"><div class="chipw">${E.map(e=>`<span class="ec ${e.k} tg">${esc(e.t)}${tlabel(e.time)}</span>`).join('')}</div><div class="n">${esc(s.name||'현장')}</div>${s.info.address&&s.info.address!==s.name?`<div class="m">${esc(s.info.address)}</div>`:''}
+  sheet(`<h2>${esc(dlabel(d))} 시공 일정</h2>${L.map(E=>{const s=E[0].s,pk=packList(s),n=pk.filter(x=>x.ok).length;return`<div class="dayc"><div class="chipw">${E.map(e=>`<span class="ec ${e.k} tg">${esc(e.t)}${tlabel(e.time)}</span>`).join('')}</div><div class="n">${esc(evNm(s))}</div>${[s.info.address||s.name].filter(x=>x&&x!==evNm(s)).map(x=>`<div class="m">${esc(x)}</div>`).join('')}
 <dl class="kv"><dt>기간</dt><dd>${esc(schedTxt(s))}</dd>${s.crew.length?`<dt>투입인원</dt><dd>${esc(s.crew.map(r=>r.who).filter(Boolean).join(', '))}</dd>`:''}${E.filter(e=>e.sub).map(e=>`<dt>${esc(e.t)}</dt><dd>${esc(e.sub)}</dd>`).join('')}${pk.length?`<dt>준비</dt><dd>${n}/${pk.length} 챙김${n<pk.length?' · 남은 것 '+esc(pk.filter(x=>!x.ok).slice(0,3).map(x=>x.t).join(', ')):''}</dd>`:''}</dl>${quick(s.info.phone,s.info.address)}<div class="acts full"><a class="btn acc" href="#site-${esc(s.id)}">현장 열기</a></div></div>`}).join('')||'<p class="note">이날은 시공 일정이 없어요.</p>'}<div class="acts full"><button class="btn" data-act="close">닫기</button></div>`)}
 function rHome(){
   const cons=Object.values(S.consults).filter(c=>c.status<2),by=i=>Object.values(S.sites).filter(s=>stageOf(s)===i).sort((a,b)=>(a.sched.start||'9')<(b.sched.start||'9')?-1:1),cnt=STAGES.map((_,i)=>i===0?cons.length:by(i).length);
@@ -1375,7 +1380,7 @@ function gmeLoad(from,to){
   mcp.callTool('Google Calendar','list_events',{from,to,all:1}).then(r=>{const L=r.payload&&r.payload.list;if(!Array.isArray(L))return;const old=JSON.stringify(gme);for(const i in gme)if(gme[i].date<=to&&(gme[i].end||gme[i].date)>=from||gme[i].date<today(-120))delete gme[i];L.forEach(x=>gme[(x.c||'mine')+x.id]={...x,id:(x.c||'mine')+x.id,g:1});if(JSON.stringify(gme)!==old){try{localStorage.setItem('gnapp-gme',JSON.stringify(gme))}catch(e){}if(view==='sched')soft()}}).catch(()=>{gmeAt[k]=0})}
 /* 캘린더마다 이름표와 색 */
 const GK={main:['시공','k-w'],second:['2차','k-y'],wall:['도배','k-pt'],out:['협력','k-pt'],as:['A/S','k-as'],meet:['견적','k-c'],office:['상담','k-c'],check:['사전점검','k-c'],team:['온도조절기','k-t'],mine:['개인','k-me']};
-const gmeEv=()=>role!=='owner'?[]:Object.values(gme).filter(t=>pd(t.date)).flatMap(t=>{const[n,k]=GK[t.c]||GK.mine;return spanD(t.date,t.end).map(d=>({d,time:t.time,nt:d!==t.date,l:`${n}${tlabel(t.time)} ${t.title}`,k,href:'#sched',sub:t.addr||t.memo,act:'tview',id:t.id}))});
+const gmeEv=()=>role!=='owner'?[]:Object.values(gme).filter(t=>pd(t.date)).flatMap(t=>{const[n,k]=GK[t.c]||GK.mine;const p=k!=='k-me'&&/01\d[- ]?\d{3,4}[- ]?\d{4}/.exec(t.title+' '+(t.memo||''));return spanD(t.date,t.end).map(d=>({d,time:t.time,nt:d!==t.date,l:`${n}${tlabel(t.time)} ${p?fmtPh(p[0]):t.title}`,k,href:'#sched',sub:t.addr||t.memo,act:'tview',id:t.id}))});
 
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,V=x=>document.getElementById(x).value.trim();
@@ -1601,8 +1606,8 @@ function dayOpen(){sheet(dayHTML(selDay)).dataset.day=selDay}
 function dayLive(){const q=document.querySelector('.sheet');if(!q||!q.dataset.day||view!=='sched')return false;q.firstElementChild.innerHTML=dayHTML(q.dataset.day);const y=window.scrollY;rSched();window.scrollTo(0,y);return true}
 /* 고치거나 지운 뒤에는 그날 목록으로 돌아간다. PC는 목록이 달력 옆에 늘 보인다 */
 function dayBack(){rSched();if(wide())closeSheet();else dayOpen()}
-/* 위젯 등에서 #sched-2027-01-03 으로 들어오면 그날을 펼친다. 로그인과 자료를 기다렸다가 한 번만 연다 */
-function openGoDay(){if(!goDay||view!=='sched'||mode==='loading'||DW)return;goDay='';history.replaceState(history.state,'','#sched');dayOpen()}
+/* 위젯 등에서 #sched-2027-01-03 은 그날 창, #sched-2027-01 은 그 달 달력, #sched-add 는 일정 등록 창을 연다. 로그인과 자료를 기다렸다가 한 번만 연다 */
+function openGoDay(){if(!goDay||view!=='sched'||mode==='loading'||DW)return;const g=goDay;goDay='';history.replaceState(history.state,'','#sched');if(g==='add'){if(!RO())qkOpen()}else if(g.length>7)dayOpen()}
 
 /* 일정 종류마다 고칠 칸: [이름, 자리, 종류, 넓게]. 자리는 자료 o 안의 경로 */
 function evDef(o,kind,w,id){
@@ -2397,7 +2402,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act^
   else if(a==='smsno'&&k){smsDone(k.id);rOps()}
   else if(a==='smsoff'){const L=smsAll().filter(x=>x.card===b.dataset.card);L.forEach(smsTrash);rSettings();toast(L.length+'건을 휴지통으로 옮겼어요')}});
 /* ---------- 라우팅·이벤트 ---------- */
-function route(scroll=true){let h=decodeURIComponent(location.hash.slice(1));h={consult:'home',book:'sched',sites:'home',fin:'ops'}[h]||h;cur=null;curC=null;curX=null;const gd=/^sched-(\d{4}-\d\d-\d\d)$/.exec(h);if(gd){h='sched';if(pd(gd[1])&&ymd(pd(gd[1]))===gd[1]&&goDay!==gd[1]){goDay=selDay=gd[1];const d=pd(selDay);calY=d.getFullYear();calM=d.getMonth()}}else goDay='';if(TEAM()&&!/^(home|sched|me|site-.*|)$/.test(h)||RO()&&['settings','share'].includes(h))h='home';const sw=(p,k)=>h.startsWith(p)&&S[k][h.slice(p.length)];
+function route(scroll=true){let h=decodeURIComponent(location.hash.slice(1));h={consult:'home',book:'sched',sites:'home',fin:'ops'}[h]||h;cur=null;curC=null;curX=null;const gd=/^sched-(\d{4}-\d\d(?:-\d\d)?|add)$/.exec(h);if(gd){h='sched';const g=gd[1],t0=today(),x=g==='add'||t0.startsWith(g)?t0:g.length===7?g+'-01':g;if(pd(x)&&ymd(pd(x))===x&&goDay!==g){goDay=g;selDay=x;const d=pd(selDay);calY=d.getFullYear();calM=d.getMonth()}}else goDay='';if(TEAM()&&!/^(home|sched|me|site-.*|)$/.test(h)||RO()&&['settings','share'].includes(h))h='home';const sw=(p,k)=>h.startsWith(p)&&S[k][h.slice(p.length)];
 if(h==='trash'){view='trash'}else if(h==='settings'||h==='people'||h==='admin'||h==='share'||h==='me'){view=h}else if(sw('site-','sites')){view='site';cur=S.sites[h.slice(5)]}else if(sw('smart-','sites')){view='smart';cur=S.sites[h.slice(6)]}else if(sw('c-','consults')){view='c';curC=S.consults[h.slice(2)];if(curC.id!==lastCid){lastCid=curC.id;const l=lastE(curC);cKind=l.kind||'전화';cEid=l.id||''}}else if(sw('inv-','invoices')){view='inv';curX=S.invoices[h.slice(4)]}else if(sw('v-','vendors')){view='vendor';curX=S.vendors[h.slice(2)]}else if(['sched','ops','msgs','mat','costs','after'].includes(h))view=h;else view='home';
 document.body.dataset.view=view;({home:rHome,admin:rAdmin,share:rShare,me:rMe,people:rPeople,c:rConsult,sched:rSched,ops:rOps,site:rSite,smart:rSmart,after:rAfter,trash:rTrash,settings:rSettings,msgs:rMsgs,mat:rMat,inv:rInv,vendor:rVendor,costs:rCosts})[view]();grow();
 if(view==='c'&&mcp&&!driveSeen.has(curC.id)){driveSeen.add(curC.id);if(drvOn())driveImport(curC,true)}navHTML();if(scroll)window.scrollTo(0,0);bkTrack();openGoDay()}
