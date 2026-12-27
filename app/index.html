@@ -486,7 +486,6 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 @media(min-width:1000px){#thsec{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}#thsec .fd{border-bottom:0}}
 
 /* 스케줄 간단 등록 */
-.qkd{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 10px;font-size:18px}
 
 /* 저장할지 묻는 창 */
 .askw{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:70}
@@ -500,6 +499,19 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 .gl span{color:var(--mut);font-size:15px}.gl b{font-size:16px;font-weight:700;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4}
 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
 .pg .bh{margin-bottom:4px}.pg label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:16px;font-weight:600;line-height:1.4}.pg label input{width:22px;height:22px;flex:none;accent-color:#1b1a17}.pg label.off span{text-decoration:line-through;color:var(--mut)}
+.rg{min-width:0}.rgt{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.rgb{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-size:17px;font-weight:700;text-align:left}
+.rgb small{font-size:14px;font-weight:600;color:var(--mut);margin-left:4px}.rgb em{font-style:normal;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap}.rgb.no>span{color:var(--mut);font-weight:500}
+.rgc{max-width:460px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.rgh{display:flex;justify-content:center;align-items:center;gap:14px;font-size:19px;margin-bottom:4px}.rgh button{width:46px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;line-height:1}
+.rgg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px}.rgg .w{font-size:13px;color:var(--mut);text-align:center;padding:4px 0}
+.rgg button{position:relative;min-height:50px;padding:5px 0 0;border:0;background:none;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px}
+.rgg button b{font-size:17px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}.rgg button small{font-size:11px;line-height:1.2;color:var(--mut)}
+.rgg button i,.rgl i{width:6px;height:6px;border-radius:50%;background:#5fd07f}.rgg button i{position:absolute;bottom:4px}
+.rgg .su b{color:var(--red)}.rgg .pa b{opacity:.5}.rgg .out b{opacity:.35}
+.rgg .mid{background:light-dark(#dcf5e3,#1f3d29)}.rgg .s,.rgg .e{background:#5fd07f;border-radius:10px}.rgg .s.to{border-radius:10px 0 0 10px}.rgg .e{border-radius:0 10px 10px 0}
+.rgg .s b,.rgg .e b,.rgg .s small,.rgg .e small{color:#0c3318;opacity:1;font-weight:700}.rgg .s i,.rgg .e i{display:none}.rgg .mid b{opacity:1}
+.rgs{margin:8px 2px;font-size:16px}.rgf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rgl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-right:auto}
 [hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:#1d1c1a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate h1{font-size:26px;margin:14px 0 6px}#gate p{color:#cfcabf;margin:0 0 20px}#gate .btn{min-width:240px;min-height:52px;font-size:17px}@media(max-width:480px){.top h1{font-size:22px;white-space:nowrap}}
 </style>
 </head>
@@ -644,13 +656,13 @@ const hm=t=>{const m=/^(\d\d?):(\d\d)/.exec(t||'');return m?+m[1]+'시'+(+m[2]?'
 /* 시공만 종류 대신 시간을 보인다. 시간이 없거나 여러 날 시공의 둘째 날부터는 종류를 그대로 둔다. 제목이 이미 그 시간으로 시작하면 두 번 쓰지 않는다 */
 function evTm(x){if(x.k!=='k-w'||x.nt||!hm(x.time))return null;let r=x.l.slice(x.l.indexOf(' ')+1);if(r.startsWith(x.time+' '))r=r.slice(x.time.length+1);const h=hm(x.time);return[r.startsWith(h)?'':h,r]}
 function evBar(x){const t=evTm(x);return`<span class="ec ${x.k}">${t?(t[0]?`<i class="tm">${t[0]}</i> `:'')+esc(t[1]):esc(x.l)}</span>`}
+/* 시공 희망일은 정해진 일정이 아니라서 달력에 넣지 않는다(사용자 결정) */
 /* 현장 일정. w:1 은 시공과 관련된 일정(홈의 준비 달력에 보인다) */
 function siteEv(s){
   const e=[],n=s.name||'현장',h='#site-'+s.id,a=s.sched.start,b=s.sched.end||a,th=thOf(s),only=thOnly(th);
   if(a&&b>=a){let d=a,i=0;while(d<=b&&i<60){e.push({d,w:1,b:1,ed:['build'],s,t:only?'온도조절기 시공':'시공',time:s.sched.time,nt:i>0,l:(only?'온도조절기 ':a===b?'시공 ':d===a?'시공시작 ':d===b?'시공끝 ':'시공 ')+n,k:only?'k-t':'k-w',href:h});d=nextDay(d);i++}}
   if(thHas(th)&&!only&&thDay(s,th))e.push({d:thDay(s,th),w:1,ed:['thermo'],s,t:'온도조절기',time:th.time,l:'온도조절기 '+n,k:'k-t',href:h,sub:thGroup(th).map(([p,L])=>(p?p+' ':'')+L.join('·')).join(', ')});
   s.closes.forEach((c,j)=>c.date&&e.push({d:c.date,w:1,ed:['close',c.id],s,t:`${j+2}차시공`,time:c.time,l:`${j+2}차시공${tlabel(c.time)} ${n}`,k:'k-y',href:h,sub:c.memo}));
-  if(!a&&s.sched.planDate&&pd(s.sched.planDate))e.push({d:s.sched.planDate,w:1,ed:['plan'],s,t:'시공 희망',l:'시공 희망 '+n,k:'k-y',href:h});
   PAYS.forEach(([k,l])=>{const p=s.pay[k];p.date&&!p.paid&&e.push({d:p.date,ed:['pay',k],l:l.replace(' ','')+' '+n,k:'k-p',href:h})});
   s.partners.forEach(p=>p.date&&ptDays(p).forEach((d,i)=>e.push({d,nt:i>0,w:1,ed:['pt',p.id],s,t:p.kind||'협력업체',time:p.time,l:(p.kind||'협력')+' '+n,k:'k-pt',href:h,sub:[p.vendor,p.range].filter(Boolean).join(' · ')})));
   s.after.forEach(x=>x.date&&!x.done&&x.kind!=='전화'&&e.push({d:x.date,ed:['after',x.id],time:x.time,l:`${x.kind}상담${tlabel(x.time)} ${n}`,k:'k-c',href:h,sub:x.memo}));
@@ -659,8 +671,7 @@ function siteEv(s){
 function evts(){
   const e=Object.values(S.sites).flatMap(siteEv),t0=today(-60);
   Object.values(S.consults).forEach(c=>{const h='#c-'+c.id;
-    c.entries.forEach(x=>x.date>=t0&&x.kind!=='전화'&&e.push({d:x.date,o:'consults/'+c.id,ed:['entry',x.id],time:x.time,l:x.kind+'상담'+tlabel(x.time)+' '+who(c),k:'k-c',href:h}));
-    if(c.status<2&&c.planDate)e.push({d:c.planDate,o:'consults/'+c.id,ed:['cplan'],l:'시공희망 '+who(c),k:'k-y',href:h})});
+    c.entries.forEach(x=>x.date>=t0&&x.kind!=='전화'&&e.push({d:x.date,o:'consults/'+c.id,ed:['entry',x.id],time:x.time,l:x.kind+'상담'+tlabel(x.time)+' '+who(c),k:'k-c',href:h}))});
   e.push(...todoEv(),...gmeEv());
   return e.sort((a,b)=>(a.d+(a.time||''))<(b.d+(b.time||''))?-1:1)}
 
@@ -755,7 +766,7 @@ function homeCal(sM){
   workEv().filter(e=>sM(e.s)).forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
   return calHTML(homeY,homeM,by,t0)}
 function calHTML(y,m,by,t0){
-  return`<div class="cbox"><div class="mh"><button class="btn sm" data-act="hmon" data-i="-1" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button class="btn sm" data-act="hmon" data-i="1" aria-label="다음 달">›</button></div><div class="mcal">${WEEK.map(w=>`<div class="wd">${w}</div>`).join('')}${monthCells(y,m).map(d=>{const k=ymd(d),e=by[k]||[];return`<button data-act="hday" data-d="${k}" class="${d.getMonth()!==m?'out ':''}${k===t0?'td ':''}${e.length?'has':''}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${e.length}건"><b>${d.getDate()}</b>${e.slice(0,3).map(x=>`<span class="ec ${x.k}">${esc(x.b?(x.s.name||'현장'):x.t)}</span>`).join('')}${e.length>3?`<span class="ec more">+${e.length-3}</span>`:''}</button>`}).join('')}</div><div class="lg"><span><i class="k-w"></i>시공</span><span><i class="k-t"></i>온도조절기</span><span><i class="k-y"></i>2차시공${TEAM()?'':'·희망일'}</span>${TEAM()?'':'<span><i class="k-pt"></i>협력업체</span>'}</div></div>`}
+  return`<div class="cbox"><div class="mh"><button class="btn sm" data-act="hmon" data-i="-1" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button class="btn sm" data-act="hmon" data-i="1" aria-label="다음 달">›</button></div><div class="mcal">${WEEK.map(w=>`<div class="wd">${w}</div>`).join('')}${monthCells(y,m).map(d=>{const k=ymd(d),e=by[k]||[];return`<button data-act="hday" data-d="${k}" class="${d.getMonth()!==m?'out ':''}${k===t0?'td ':''}${e.length?'has':''}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${e.length}건"><b>${d.getDate()}</b>${e.slice(0,3).map(x=>`<span class="ec ${x.k}">${esc(x.b?(x.s.name||'현장'):x.t)}</span>`).join('')}${e.length>3?`<span class="ec more">+${e.length-3}</span>`:''}</button>`}).join('')}</div><div class="lg"><span><i class="k-w"></i>시공</span><span><i class="k-t"></i>온도조절기</span><span><i class="k-y"></i>2차시공</span>${TEAM()?'':'<span><i class="k-pt"></i>협력업체</span>'}</div></div>`}
 function daySheet(d){
   const g={};workEv().filter(e=>e.d===d).forEach(e=>(g[e.s.id]=g[e.s.id]||[]).push(e));const L=Object.values(g);
   sheet(`<h2>${esc(dlabel(d))} 시공 일정</h2>${L.map(E=>{const s=E[0].s,pk=packList(s),n=pk.filter(x=>x.ok).length;return`<div class="dayc"><div class="chipw">${E.map(e=>`<span class="ec ${e.k} tg">${esc(e.t)}${tlabel(e.time)}</span>`).join('')}</div><div class="n">${esc(s.name||'현장')}</div>${s.info.address&&s.info.address!==s.name?`<div class="m">${esc(s.info.address)}</div>`:''}
@@ -778,7 +789,7 @@ function rAdmin(){const t=[['ops','운영관리','매출·지출·순이익'],['
 function monthCells(y,m){const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());const cells=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);cells.push(d)}return cells.slice(0,cells[35].getMonth()!==m?35:42)}
 function rSched(){const ev=evts(),by={};ev.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));const t0=today();const cells=monthCells(calY,calM);gmeLoad(ymd(cells[0]),ymd(cells[cells.length-1]));const dayEv=by[selDay]||[];
 const cal=`<div class="mh"><button class="btn sm" data-act="mon" data-i="-1" aria-label="이전 달">‹</button><b>${calY}년 ${calM+1}월</b><button class="btn sm" data-act="mon" data-i="1" aria-label="다음 달">›</button></div><div class="mcal">${WEEK.map(w=>`<div class="wd">${w}</div>`).join('')}${cells.map(d=>{const k=ymd(d),e=by[k]||[];return`<button data-act="day" data-d="${k}" class="${d.getMonth()!==calM?'out ':''}${k===t0?'td ':''}${k===selDay?'sel':''}"><b>${d.getDate()}</b>${e.slice(0,3).map(evBar).join('')}${e.length>3?`<span class="ec more">+${e.length-3}</span>`:''}</button>`}).join('')}</div>`;
-const lg=`<div class="lg">${(TEAM()?[['w','시공'],['t','온도조절기'],['y','2차시공'],['as','A/S']]:[['c','상담'],['w','시공'],['t','온도조절기'],['p','입금'],['pt','협력'],['as','A/S'],['y','2차·희망일'],['me','개인']]).map(([k,n])=>`<span><i class="ec k-${k}">${n}</i></span>`).join('')}</div>`;
+const lg=`<div class="lg">${(TEAM()?[['w','시공'],['t','온도조절기'],['y','2차시공'],['as','A/S']]:[['c','상담'],['w','시공'],['t','온도조절기'],['p','입금'],['pt','협력'],['as','A/S'],['y','2차'],['me','개인']]).map(([k,n])=>`<span><i class="ec k-${k}">${n}</i></span>`).join('')}</div>`;
 $app.innerHTML=`<div class="top">${topRow('스케줄',TEAM()?'시공·2차시공·A/S':'상담·시공·결제·협력업체·A/S·개인',RO()?'':'<button class="btn acc" data-act="qknew">+ 일정 등록</button>')}</div><div class="sec sgrid"><div>${cal}${lg}</div><div><h2 style="margin-top:14px">${esc(dlabel(selDay))}</h2>${dayEv.length?dayEv.map(evRow).join(''):'<p class="note">일정이 없어요.</p>'}
 ${RO()?'':`<h2 style="margin-top:22px">구글캘린더</h2><label class="sw"><input type="checkbox" id="gauto"${gOn?' checked':''}> 현장 일정이 바뀌면 자동으로 반영</label><div class="acts"><button class="btn ink" data-act="gall">모든 현장 지금 반영</button></div><p class="note">상담(쇼룸·현장), 시공, 온도조절기, 2차시공, 받을 돈, 협력업체, A/S, 개인 일정이 올라가요. 앱에서 지우면 캘린더에서도 지워져요.</p>`}</div></div>`}
 
@@ -1111,7 +1122,7 @@ consult(){
 book(){
   const s=cur,af=s.after.map((x,i)=>({x,i})).filter(o=>!o.x.done).sort((a,b)=>(a.x.date||'9')<(b.x.date||'9')?-1:1),fd=found(s);
   return bookTop(s)+(af.length?`<section class="bx hot"><div class="bh"><h2>예약 후 상담 ${af.length}건</h2><button class="btn sm" data-act="gopost">자세히</button></div>${af.map(o=>afterRow(o.x,o.i)).join('')}</section>`:'')
-  +box('시공 일정',`<div class="grid two2">${fld('시작일','sched.start',s.sched.start,{t:'date'})}${fld('시작 시간','sched.time',s.sched.time,{t:'time'})}${fld('종료일 (하루면 비움)','sched.end',s.sched.end,{t:'date'})}${RO()?'':'<div class="f"><span>구글캘린더</span><button class="btn ink wide0" data-act="gsync">지금 반영</button></div>'}</div>`)
+  +box('시공 일정',`<div class="grid two2">${rng('시공 시작일 ~ 마감일','sched.start','sched.end')}${fld('시작 시간','sched.time',s.sched.time,{t:'time'})}${RO()?'':'<div class="f"><span>구글캘린더</span><button class="btn ink wide0" data-act="gsync">지금 반영</button></div>'}</div>`)
   +thView(s)
   +bookCrew(s)
   +box('꼭 준비할 것',`${s.musts.map((x,i)=>`<div class="chk${x.done?' done':''}"><input type="checkbox" data-k="musts.${i}.done"${x.done?' checked':''} aria-label="준비 완료"><textarea class="ag in one" rows="1" data-k="musts.${i}.t" placeholder="예: 거실 우물조명 제작 3200×2400">${esc(x.t)}</textarea>${del('musts',i)}</div>`).join('')}
@@ -1155,7 +1166,7 @@ crewB(){
   +msgBox('crew')},
 ptB(){
   const s=cur;
-  return(s.partners.length?s.partners.map((p,i)=>{const K=`partners.${i}`,L=costs.people.filter(x=>x.kind!=='투입인원'&&x.name),chg=ptChg(p);return box(`${esc(p.kind||'협력업체')} ${esc(p.vendor||'')}`,`${L.length?`<div class="chipw">${L.filter(x=>x.kind===p.kind||x.kind==='기타'||p.kind==='기타').map(x=>`<button class="chp${p.pid===x.id?' on':''}" data-act="ptpick" data-i="${i}" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:''}<div class="grid two2">${sel('공종',K+'.kind',p.kind,PTK)}${fld('업체',K+'.vendor',p.vendor)}${fld('번호',K+'.phone',p.phone||'',{t:'tel',w:1})}${fld('시작일',K+'.date',p.date,{t:'date'})}${fld('시간',K+'.time',p.time||'',{t:'time'})}${fld('마감일 (하루면 비움)',K+'.end',p.end||'',{t:'date',w:1})}${p.end&&p.end<p.date?'<p class="snt bad">마감일이 시작일보다 빨라요</p>':''}${fld('시공 범위',K+'.range',p.range||'',{w:1,ph:'예: 거실·주방 천장, 25평'})}${fld('시공 품목',K+'.item',p.item||'',{w:1,ph:'예: 실크 도배, 문틀 필름 5곳'})}${fld('자재',K+'.mat',p.mat||'',{w:1,ph:'예: LX 지인 82500-1'})}</div>${sentLine(p,chg)}<div class="acts full"><button class="btn${p.sent?'':' acc'}" data-act="pmsg" data-list="partners" data-i="${i}">시공 내용 문자</button><button class="btn${chg?' must':''}" data-act="pmsg" data-list="partners" data-i="${i}" data-chg="1"${p.sent?'':' disabled'}>바뀐 일정 문자</button></div><div class="acts full"><button class="btn ink" data-act="gsync">구글캘린더에 등록</button></div>${fold('pt'+p.id,'감리',p.status||'예정',`${sel('진행',K+'.status',p.status||'예정',['예정','시공 중','감리 완료','보수 필요'])}${area('감리 메모',K+'.memo',p.memo,'확인한 내용, 보수 요청')}`)}`,del('partners',i))}).join(''):none('아직 협력업체가 없어요.'))
+  return(s.partners.length?s.partners.map((p,i)=>{const K=`partners.${i}`,L=costs.people.filter(x=>x.kind!=='투입인원'&&x.name),chg=ptChg(p);return box(`${esc(p.kind||'협력업체')} ${esc(p.vendor||'')}`,`${L.length?`<div class="chipw">${L.filter(x=>x.kind===p.kind||x.kind==='기타'||p.kind==='기타').map(x=>`<button class="chp${p.pid===x.id?' on':''}" data-act="ptpick" data-i="${i}" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:''}<div class="grid two2">${sel('공종',K+'.kind',p.kind,PTK)}${fld('업체',K+'.vendor',p.vendor)}${fld('번호',K+'.phone',p.phone||'',{t:'tel',w:1})}${rng('시작일 ~ 마감일',K+'.date',K+'.end')}${fld('시간',K+'.time',p.time||'',{t:'time',w:1})}${fld('시공 범위',K+'.range',p.range||'',{w:1,ph:'예: 거실·주방 천장, 25평'})}${fld('시공 품목',K+'.item',p.item||'',{w:1,ph:'예: 실크 도배, 문틀 필름 5곳'})}${fld('자재',K+'.mat',p.mat||'',{w:1,ph:'예: LX 지인 82500-1'})}</div>${sentLine(p,chg)}<div class="acts full"><button class="btn${p.sent?'':' acc'}" data-act="pmsg" data-list="partners" data-i="${i}">시공 내용 문자</button><button class="btn${chg?' must':''}" data-act="pmsg" data-list="partners" data-i="${i}" data-chg="1"${p.sent?'':' disabled'}>바뀐 일정 문자</button></div><div class="acts full"><button class="btn ink" data-act="gsync">구글캘린더에 등록</button></div>${fold('pt'+p.id,'감리',p.status||'예정',`${sel('진행',K+'.status',p.status||'예정',['예정','시공 중','감리 완료','보수 필요'])}${area('감리 메모',K+'.memo',p.memo,'확인한 내용, 보수 요청')}`)}`,del('partners',i))}).join(''):none('아직 협력업체가 없어요.'))
   +box('업체 추가',`<div class="chipw">${PTK.map(k=>`<button class="chp" data-act="ptadd" data-k2="${k}">+ ${k}</button>`).join('')}</div><p class="note">업체 이름과 번호는 <a href="#people">관리자 › 투입인원·협력업체</a>에 등록해 두세요. 금액은 현장관리 › 현장정보에서 넣어요.</p>`)
   +msgBox('pt')},
 
@@ -1356,7 +1367,7 @@ const todoEv=()=>Object.values(S.todos).filter(t=>pd(t.date)).flatMap(t=>spanD(t
 function todoSheet(x){
   const isNew=!S.todos[x.id];
   if(RO()||x.g){sheet(`<h2>${esc(x.title||'개인 일정')}</h2><dl class="kv"><dt>날짜</dt><dd>${esc(dt(x.date,x.time)+(x.end&&x.end>x.date?' ~ '+dt(x.end):''))}</dd>${x.addr?`<dt>장소</dt><dd>${esc(x.addr)}</dd>`:''}</dl>${x.memo?`<div class="ai pre">${esc(x.memo)}</div>`:''}${x.g&&!RO()?'<p class="note">구글 캘린더에서 넣은 일정이에요. 고치기와 지우기는 구글 캘린더에서 해 주세요.</p>':''}<div class="acts full">${x.g&&!RO()?`<a class="btn acc" href="https://calendar.google.com/calendar/r/day/${x.date.split('-').map(Number).join('/')}" target="_blank" rel="noopener">구글 캘린더에서 고치기</a>`:''}<button class="btn" data-act="close">닫기</button></div>`);return}
-  sheet(`<h2>${isNew?'개인 일정 등록':'개인 일정'}</h2><div class="grid two2"><label class="f w"><span>할 일</span><input id="tdt" value="${esc(x.title)}" placeholder="예: 세무서 방문" autocomplete="off"></label><label class="f"><span>날짜</span><input id="tdd" type="date" value="${esc(x.date)}"></label><label class="f"><span>시간 (없으면 하루 종일)</span><input id="tdh" type="time" value="${esc(x.time)}"></label><label class="f w"><span>끝나는 날 (하루면 비움)</span><input id="tde" type="date" value="${esc(x.end)}"></label><label class="f w"><span>메모</span><textarea id="tdm" class="ag">${esc(x.memo)}</textarea></label></div>${isNew?'':`<label class="sw"><input type="checkbox" id="tdx"${x.done?' checked':''}> 마쳤어요</label>`}<p class="note">구글 캘린더 '${esc(CALN[calFor('me')]||'')}'에도 들어가요. 팀원에게는 안 보여요.</p><div class="acts full"><button class="btn acc" data-act="tdsave" data-id="${esc(x.id)}">저장</button>${isNew?'':`<button class="btn del" data-act="tddel" data-id="${esc(x.id)}">삭제</button>`}<button class="btn" data-act="close">취소</button></div>`)}
+  sheet(`<h2>${isNew?'개인 일정 등록':'개인 일정'}</h2><div class="grid two2"><label class="f w"><span>할 일</span><input id="tdt" value="${esc(x.title)}" placeholder="예: 세무서 방문" autocomplete="off"></label>${rngI('날짜 (여러 날이면 끝나는 날까지)','tdd','tde',x.date,x.end)}<label class="f w"><span>시간 (없으면 하루 종일)</span><input id="tdh" type="time" value="${esc(x.time)}"></label><label class="f w"><span>메모</span><textarea id="tdm" class="ag">${esc(x.memo)}</textarea></label></div>${isNew?'':`<label class="sw"><input type="checkbox" id="tdx"${x.done?' checked':''}> 마쳤어요</label>`}<p class="note">구글 캘린더 '${esc(CALN[calFor('me')]||'')}'에도 들어가요. 팀원에게는 안 보여요.</p><div class="acts full"><button class="btn acc" data-act="tdsave" data-id="${esc(x.id)}">저장</button>${isNew?'':`<button class="btn del" data-act="tddel" data-id="${esc(x.id)}">삭제</button>`}<button class="btn" data-act="close">취소</button></div>`)}
 /* 구글의 '민교 개인일정'에 직접 넣은 일정도 스케줄에 같이 보여준다. 읽기만 한다 */
 let gme={};try{gme=JSON.parse(localStorage.getItem('gnapp-gme')||'{}')}catch(e){}const gmeAt={};
 function gmeLoad(from,to){
@@ -1538,6 +1549,48 @@ function prepGl(s){
 const prepTop=s=>RO()?'':`<section class="bx glb"><div class="bh"><h2>한눈에 보기</h2><span class="note">챙긴 것은 체크</span></div><div data-live="pgl">${prepGl(s)}</div></section>`;
 Object.assign(LV,{bgl:()=>bookGl(cur),pgl:()=>prepGl(cur)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="jump"]');if(!b)return;const t=b.dataset.k2.slice(1),x=[...document.querySelectorAll('#panel>.bx h2')].find(h=>h.textContent.startsWith(t));if(x){const y=x.closest('.bx').getBoundingClientRect().top+window.scrollY-(document.getElementById('tabs').offsetHeight+12);window.scrollTo({top:y,behavior:'smooth'})}});
+/* ---------- 달력 하나로 시작일·마감일 고르기 ----------
+   첫 번째로 누른 날이 시작일, 그 뒤의 날을 누르면 마감일. 하루면 시작일만 누르면 된다.
+   key가 's:'로 시작하면 지금 화면 자료의 자리(시작/마감), 'i:'면 입력 창 안 숨은 칸의 id 두 개다. 마감 자리가 비면 하루만 고른다 */
+let RG=null;
+const rgD=d=>{const x=pd(d);return x?`${x.getMonth()+1}월 ${x.getDate()}일(${wd(d)})`:''},rgN=(a,b)=>Math.round((pd(b)-pd(a))/864e5)+1;
+const rgTxt=(a,b)=>!pd(a)?'날짜를 고르세요':pd(b)&&b!==a?`${rgD(a)} ~ ${rgD(b)}${b>a?` <small>${rgN(a,b)}일</small>`:''}`:rgD(a);
+const rgKeys=k=>k.slice(2).split('|');
+const rgVal=k=>rgKeys(k).map(p=>!p?'':k[0]==='s'?getP(O(),p)||'':(document.getElementById(p)||{}).value||'');
+const rgOn=k=>!!RG&&RG.k===k&&(k[0]==='i'||RG.at===location.hash);
+/* 다른 시공이 있는 날. 지금 고치는 일정은 뺀다 */
+function rgBusy(k){const me=k[0]==='s'?'sites/'+(cur||{}).id:EV&&document.querySelector('.sheet [data-act="evsave"]')?EV.ref:'';return new Set(evts().filter(e=>e.k==='k-w'&&e.o!==me).map(e=>e.d))}
+function rgCal(k,a,b){
+  const one=!rgKeys(k)[1],[y,m]=RG.ym,t0=today(),busy=rgBusy(k),multi=pd(b)&&b>a;
+  const say=one?'날짜를 누르세요':RG.step?`시작 ${rgD(a)}. 이제 <b>마감일</b>을 누르세요`:'<b>시작일</b>을 누르세요';
+  return`<div class="rgc"><div class="rgh"><button type="button" data-act="rgm" data-n="-1" aria-label="이전 달">‹</button><b>${y}.${pad(m+1)}</b><button type="button" data-act="rgm" data-n="1" aria-label="다음 달">›</button></div>
+<div class="rgg">${'일월화수목금토'.split('').map(w=>`<span class="w">${w}</span>`).join('')}${monthCells(y,m).map(x=>{const d=ymd(x),s=d===a,e=multi&&d===b,mid=multi&&d>a&&d<b,sub=s?(multi||RG.step?'시작':one?'선택':'하루'):e?'마감':d===t0?'오늘':'';
+    return`<button type="button" data-act="rgd" data-d="${d}" class="${[x.getMonth()!==m&&'out',x.getDay()===0&&'su',d<t0&&'pa',s&&'s',s&&multi&&'to',e&&'e',mid&&'mid'].filter(Boolean).join(' ')}" aria-label="${rgD(d)}${sub?' '+sub:''}${busy.has(d)?' 다른 시공 있음':''}" aria-pressed="${s||e||mid}"><b>${x.getDate()}</b><small>${sub}</small>${busy.has(d)?'<i></i>':''}</button>`}).join('')}</div>
+<p class="rgs" role="status">${say}</p><div class="rgf"><span class="rgl"><i></i>다른 시공 있는 날</span>${k[0]==='s'&&pd(a)?'<button type="button" class="btn sm" data-act="rgx">날짜 지우기</button>':''}<button type="button" class="btn sm${RG.step?' acc':''}" data-act="rgo">${RG.step?'하루만':'닫기'}</button></div></div>`}
+const rgIn=(k,l,a,b)=>{const on=rgOn(k);return`<span class="rgt">${l}</span><button type="button" class="rgb${pd(a)?'':' no'}" data-act="rgo" aria-expanded="${on}"><span>${rgTxt(a,b)}</span><em>${on?'닫기':'달력'}</em></button>${pd(b)&&b<a?'<p class="snt bad">마감일이 시작일보다 빨라요</p>':''}${on?rgCal(k,a,b):''}`};
+/* 화면 자료용 */
+const rng=(l,s,e)=>{const k=`s:${s}|${e}`,[a,b]=rgVal(k);return RO()?`<div class="f w"><span>${l}</span><div class="rgb ro"><span>${pd(a)?rgTxt(a,b):'미정'}</span></div></div>`:`<div class="f w rg" data-rg="${k}" data-l="${l}">${rgIn(k,l,a,b)}</div>`};
+/* 입력 창용. type=hidden은 바뀐 것을 알 수 없어서 숨긴 글자 칸을 쓴다. 창을 새로 열면 달력은 접혀 있다 */
+const rngI=(l,s,e,a,b,keep)=>{const k=`i:${s}|${e}`;if(!keep&&rgOn(k))RG=null;return`<div class="f w"><input id="${s}" value="${esc(a||'')}" hidden>${e?`<input id="${e}" value="${esc(b||'')}" hidden>`:''}<div class="rg" data-rg="${k}" data-l="${l}">${rgIn(k,l,a||'',b||'')}</div></div>`};
+function rgDraw(k,act,d){
+  /* 화면을 다시 그려도 누르던 자리가 움직이지 않게 한다 */
+  const top=()=>document.querySelector(`[data-rg="${k}"]`)?.getBoundingClientRect().top,y0=top();
+  if(k[0]==='s'){const o=O();if(d!=null){if(/^sched/.test(k.slice(2)))rSite();else rePanel()}else{const q=document.querySelector(`[data-rg="${k}"]`);if(q&&o)q.innerHTML=rgIn(k,q.dataset.l,...rgVal(k))}}
+  else{const q=document.querySelector(`.sheet [data-rg="${k}"]`);if(q)q.innerHTML=rgIn(k,q.dataset.l,...rgVal(k))}
+  if(k[0]==='s'){const y1=top();if(y0!=null&&y1!=null)window.scrollBy(0,y1-y0)}
+  const q=document.querySelector(`[data-rg="${k}"]`),f=q&&(act==='rgd'&&d&&q.querySelector(`[data-d="${d}"]`)||act==='rgm'&&q.querySelector(`[data-act="rgm"][data-n="${RG.n}"]`)||q.querySelector('.rgb'));f&&f.focus({preventScroll:true})}
+function rgPut(k,v){const P=rgKeys(k);
+  if(k[0]==='s'){const o=O();P.forEach((p,i)=>p&&setP(o,p,v[i]));saveO();schedChanged(o)}
+  else{P.forEach((p,i)=>{if(p)document.getElementById(p).value=v[i]});document.querySelector('.sheet').dataset.touch='1'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="rg"]'),q=b&&b.closest('[data-rg]');if(!q||RO())return;const k=q.dataset.rg,a=b.dataset.act,one=!rgKeys(k)[1],[s,en]=rgVal(k);
+  if(a==='rgo'){if(rgOn(k))RG=null;else{const x=pd(s)||new Date(),old=RG;RG={k,at:location.hash,step:0,ym:[x.getFullYear(),x.getMonth()]};if(old&&old.k!==k)rgDraw(old.k)}rgDraw(k,a);return}
+  if(!rgOn(k))return;
+  if(a==='rgm'){const x=new Date(RG.ym[0],RG.ym[1]+ +b.dataset.n,1);RG.ym=[x.getFullYear(),x.getMonth()];RG.n=b.dataset.n;rgDraw(k,a)}
+  else if(a==='rgx'){RG=null;rgPut(k,['','']);rgDraw(k,a,'')}
+  else if(a==='rgd'){const d=b.dataset.d;
+    if(RG.step&&d>=s){RG=null;rgPut(k,[s,d>s?d:''])}
+    else{if(one)RG=null;else{RG.step=1;const x=pd(d);RG.ym=[x.getFullYear(),x.getMonth()]}rgPut(k,[d,''])}
+    rgDraw(k,a,d)}});
 /* ---------- 스케줄: 그날 일정 창과 일정 하나 확인·수정 ---------- */
 const wide=()=>window.innerWidth>=1000;
 const evRow=x=>{const t=evTm(x);return`<a class="ev" href="${x.act?'#sched':x.href}" ${x.act?`data-act="${x.act}" data-id="${esc(x.id)}"`:`data-act="evo" data-o="${esc(x.o)}" data-w="${esc(x.ed[0])}" data-id="${esc(x.ed[1]||'')}"`}><div class="d"><span class="ec ${x.k}" style="font-size:12px">${esc(x.l.split(' ')[0])}</span></div><div><div class="l">${t&&t[0]?`<b class="tm">${t[0]}</b> `:''}${esc(t?t[1]:x.l.split(' ').slice(1).join(' '))}</div>${x.sub?`<div class="s">${esc(x.sub)}</div>`:''}</div></a>`};
@@ -1554,14 +1607,12 @@ function openGoDay(){if(!goDay||view!=='sched'||mode==='loading'||DW)return;goDa
 /* 일정 종류마다 고칠 칸: [이름, 자리, 종류, 넓게]. 자리는 자료 o 안의 경로 */
 function evDef(o,kind,w,id){
   const at=(l)=>{const a=getP(o,l)||[],i=a.findIndex(x=>x.id===id);return i<0?null:l+'.'+i};
-  if(w==='build')return{t:thOnly(thOf(o))?'온도조절기 시공':'시공',tab:'book',F:[['시작일','sched.start','date'],['시작 시간','sched.time','time'],['종료일 (하루면 비움)','sched.end','date',1],['현장 특이사항','field.note','area']]};
-  if(w==='plan')return{t:'시공 희망일',tab:'book',F:[['희망일','sched.planDate','date',1]]};
+  if(w==='build')return{t:thOnly(thOf(o))?'온도조절기 시공':'시공',tab:'book',F:[['시작일','sched.start','date'],['시작 시간','sched.time','time',1],['마감일','sched.end','end'],['현장 특이사항','field.note','area']]};
   if(w==='thermo'){const c=!TEAM()&&consultOf(o);return{t:'온도조절기 시공',tab:'field',own:c?['consults',c]:null,auto:o.sched.start,F:[['시공일','thermo.date','date'],['시간','thermo.time','time']]}}
   if(w==='pay')return PAYS.some(x=>x[0]===id)&&{t:PAYS.find(x=>x[0]===id)[1],tab:'finish',F:[['받을 날','pay.'+id+'.date','date'],['금액(원)','pay.'+id+'.amount','num'],['입금 완료','pay.'+id+'.paid','ck']]};
-  if(w==='cplan')return{t:'시공 희망일',F:[['희망일','planDate','date',1]]};
   const p=at({close:'closes',pt:'partners',after:'after',as:'as',entry:'entries'}[w]);if(!p)return null;const x=getP(o,p),i=+p.split('.')[1];
   return{close:{t:`${i+2}차시공`,tab:'second',F:[['날짜',p+'.date','date'],['시간',p+'.time','time'],['할 일',p+'.memo','area']]},
-    pt:{t:[x.kind||'협력업체',x.vendor].filter(Boolean).join(' '),tab:'partner',F:[['시작일',p+'.date','date'],['시간',p+'.time','time'],['마감일 (하루면 비움)',p+'.end','date',1],['시공 범위',p+'.range','text',1],['시공 품목',p+'.item','text',1]]},
+    pt:{t:[x.kind||'협력업체',x.vendor].filter(Boolean).join(' '),tab:'partner',F:[['시작일',p+'.date','date'],['시간',p+'.time','time',1],['마감일',p+'.end','end'],['시공 범위',p+'.range','text',1],['시공 품목',p+'.item','text',1]]},
     after:{t:x.kind+'상담',tab:'consult',F:[['날짜',p+'.date','date'],['시간',p+'.time','time'],['내용',p+'.memo','area'],['상담 마침',p+'.done','ck']]},
     as:{t:'A/S',tab:'manage',F:[['방문일',p+'.date','date',1],['내용',p+'.t','area'],['처리 완료',p+'.done','ck']]},
     entry:{t:x.kind+'상담',F:[['날짜',p+'.date','date'],['시간',p+'.time','time'],['요약',p+'.summary','area']]}}[w]}
@@ -1570,13 +1621,13 @@ function evOpen(ref,w,id){
   const [kind,oid]=ref.split('/'),o=S[kind]&&S[kind][oid],D=o&&evDef(o,kind,w,id);if(!D){toast('일정이 바뀌었거나 지워졌어요');dayBack();return}
   const src=D.own?D.own[1]:o,site=kind==='sites',ph=site?o.info.phone:o.phone,ad=site?o.info.address:o.addr,val=k=>{const v=getP(src,k);return v||(D.auto&&/\.date$/.test(k)?D.auto:v)};EV={ref,w,id,nm:o.name||'',ad:ad||'',was:D.F.map(([,k])=>val(k)??'')};
   if(D.tab==='consult')cSub='post';
-  sheet(`<h2>${esc(D.t)}</h2><div class="grid" style="margin-bottom:12px"><label class="f w"><span>${site?'현장 이름':'고객 이름'}</span><input id="evn" value="${esc(EV.nm)}" autocomplete="off"></label><label class="f w"><span>주소</span><input id="eva" value="${esc(EV.ad)}" autocomplete="off"></label></div>${quick(ph,ad)}<div class="grid two2" style="margin-top:12px">${D.F.map(([l,k,t,w2],i)=>t==='ck'?'':t==='area'?`<label class="f w"><span>${l}</span><textarea class="ag" id="ev${i}">${esc(val(k))}</textarea></label>`:`<label class="f${w2?' w':''}"><span>${l}</span><input id="ev${i}" type="${t==='num'?'text':t}"${t==='num'?' inputmode="numeric"':''} value="${esc(val(k))}"></label>`).join('')}</div>${D.F.map(([l,k,t],i)=>t==='ck'?`<label class="sw"><input type="checkbox" id="ev${i}"${val(k)?' checked':''}> <span>${l}</span></label>`:'').join('')}
+  sheet(`<h2>${esc(D.t)}</h2><div class="grid" style="margin-bottom:12px"><label class="f w"><span>${site?'현장 이름':'고객 이름'}</span><input id="evn" value="${esc(EV.nm)}" autocomplete="off"></label><label class="f w"><span>주소</span><input id="eva" value="${esc(EV.ad)}" autocomplete="off"></label></div>${quick(ph,ad)}<div class="grid two2" style="margin-top:12px">${D.F.map(([l,k,t,w2],i)=>t==='ck'||t==='end'?'':D.F[i+2]&&D.F[i+2][2]==='end'?rngI('시작일 ~ 마감일','ev'+i,'ev'+(i+2),val(k),val(D.F[i+2][1])):t==='area'?`<label class="f w"><span>${l}</span><textarea class="ag" id="ev${i}">${esc(val(k))}</textarea></label>`:`<label class="f${w2?' w':''}"><span>${l}</span><input id="ev${i}" type="${t==='num'?'text':t}"${t==='num'?' inputmode="numeric"':''} value="${esc(val(k))}"></label>`).join('')}</div>${D.F.map(([l,k,t],i)=>t==='ck'?`<label class="sw"><input type="checkbox" id="ev${i}"${val(k)?' checked':''}> <span>${l}</span></label>`:'').join('')}
 <div class="acts full"><button class="btn acc" data-act="evsave">저장</button><a class="btn ink" href="#${site?'site-':'c-'}${esc(oid)}"${D.tab?` data-tabgo="${D.tab}"`:''}>${site?'현장':'상담'} 열기</a></div><div class="acts full"><button class="btn" data-act="evday">그날 일정으로</button></div>`).classList.add('evs');grow(document.querySelector('.sheet'))}
 function evSave(){
   const {ref,w,id,was}=EV,[kind,oid]=ref.split('/'),o=S[kind][oid],D=o&&evDef(o,kind,w,id);if(!D){toast('일정이 바뀌었거나 지워졌어요');dayBack();return}
   const src=D.own?D.own[1]:o,V=D.F.map(([,,t],i)=>{const e=document.getElementById('ev'+i);return t==='ck'?e.checked:t==='num'?digits(e.value):e.value}),d=V[0];
   if(!pd(d)){toast('날짜를 골라 주세요');return}
-  if(w==='build'||w==='pt'){const e=V[2];if(e&&e<d){toast((w==='pt'?'마감일':'종료일')+'이 시작일보다 빨라요');return}}
+  if(w==='build'||w==='pt'){const e=V[2];if(e&&e<d){toast('마감일이 시작일보다 빨라요');return}}
   /* 내가 바꾼 칸만 적는다. 창을 열어 둔 사이 다른 기기에서 고친 칸은 건드리지 않는다 */
   let n=0,m=0;const nm=document.getElementById('evn').value.trim(),ad=document.getElementById('eva').value.trim(),site=kind==='sites';
   if(nm!==EV.nm.trim()){o.name=nm;m++}
@@ -1591,6 +1642,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
    날짜는 스케줄에서 고른 날. 없는 고객·현장은 자동으로 만들고, 주소는 문자에서 찾는다. 자세한 내용은 나중에 그 화면에서 넣는다 */
 const QKS=[['build','시공'],['close','2차시공'],['pt:도배','도배'],['thermo','온도조절기'],['ct:쇼룸','쇼룸상담'],['ct:현장','현장상담'],['as','A/S'],['pt:필름','필름'],['pt:목공','목공'],['pt:전기','전기'],['pt:기타','기타 업체']];
 let QK=null;
+/* 여러 날 걸릴 수 있는 일정 */
+const qkSpan=k=>k==='build'||/^pt:/.test(k);
 const qkOpenSite=s=>!(s.done&&s.doneDate);
 /* 번호의 주인: 상담과 현장. 마감하지 않은 현장을 먼저 고른다 */
 function qkFind(d){const L=Object.values(S.sites).filter(s=>digits(s.info.phone)===d||s.consultId===d).sort((a,b)=>qkOpenSite(b)-qkOpenSite(a)||((a.sched.start||'')<(b.sched.start||'')?1:-1)),c=S.consults[d]||L[0]&&consultOf(L[0])||null;return{c,s:L[0]||c&&S.sites[c.siteId]||null}}
@@ -1600,27 +1653,27 @@ function qkHint(){
     if(s)return`<p class="note">등록된 현장이에요: <b>${esc(s.name||'현장')}</b></p>`;
     if(c)return`<p class="note">등록된 고객이에요: <b>${esc(who(c))}</b></p>`;
     const x=smsAdrOf({phone:d,siteId:''});return`<p class="note">${x?`새 고객 · 문자에서 찾은 주소: <b>${esc(x.a)}</b>`:smsL.last?'새 고객이에요. 주소는 문자에서 찾아 넣을게요. 문자에 없으면 비워 둬요.':'새 고객이에요. 주소는 비워 두고 등록해요.'}</p>`}
-const qkTake=()=>{const V=x=>{const e=document.getElementById(x);return e?e.value:null};if(V('qph')!=null)QK.ph=V('qph');if(V('qtm')!=null)QK.tm=V('qtm');if(V('qmm')!=null)QK.mm=V('qmm')};
+const qkTake=()=>{const V=x=>{const e=document.getElementById(x);return e?e.value:null};if(V('qph')!=null)QK.ph=V('qph');if(V('qtm')!=null)QK.tm=V('qtm');if(V('qmm')!=null)QK.mm=V('qmm');if(V('qd'))QK.d=V('qd');if(V('qe')!=null)QK.e=V('qe')};
 function qkSheet(){
   const k=QK.k,th=k==='thermo'&&(()=>{const {c,s}=qkWho();return s?thOf(s):c?c.thermo:thermo0()})();
-  sheet(`<h2>일정 등록</h2><p class="qkd"><b>${esc(dlabel(QK.d))}</b><span class="note">다른 날이면 달력에서 그 날을 먼저 누르세요</span></p>
+  sheet(`<h2>일정 등록</h2><div style="margin-bottom:10px">${qkSpan(k)?rngI('시작일 ~ 마감일','qd','qe',QK.d,QK.e,1):rngI('날짜','qd','',QK.d,'',1)}</div>
 <div class="chipw">${QKS.map(([v,n])=>`<button type="button" class="chp${k===v?' on':''}" data-act="qkk" data-k2="${v}" aria-pressed="${k===v}">${n}</button>`).join('')}<button type="button" class="chp" data-act="tnew">개인 일정</button></div>
 <label class="f w" style="margin-top:12px"><span>고객 전화번호</span><input id="qph" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" value="${esc(QK.ph)}"></label><div id="qkw">${qkHint()}</div>
 ${th&&!thHas(th)?`<div class="f w"><span>설치 공간 (제품은 나중에 골라요)</span><div class="chipw" style="margin-top:4px">${TROOM.map(r=>`<button type="button" class="chp${QK.rooms.includes(r)?' on':''}" data-act="qkroom" data-k2="${r}">${r}</button>`).join('')}</div></div>`:''}
 <div class="grid two2" style="margin-top:10px">${k==='as'?'':`<label class="f"><span>시간</span><input id="qtm" type="time" value="${esc(QK.tm)}"></label>`}<label class="f${k==='as'?' w':''}"><span>메모 (없어도 돼요)</span><input id="qmm" value="${esc(QK.mm)}" autocomplete="off"></label></div>
 <div class="acts full"><button class="btn acc" data-act="qksave">등록</button><button class="btn" data-act="close">취소</button></div><p class="note">자세한 내용은 등록한 뒤 일정을 눌러 넣으면 돼요.</p>`).classList.add('evs')}
-function qkOpen(){QK={k:'build',d:selDay||today(),ph:'',tm:'',mm:'',rooms:[]};qkSheet()}
+function qkOpen(){RG=null;QK={k:'build',d:selDay||today(),e:'',ph:'',tm:'',mm:'',rooms:[]};qkSheet()}
 
 /* 상담은 있는데 현장이 없으면 가장 알맞은 상담으로 현장을 만든다(견적·도면도 넘어간다) */
 function qkSite(c,st){const es=c.entries.slice().sort((a,b)=>a.date<b.date?1:-1),e=es.find(x=>x.est.items.length||x.est.pages.length)||es.find(x=>x.kind!=='전화')||es[0],was=curC;curC=c;doConfirm(e?e.id:'',{q:!!c.quote.items.length,...st});curC=was;return S.sites[c.siteId]}
 function qkSave(how){
-  const {k,d,tm,mm}=QK,[a,b]=k.split(':'),ph=digits(QK.ph);let {c,s}=qkWho(),fresh=false;
+  const {k,d,tm,mm}=QK,en=qkSpan(k)&&QK.e>d?QK.e:'',[a,b]=k.split(':'),ph=digits(QK.ph);let {c,s}=qkWho(),fresh=false;
   if(!/^0\d{8,10}$/.test(ph)){toast('전화번호를 확인해 주세요');return}
   if(k==='thermo'&&!thHas(s?thOf(s):c?c.thermo:thermo0())&&!QK.rooms.length){toast('설치 공간을 하나 이상 골라 주세요');return}
   const shut=s&&!qkOpenSite(s);
   /* 이미 잡힌 시공을 말없이 옮기지 않는다 */
   if(k==='build'&&s&&!how&&(shut||s.sched.start&&s.sched.start!==d)){
-    sheet(`<h2>${shut?'마감한 현장이 있어요':'이미 잡힌 시공이 있어요'}</h2><p><b>${esc(s.name||'현장')}</b><br>시공 ${esc(s.sched.start?schedTxt(s):'날짜 없음')}</p><p>${esc(dlabel(d))} 일정을 어떻게 넣을까요?</p><div class="acts full"><button class="btn acc" data-act="qkgo" data-k2="close">2차시공으로 추가</button></div><div class="acts full">${shut?'<button class="btn" data-act="qkgo" data-k2="new">새 현장으로 등록</button>':'<button class="btn" data-act="qkgo" data-k2="move">시공 날짜를 이날로 바꾸기</button>'}</div><div class="acts full"><button class="btn" data-act="qkback">이전</button></div>`);return}
+    sheet(`<h2>${shut?'마감한 현장이 있어요':'이미 잡힌 시공이 있어요'}</h2><p><b>${esc(s.name||'현장')}</b><br>시공 ${esc(s.sched.start?schedTxt(s):'날짜 없음')}</p><p>${esc(dlabel(d))} 일정을 어떻게 넣을까요?</p>${en?'<p class="note">2차시공은 시작일 하루만 들어가요.</p>':''}<div class="acts full"><button class="btn acc" data-act="qkgo" data-k2="close">2차시공으로 추가</button></div><div class="acts full">${shut?'<button class="btn" data-act="qkgo" data-k2="new">새 현장으로 등록</button>':'<button class="btn" data-act="qkgo" data-k2="move">시공 날짜를 이날로 바꾸기</button>'}</div><div class="acts full"><button class="btn" data-act="qkback">이전</button></div>`);return}
   const kind=how==='close'?'close':a;
   if(how==='new'){const o=s;s=blank(o.info.address||o.name);Object.assign(s.info,{customer:o.info.customer,phone:o.info.phone,address:o.info.address});normS(s);S.sites[s.id]=s}
   else if(!c&&!s){c=normC({id:ph,phone:ph,entries:[]});S.consults[ph]=c;smsFill(c);fresh=true;if(kind!=='ct')save('consults',c)}
@@ -1632,11 +1685,11 @@ function qkSave(how){
     if(th&&!thHas(s?thOf(s):c.thermo)){const t=s?thOf(s):c.thermo;t.rooms=QK.rooms.map(r=>({r,p:''}));if(fresh)t.only='온도조절기만'}
     if(!s)s=qkSite(c,kind==='build'||th&&fresh?{start:d,time:tm}:{});
     if(kind==='build'){
-      if(s.sched.end&&s.sched.start){const n=Math.round((pd(s.sched.end)-pd(s.sched.start))/864e5),x=pd(d);x.setDate(x.getDate()+n);s.sched.end=ymd(x)}
+      if(en)s.sched.end=en;else if(s.sched.end&&s.sched.start){const n=Math.round((pd(s.sched.end)-pd(s.sched.start))/864e5),x=pd(d);x.setDate(x.getDate()+n);s.sched.end=ymd(x)}
       s.sched.start=d;if(tm)s.sched.time=tm;if(mm)s.field.note=[s.field.note,mm].filter(Boolean).join('\n')}
     else if(th){const t=thOf(s);if(thOnly(t)){s.sched.start=d;if(tm)s.sched.time=tm}else{t.date=d;t.time=tm}if(mm)s.field.note=[s.field.note,mm].filter(Boolean).join('\n');const o=consultOf(s);if(o)save('consults',o)}
     else if(kind==='close'){let x=s.closes.find(x=>!x.date);if(!x)s.closes.push(x={id:uid()});Object.assign(x,{date:d,time:tm,memo:[x.memo,mm].filter(Boolean).join('\n')})}
-    else if(kind==='pt'){let x=s.partners.find(x=>!x.date&&x.kind===b);if(!x)s.partners.push(x={id:uid(),kind:b,vendor:'',qty:'1',unit:'',cost:'',price:'',status:'예정',memo:'',inEst:false});x.date=d;x.time=tm;if(mm)x.range=[x.range,mm].filter(Boolean).join(', ')}
+    else if(kind==='pt'){let x=s.partners.find(x=>!x.date&&x.kind===b);if(!x)s.partners.push(x={id:uid(),kind:b,vendor:'',qty:'1',unit:'',cost:'',price:'',status:'예정',memo:'',inEst:false});x.date=d;x.end=en;x.time=tm;if(mm)x.range=[x.range,mm].filter(Boolean).join(', ')}
     else if(kind==='as')s.as.unshift({id:uid(),date:d,t:mm,done:false});
     save('sites',s);if(kind==='build'||kind==='pt')schedChanged(s);if(th)teamLater()}
   /* 번호로 지난 통화와 문자 주소를 찾는다 */
@@ -1656,7 +1709,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="qk"]
 /* ---------- 고치다가 나갈 때 저장할지 묻기 ----------
    현장·상담 같은 화면은 고치는 대로 저장된다(앱이 꺼져도 안 잃게). 나갈 때 물어서 '저장 안 함'이면 들어오기 전으로 되돌린다.
    되돌리는 것은 사용자가 칸에 넣거나 고른 것뿐이다. 그 사이 자동으로 들어온 녹음·문자·캘린더 기록은 그대로 둔다 */
-const BK_ACT=new Set(['setv','throom','thdel','thprod','thset','afadd','must','mustall','mustno','crewadd','crewtog','crewown','ptpick','memoadd','estmat','pplus','add','prepadd','madd','dladd','ptadd','fadd','cadd','asadd','citem','vat','iadd','padd','invcancel','qadd','qdel','tadd','tdelyes','eadd']),
+const BK_ACT=new Set(['setv','throom','thdel','thprod','thset','afadd','rgd','rgx','must','mustall','mustno','crewadd','crewtog','crewown','ptpick','memoadd','estmat','pplus','add','prepadd','madd','dladd','ptadd','fadd','cadd','asadd','citem','vat','iadd','padd','invcancel','qadd','qdel','tadd','tdelyes','eadd']),
   /* 되돌리면 안 되는 단계. 여기까지 고친 것은 저장한 것으로 본다 */
   BK_DONE=new Set(['confirm','endsec','endday','sdone','qsite','delyes','cdelyes','invdelyes','vdelyes']);
 let W=null;
