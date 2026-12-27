@@ -69,10 +69,6 @@ h3{font-size:15px;margin:14px 0 8px}
 .dk::placeholder{color:#8e897e}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-top:6px}
 .nm{flex:1;background:transparent;border:0;border-bottom:1px solid #4a4740;color:#fff;font-size:clamp(22px,5.5vw,30px);font-weight:800;letter-spacing:-.02em;padding:6px 0;margin-top:8px;width:100%}
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:14px}
-.steps button{border:0;min-height:44px;border-radius:6px;background:#2c2a27;color:#cfcac0;font-size:13px;font-weight:600;padding:0 2px;white-space:nowrap}
-.steps button.past{background:#4a4740;color:#fff}
-.steps button.cur{background:var(--acc);color:#1b1a17}
 .pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:18px}
 .stg{border:0;border-radius:8px;background:#2c2a27;color:#fff;padding:10px 4px 8px;text-align:center;min-height:64px}
 .stg b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -257,11 +253,7 @@ textarea.ag{overflow:hidden;resize:none}
 .rad{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
 .rad input{width:22px;height:22px;flex:none;accent-color:#1b1a17}
 @media(max-width:420px){.mcal button{min-height:74px}.ec{font-size:10px}}
-.steps span{min-height:40px;border-radius:6px;background:#2c2a27;color:#8e897e;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-.steps span.past{background:#4a4740;color:#fff}.steps span.cur{background:var(--acc);color:#1b1a17;font-weight:800}
 .fc{border:2px solid var(--ink);border-radius:14px;padding:14px;margin-bottom:16px}.fl{font-size:13px;color:var(--mut);font-weight:700;margin-top:12px}.fl:first-child{margin-top:0}.fv{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}.fv a{text-decoration:none}input.bigd{font-size:18px!important;font-weight:700;min-height:50px!important}
-.steps button.cur{border:0;border-radius:6px;background:var(--acc);color:#1b1a17;font-weight:800;font-size:13px;min-height:40px}
-.steps{grid-template-columns:repeat(5,minmax(0,1fr))}
 
 /* 연락 줄 · 접는 칸 · 상담 화면 */
 .talk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 14px}
@@ -348,7 +340,6 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;paddin
 .qk>*{min-height:54px;border-radius:12px;border:0;background:var(--panel);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;text-decoration:none}
 .dtop .qk>*{background:#2c2a27;color:#fff}
 .hd1{color:#cfcac0;font-size:15px;margin-top:6px}
-.steps{gap:4px}.steps span,.steps button.cur{min-height:34px;border-radius:8px}
 /* 탭 */
 .tabs{background:var(--bg);gap:4px;padding:8px max(10px,2.5vw)}
 .tab{min-height:44px;border:0;background:none;border-radius:10px;color:var(--mut);font-size:14.5px}
@@ -432,11 +423,10 @@ body{padding:0 0 32px 104px}
 .bn a{min-height:76px;font-size:14px}.bn a:hover{color:var(--ink)}
 .bn a.on::before{left:0;right:auto;top:14px;bottom:14px;width:4px;height:auto;border-radius:0 4px 4px 0}
 .wrap{max-width:none}
-.top,.dtop,.tabs,.sec{padding-inline:max(28px,calc((100% - 1320px)/2))}
+.top,.dtop,.tabs.t3,.tb1,.tb2,.sec{padding-inline:max(28px,calc((100% - 1320px)/2))}
 .sec{padding-top:20px}
 .toast{bottom:32px;margin-left:52px}
 .sheet>div{max-width:620px;padding:24px}.sheet.wide1>div{max-width:920px}
-.tabs{grid-template-columns:repeat(8,minmax(0,1fr))}
 .tab:hover:not(.on){background:var(--soft)}
 .dtop .qk{max-width:620px}.dtop .talk{max-width:620px}
 .kt{max-width:620px}
@@ -460,10 +450,20 @@ body[data-view=admin] .lst{display:grid;grid-template-columns:repeat(2,minmax(0,
 body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash] .sec>*,body[data-view=after] .sec>*,body[data-view=inv] .sec>*,body[data-view=vendor] .sec>*,body[data-view=mat] .sec>*{max-width:900px}
 .scr{max-height:60vh}
 }
+/* 현장 탭 두 줄: 윗줄(상담·예약·준비·협력)은 검은 머리에 이어 붙인다 */
+.tabs.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs.t2{display:block;padding:0}
+.tb1,.tb2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px max(10px,2.5vw)}.tb1{background:var(--band);padding-top:0}
+@media(min-width:1000px){.tb1,.tb2{padding-inline:max(28px,calc((100% - 1320px)/2))}}
+.tb1 .tab{background:#2c2a27;color:#fff}.tb1 .tab.on{background:var(--acc);color:#1b1a17}.tb1 .tab sup,.tb1 .tab.on sup{color:inherit;opacity:.75}
+@media(hover:hover){.tb1 .tab:hover:not(.on){background:#3a3732}}
+.cpi{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:#2c2a27;color:#fff;display:grid;place-items:center}.cpi .ico{width:20px;height:20px}
+.cpl{display:flex;align-items:center;gap:10px;margin-top:8px}.cpl b{font-size:18px}.cpl span{font-size:16px;min-width:0;overflow-wrap:anywhere}.dkr{display:flex;align-items:center;gap:8px}
+.dtop .qk .qst{background:none;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}.qst small{font-size:12px;font-weight:600}.qst b{font-size:15px}
+.usr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1fr);gap:6px 8px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}.usr:first-of-type{border-top:0}.usr>div{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px}.usr .note{margin:0;white-space:nowrap}.usr label span{display:block;font-size:13px;color:var(--mut)}.usr>b{text-align:right;min-height:44px;display:flex;align-items:center;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.smb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.smb.r{justify-content:flex-end}.smd{height:auto;min-height:44px;padding:6px 12px;white-space:normal;text-align:left}.smd small{display:block;font-weight:500}
 /* 함께 쓰기 */
 .k-me{background:#e4dcf3;color:#43307a}
 .pipe.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tm .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pre{overflow-wrap:anywhere}
 .ro .dnm{display:none}
 .ro .ln b{white-space:normal;text-align:right}
@@ -533,8 +533,8 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 <script>
 {
 /* ---------- 기본 ---------- */
-const STAGES=['상담','준비','시공','마감','사후관리'],STAGE_TAB=['consult','prep','field','finish','manage'];
-const TABS=[['consult','상담관리'],['book','예약관리'],['prep','준비사항'],['field','현장시공'],['partner','협력업체'],['second','2차시공'],['finish','현장마감'],['manage','현장관리']];
+const STAGES=['상담','준비','시공','마감','사후관리'],STAGE_NOW=['상담 중','준비 중','시공 중','마감 중','사후관리'];
+const TABS=[['consult','상담'],['book','예약'],['prep','준비'],['partner','협력'],['field','현장시공'],['second','2차시공'],['finish','현장마감'],['manage','현장관리']];
 const WEEK=['일','월','화','수','목','금','토'],KINDS=['전화','쇼룸','현장'];
 const ROOMS=['거실','주방','안방','작은방1','작은방2','작은방3','알파룸','복도','현관','드레스룸','사용자 지정'];
 const LENS=['1200','900','600','400'],SIDES=[['L','좌'],['R','우'],['T','위'],['B','아래']];
@@ -575,7 +575,7 @@ function fill(o,d){for(const k in d){if(o[k]==null||typeof o[k]!==typeof d[k]||A
 function normE(e){fill(e,entry(e.kind||'전화',e.date));if(e.kind==='현장 상담')e.kind='현장';if(!KINDS.includes(e.kind))e.kind='전화';e.est.items.forEach(it=>fill(it,{name:'',qty:'1',price:''}));return e}
 const thermo0=()=>({only:'조명과 함께',rooms:[],heat:'',boiler:'',boilerPh:[],con:false,distPh:[],valve:'',valveTx:'',insN:'',actN:'',utp:'',date:'',time:''}),quote0=()=>({items:[],note:'',nt:0,no:{},off:{}});
 function normC(c){if(c.apt&&!c.addr)c.addr=c.apt;fill(c,{phone:c.id||'',name:'',contactName:'',addr:'',status:0,memo:'',sends:[],siteId:'',photos:[],planDate:'',planText:'',wall:'',driveIds:[],entries:[],finalEid:'',gcal:{},created:today(),dep:{amount:'',date:'',paid:false,acct:''},thermo:thermo0(),quote:quote0()});if(c.status===1)c.status=0;c.entries.forEach(e=>{normE(e);if(/^\[(주소|이름|희망일|요약)\][\s\S]*^\[텍스트\]/m.test(e.transcript)){const x=e.transcript;e.transcript='';putTalk(c,e,x)}});return c}
-function siteDef(){return{name:'',stage:0,created:today(),consultId:'',info:{customer:'',phone:'',address:'',memo:'',phones:[]},calls:[],sched:{consultDate:'',planDate:'',start:'',end:'',time:'',endTime:'',memo:''},closes:[],closeMemo:'',done:false,doneDate:'',sign:null,est:est0(),adds:[],after:[],musts:[],talkNote:'',aiNote:'',ended:null,pay:{total:'',dep:{amount:'',date:'',paid:false},p1:{amount:'',date:'',paid:false},p2:{amount:'',date:'',paid:false},bal:{date:'',paid:false}},prep:{work:[],matOk:{},protect:'바닥+엘리베이터',protectMemo:'',smart:false,items:[],smartItems:[],smartMemo:''},field:{pwCommon:'',pwHome:'',hours:'',parking:'',note:''},checks:{before:[],after:[]},mat:{wells:[],t5s:[],sensors:[],curtains:[],sink:{lens:L0(),slim:''},shoe:{sensor:'없음',lens:L0()},bath:{sensor:'없음',lens:L0()},dls:[],fans:[],etc:[],temp:''},plans:[],planNote:'',partners:[],crew:[],finish:[],care:{recontact:'',asEnd:'',review:'',memo:'',memos:[]},as:[],costs:[],photos:[],gcal:{},sends:[],thermo:thermo0(),quote:quote0()}}
+function siteDef(){return{name:'',stage:0,created:today(),consultId:'',info:{customer:'',phone:'',address:'',memo:'',phones:[]},calls:[],sched:{consultDate:'',planDate:'',start:'',end:'',time:'',endTime:'',memo:''},closes:[],closeMemo:'',done:false,doneDate:'',sign:null,est:est0(),adds:[],after:[],musts:[],talkNote:'',aiNote:'',ended:null,pay:{total:'',dep:{amount:'',date:'',paid:false},p1:{amount:'',date:'',paid:false},p2:{amount:'',date:'',paid:false},bal:{date:'',paid:false}},prep:{work:[],matOk:{},protect:'바닥+엘리베이터',protectMemo:'',smart:false,items:[],smartItems:[],smartMemo:''},field:{pwCommon:'',pwHome:'',hours:'',parking:'',note:''},checks:{before:[],after:[]},mat:{wells:[],t5s:[],sensors:[],curtains:[],sink:{lens:L0(),slim:''},shoe:{sensor:'없음',lens:L0()},bath:{sensor:'없음',lens:L0()},dls:[],fans:[],etc:[],temp:''},plans:[],planNote:'',partners:[],crew:[],finish:[],care:{recontact:'',asEnd:'',review:'',memo:'',memos:[]},as:[],costs:[],photos:[],gcal:{},sends:[],thermo:thermo0(),quote:quote0(),use:{}}}
 function blank(name){const s=siteDef();s.id=uid();s.name=name||'';s.prep.work=WORKS.map(([k])=>({k,on:false,qty:'',t:''}));Object.entries(PREP0).forEach(([c,a])=>a.forEach(t=>s.prep.items.push({cat:c,t,txt:'',qty:'',done:false})));s.v2=1;s.checks.before=BEFORE0.map(t=>({t,done:false}));s.checks.after=AFTER0.map(t=>({t,done:false}));s.prep.smartItems=SMART0.map(t=>({t,done:false}));return s}
 function normS(s){const old=Array.isArray(s.prep)?s.prep:null;if(old)delete s.prep;const oldPays=s.sched&&s.sched.pays;const oldCare=s.care||{};fill(s,siteDef());if(old&&!s.prep.items.length)s.prep.items=old.filter(x=>x.done).map(x=>({cat:'기타',t:x.t,qty:'',done:true}));if(!s.prep.items.length){s.v2||(s.v2=0);Object.entries(PREP0).forEach(([c,a])=>a.forEach(t=>s.prep.items.push({cat:c,t,txt:'',qty:'',done:false})))}if(!s.checks.before.length&&!s.checks.after.length){s.checks.before=BEFORE0.map(t=>({t,done:false}));s.checks.after=AFTER0.map(t=>({t,done:false}))}if(!s.prep.smartItems.length)s.prep.smartItems=SMART0.map(t=>({t,done:false}));if(Array.isArray(oldPays)&&!num(s.pay.dep.amount)){const d=oldPays.find(p=>/계약/.test(p.label||''));if(d)s.pay.dep={amount:d.amount||'',date:d.date||'',paid:!!d.paid};const b=oldPays.find(p=>/잔금/.test(p.label||''));if(b)s.pay.bal={date:b.date||'',paid:!!b.paid}}if(s.sched.pays)delete s.sched.pays;if(oldCare.warranty&&!s.care.asEnd)s.care.asEnd=oldCare.warranty;['wells','t5s','sensors','curtains','dls','fans','etc'].forEach(k=>s.mat[k].forEach(x=>{if(!x.id)x.id=uid()}));s.mat.wells.forEach(w=>fill(w,{room:'거실',custom:'',lines:'1',temp:'',sides:{L:L0(),R:L0(),T:L0(),B:L0()}}));s.mat.curtains.forEach(w=>fill(w,{room:'거실',custom:'',lens:L0()}));s.mat.t5s.forEach(w=>{fill(w,{room:'',lens:L0()});if(w.room==='사용자 지정')w.room=w.custom||'';delete w.custom});s.as.forEach(a=>{if(!a.id)a.id=uid()});s.partners.forEach(p=>{if(!p.id)p.id=uid()});s.est.items.forEach(it=>fill(it,{name:'',qty:'1',price:''}));if(s.done&&!s.doneDate)s.done=false;['after','musts','crew'].forEach(k=>s[k].forEach(x=>{if(!x.id)x.id=uid()}));s.closes.forEach(c=>{if(!c.id)c.id=uid()});if(!s.v2)toV2(s);WORKS.forEach(([k])=>{if(!s.prep.work.some(w=>w.k===k))s.prep.work.push({k,on:false,qty:'',t:''})});s.stage=stageOf(s);return s}
 /* 2026-12-22 개편 전 자료를 새 모양으로 옮긴다. 적어 둔 내용은 버리지 않는다 */
@@ -649,8 +649,10 @@ function t5Cnt(s){const c={'1200':0,'900':0,'600':0,'400':0};const addL=(l,m=1)=
 const t5Cost=l=>LENS.reduce((a,k)=>a+num(l&&l[k])*num(costs.t5[k]),0);
 const dlCost=(type,size)=>type==='멀티도트'?num(costs.md[size]):num(((costs.dl||{})[type]||{})[ik(size)]);
 const snCost=k=>num(costs.sensor[k==='일반'?'노출':k]);
-const dlUnit=d=>num(d.price)||dlCost(d.type,d.size);
-function matCost(s){const c=t5Cnt(s);const t5=LENS.reduce((a,k)=>a+c[k]*num(costs.t5[k]),0),dl=s.mat.dls.reduce((a,d)=>a+num(d.qty)*dlUnit(d),0),sensor=[s.mat.shoe,s.mat.bath].reduce((a,x)=>a+(x.sensor&&x.sensor!=='없음'?num(costs.sensor[x.sensor]):0),0)+s.mat.sensors.reduce((a,x)=>a+num(x.qty)*snCost(x.kind),0),fan=s.mat.fans.reduce((a,x)=>a+num(x.qty)*(num(x.price)||itemPrice(x.prod)),0),etc=s.mat.etc.reduce((a,x)=>a+qn(x.qty)*(num(x.price)||itemPrice(x.name)),0);return{t5,dl,sensor,fan,etc,total:t5+dl+sensor+fan+etc,cnt:c}}
+const dlUnit=d=>num(d.price)||itemPrice(d.prod)||dlCost(d.type,d.size);
+function matCost(s){const c=t5Cnt(s);const t5=LENS.reduce((a,k)=>a+c[k]*num(costs.t5[k]),0),dl=s.mat.dls.reduce((a,d)=>a+num(d.qty)*dlUnit(d),0),sensor=[s.mat.shoe,s.mat.bath].reduce((a,x)=>a+(x.sensor&&x.sensor!=='없음'?num(costs.sensor[x.sensor]):0),0)+s.mat.sensors.reduce((a,x)=>a+num(x.qty)*snCost(x.kind),0),fan=s.mat.fans.reduce((a,x)=>a+(x.prod||x.room?num(x.qty)||1:0)*(num(x.price)||itemPrice(x.prod)),0),etc=s.mat.etc.reduce((a,x)=>a+qn(x.qty)*(num(x.price)||itemPrice(x.name)),0);const R={t5,dl,sensor,fan,etc};
+  /* 현장관리에서 수량·단가를 직접 적은 자재는 그 차이만큼 더하고 뺀다 */
+  matRows(s).forEach(x=>R[x.c]+=x.a-x.a0);return{...R,total:R.t5+R.dl+R.sensor+R.fan+R.etc,cnt:c}}
 const finAmt=r=>r.kind==='직접'?qn(r.qty)*(num(r.price)||itemPrice(r.name)):r.kind==='우물'?SIDES.reduce((a,[k])=>a+t5Cost((r.sides||{})[k]),0)*(r.lines==='2'?2:1):r.kind==='T5'?t5Cost(r.lens):r.kind==='D.L'?num(r.qty)*(num(r.price)||dlCost(r.type,r.size)):num(r.qty)*num(r.price);
 const crewAmt=r=>num(r.n)*num(r.wage)+num(r.extra);
 function money(s){const t=totals(s),mc=matCost(s),fin=s.finish.reduce((a,r)=>a+finAmt(r),0),crew=s.crew.reduce((a,r)=>a+crewAmt(r),0),ptCost=s.partners.reduce((a,p)=>a+(num(p.qty)||1)*num(p.cost),0),ptPrice=s.partners.reduce((a,p)=>a+(num(p.qty)||1)*num(p.price),0),ex=s.costs.reduce((a,x)=>a+num(x.amount),0),inv=Object.values(S.invoices).filter(v=>v.siteId===s.id&&!v.canceled).reduce((a,v)=>a+invSum(v).sup,0);const cost=mc.total+fin+crew+ptCost+ex+inv;return{t,mc,fin,crew,ptCost,ptPrice,ex,inv,cost,margin:t.sup-cost}}
@@ -855,7 +857,7 @@ $app.innerHTML=`<div class="top">${topRow('운영관리','매출·지출·마진
 <div class="ops3"><div><span>매출 (공급가)</span><b>${won(sup)}</b></div><div><span>부가세 (별도)</span><b>${won(vat)}</b></div><div><span>지출</span><b>${won(out)}</b></div><div style="grid-column:1/-1"><span>순이익 (공급가 − 지출)</span><b style="font-size:24px;${sup-out<0?'color:var(--red)':''}">${won(sup-out)}원</b></div></div>${smsHoldBox()}${view2}
 ${opsMode!=='y'?`<h2 style="margin-top:18px">${opsMode==='d'?'이날 내역':esc(dlabel(opsSel))+' 내역'}</h2>${list.length?list.map(e=>`<a class="ev" ${e.led?`href="#ops" data-act="ledit" data-id="${esc(e.led)}"`:`href="${e.href}"`}><div class="d" style="font-size:14px">${e.io>0?'<span class="ec k-in">매출</span>':`<span class="ec k-p">${esc(e.cat)}</span>`}</div><div style="display:flex;justify-content:space-between;gap:8px"><span class="l">${esc(e.l)}</span><b class="${e.io>0?'am-in':'am-out'}" style="white-space:nowrap">${e.io>0?'+'+won(e.sup):'−'+won(e.amt)}</b></div></a>`).join(''):'<p class="note">내역이 없어요.</p>'}`:''}
 <h2 style="margin-top:18px">지출 분류</h2>${catL.length?catL.map(([c,a])=>`<div class="hb"><span>${esc(c)}</span><div class="hbt"><i style="width:${Math.round(a/cmax*100)}%"></i></div><b>${won(a)}</b></div>`).join(''):'<p class="note">지출이 없어요.</p>'}
-<div class="acts"><button class="btn acc" data-act="lnew">+ 직접 등록 (수입·지출)</button></div><p class="note" style="margin-top:8px">현장 지출은 각 현장의 사용자재·마감준비·투입인원·협력업체·현장 경비·연결된 명세서에서 자동으로 계산돼요. 원본을 고치면 바로 바뀌어요.</p>${RO()?'':'<p class="note"><a href="#settings">카드·입출금 문자 자동 등록 설정</a></p>'}</div>`}
+<div class="acts"><button class="btn acc" data-act="lnew">+ 직접 등록 (수입·지출)</button></div><p class="note" style="margin-top:8px">현장 지출은 각 현장의 사용한 자재·마감준비·투입인원·협력업체·현장 경비·연결된 명세서에서 자동으로 계산돼요. 원본을 고치면 바로 바뀌어요.</p>${RO()?'':'<p class="note"><a href="#settings">카드·입출금 문자 자동 등록 설정</a></p>'}</div>`}
 function ledSheet(x){const isNew=!x;x=x||{id:uid(),date:opsSel||today(),type:'지출',cat:'자재',amount:'',method:'카드',memo:'',siteId:''};
 sheet(`<h2>${isNew?'직접 등록':'내역 수정'}</h2><div class="seg lt" id="lt">${['수입','지출'].map(t=>`<button type="button" class="${x.type===t?'on':''}" data-act="ltype" data-k2="${t}">${t}</button>`).join('')}</div><div class="grid" style="margin-top:10px"><label class="f"><span>날짜</span><input id="ld" type="date" value="${esc(x.date)}"></label><label class="f"><span>금액(원)</span><input id="la" inputmode="numeric" value="${esc(x.amount)}" placeholder="0"></label><label class="f"><span>항목</span><select id="lc">${catOpts(x.type,x.cat)}</select></label><label class="f"><span>결제수단</span><select id="lm">${['카드','계좌이체','현금','기타'].map(o=>`<option${o===x.method?' selected':''}>${o}</option>`).join('')}</select></label><label class="f w"><span>메모</span><input id="lme" value="${esc(x.memo)}" placeholder="예: 공구 구매"></label></div>${smsSrc(x)}<div class="acts full"><button class="btn acc" data-act="lsave" data-id="${esc(x.id)}">저장</button>${isNew?'':`<button class="btn del" data-act="ldel" data-id="${esc(x.id)}">삭제</button>`}<button class="btn" data-act="close">취소</button></div>`);document.getElementById('lt').dataset.t=x.type}
 
@@ -873,7 +875,7 @@ function rMsgs(){$app.innerHTML=`<div class="top"><a class="btn ghost sm bk" hre
 
 /* ---------- 휴지통·설정 ---------- */
 const LISTN={closes:'마감 일정',as:'A/S 접수',partners:'협력업체',crew:'투입인원',adds:'추가·차감',finish:'준비품목',costs:'현장 경비',entries:'상담 기록',after:'예약 후 상담',musts:'꼭 준비할 것','care.memos':'고객 메모',calls:'통화 기록','info.phones':'추가 번호'};
-function lname(list){if(LISTN[list])return LISTN[list];if(/^mat\./.test(list))return'사용자재';if(/est\.items$/.test(list))return'견적 품목';if(/draws$|^plans$/.test(list))return'도면';if(/^checks|smartItems|prep\.items/.test(list))return'체크 항목';return'항목'}
+function lname(list){if(LISTN[list])return LISTN[list];if(/^mat\./.test(list))return'자재';if(/est\.items$/.test(list))return'견적 품목';if(/draws$|^plans$/.test(list))return'도면';if(/^checks|smartItems|prep\.items/.test(list))return'체크 항목';return'항목'}
 function iname(x){if(!x||typeof x!=='object')return'';return x.date?(md(x.date)+(x.time?' '+x.time:'')+' '):''}
 function trashPut(t){t.id=uid();t.at=Date.now();t.d=today();S.trash[t.id]=t;save('trash',t)}
 function trashItem(kind,o,list,item){if(!o||!o.id||!S[kind])return;const owner=kind==='sites'?(o.name||'현장'):kind==='consults'?fmtPh(o.phone):(o.name||'');trashPut({type:'item',kind,objId:o.id,list,item:clone(item),label:`${lname(list)} ${iname(item)}· ${owner}`})}
@@ -919,10 +921,10 @@ function rConsult(){
       +`<section class="bx fdx">${fold('dr',cKind==='쇼룸'?'조명 배치·회로분리 도면':'도면',e.draws.length?e.draws.length+'장':'없음',drawsBlock(p+'.draws',{toSite:!!site}))}${cKind==='현장'?fold('pt','현장 사진·영상',(e.photos||[]).length?e.photos.length+'장':'없음',camBtns(p+'.photos')+files(p+'.photos')):''}${fold('es','견적서',e.est.items.length?won(es.tot)+'원':e.est.pages.length?'원본 있음':'없음',estBlock(p+'.est'))}${fold('mg','기록 관리','',`<label class="f"><span>상담 종류 바꾸기</span><select data-k="${p}.kind">${KINDS.map(k=>`<option${k===e.kind?' selected':''}>${k}</option>`).join('')}</select></label><button class="btn del wide" data-act="edel" data-i="${i}">이 상담 기록 삭제</button>`)}</section>`}
   else ent=`<div class="empty">${ph?'통화 기록이 없어요. 통화 녹음이 들어오면 자동으로 나와요.':`${cKind}상담 기록이 없어요.<div class="acts" style="justify-content:center"><button class="btn ink" data-act="eadd" data-kind="${cKind}">+ ${cKind}상담 잡기</button></div>`}</div>`;
   const info=[c.planDate?'희망 '+md(c.planDate):c.planText?'희망 '+c.planText:'',c.wall?'도배 '+c.wall:'',c.name].filter(Boolean).map(esc).join(' · ')||'이름, 시공 희망일, 도배, 메모';
-  $app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#home">← 홈</a><span style="flex:1"></span>${saveBtn()}<button class="btn ghost sm" data-act="cdelask">삭제</button></div><div class="big">${esc(fmtPh(c.phone))}${smsBtn(c.phone)}</div><input class="dk" data-k="addr" value="${esc(c.addr)}" placeholder="현장 주소 (예: 래미안 101동 1203호)" aria-label="현장 주소">${smsNote(c)}${quick(c.phone,c.addr)}
+  $app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#home">← 홈</a><span style="flex:1"></span>${saveBtn()}<button class="btn ghost sm" data-act="cdelask">삭제</button></div><div class="big">${esc(fmtPh(c.phone))}${cpIc(fmtPh(c.phone),'번호')}${smsBtn(c.phone)}</div><div class="dkr"><input class="dk" data-k="addr" value="${esc(c.addr)}" placeholder="현장 주소 (예: 래미안 101동 1203호)" aria-label="현장 주소">${cpIc(c.addr,'주소')}</div>${smsNote(c)}${quick(c.phone,c.addr,STAGE_NOW[site?stageOf(site):0])}
 <div class="two" style="margin:12px 0 0"><button class="btn ghost" data-act="send" data-ch="sms" data-cat="상담">문구 보내기</button><button class="btn ghost" data-act="send" data-ch="sms" data-cat="가견적서">가견적서 보내기</button></div></div>
-<div class="sec cons">${smsDepBox(c)}${site?`<a class="golink" href="#site-${esc(site.id)}" data-tabgo="book"><span>확정한 현장 · ${esc(site.name)}</span><b>열기</b></a>`:`<button class="btn acc big2" data-act="cstat" data-i="2" style="margin-top:0">시공 확정하기</button>`}
-<section class="bx fdx">${fold('ci','고객 정보',info,`<div class="grid">${fld('고객 이름','name',c.name)}${fld('폰 저장 이름','contactName',c.contactName,{ph:'폰과 똑같이'})}<label class="f"><span>시공 희망일</span><input type="date" data-k="planDate" value="${esc(c.planDate)}"></label><label class="f"><span>날짜 미정이면</span><input data-k="planText" value="${esc(c.planText)}" placeholder="예: 3월 초"></label><div class="f w"><span>도배</span>${seg('wall',c.wall,['유','무'])}</div>${area('메모','memo',c.memo,'고객 성향, 요청사항')}</div>`)}${site?'':fold('cd','계약금',smsDepTxt(c.dep),`<div class="grid two2">${fld('금액(원)','dep.amount',c.dep.amount,{num:1})}${fld('받은 날','dep.date',c.dep.date,{t:'date'})}</div><div class="grid">${fld('받은 계좌','dep.acct',c.dep.acct,{w:1,ph:'예: 신한 110-123-456789'})}</div>${ck('dep.paid',c.dep.paid,'입금 완료')}<p class="note">시공을 확정하면 현장의 결제 칸으로 옮겨져요.</p>`)}</section>${smsTalkBox(c)}
+<div class="sec cons">${site?`<a class="golink" href="#site-${esc(site.id)}" data-tabgo="book"><span>확정한 현장 · ${esc(site.name)}</span><b>열기</b></a>`:`<button class="btn acc big2" data-act="cstat" data-i="2" style="margin-top:0">시공 확정하기</button>`}
+<section class="bx fdx">${fold('ci','고객 정보',info,`<div class="grid">${fld('고객 이름','name',c.name)}${fld('폰 저장 이름','contactName',c.contactName,{ph:'폰과 똑같이'})}<label class="f"><span>시공 희망일</span><input type="date" data-k="planDate" value="${esc(c.planDate)}"></label><label class="f"><span>날짜 미정이면</span><input data-k="planText" value="${esc(c.planText)}" placeholder="예: 3월 초"></label><div class="f w"><span>도배</span>${seg('wall',c.wall,['유','무'])}</div>${area('메모','memo',c.memo,'고객 성향, 요청사항')}</div>`)}${site?'':fold('cd','계약금',smsDepTxt(c.dep),`<div class="grid two2">${fld('금액(원)','dep.amount',c.dep.amount,{num:1})}${fld('받은 날','dep.date',c.dep.date,{t:'date'})}</div><div class="grid">${fld('받은 계좌','dep.acct',c.dep.acct,{w:1,ph:'예: 신한 110-123-456789'})}</div>${ck('dep.paid',c.dep.paid,'입금 완료')}<p class="note">시공을 확정하면 현장의 결제 칸으로 옮겨져요.</p>`)}</section>
 <div class="kt" role="group" aria-label="상담 종류">${KINDS.map(k=>{const n=kShown(c,k).length;return`<button class="${k===cKind?'on':''}" data-act="ckind" data-k2="${k}">${k}상담${n?`<small>${n}</small>`:''}</button>`}).join('')}</div>
 ${ks.length?`<div class="dchips">${ks.map(x=>`<button class="dchip${sel&&x.e.id===sel.e.id?' on':''}" data-act="esel" data-id="${esc(x.e.id)}">${esc(dt(x.e.date,ctime(x.e)))}</button>`).join('')}${ph?'':`<button class="dchip" data-act="eadd" data-kind="${cKind}">+ 추가</button>`}</div>`:''}${ent}${thSec()}</div>`;grow()}
 
@@ -982,54 +984,33 @@ function sendBtns(cat,lbl){return`<div class="acts full"><button class="btn" dat
 function chkList(p,ph='항목 입력'){const a=getP(cur,p);return a.map((c,i)=>`<div class="chk${c.done?' done':''}"><input type="checkbox" data-k="${p}.${i}.done"${c.done?' checked':''} aria-label="완료"><input class="in" data-k="${p}.${i}.t" value="${esc(c.t)}" placeholder="${ph}">${del(p,i)}</div>`).join('')+`<div class="acts"><button class="btn sm" data-act="add" data-list="${p}">+ 항목 추가</button></div>`}
 const lensTxt=l=>LENS.filter(k=>num(l&&l[k])).map(k=>`${k}×${num(l[k])}`).join(', ');
 const roomN=x=>x.room==='사용자 지정'?(x.custom||'사용자 지정'):x.room;
-function matText(s){const m=s.mat,c=t5Cnt(s),L=[`[${s.name||'현장'} 사용자재]`,s.info.address?'주소: '+s.info.address:'',s.sched.start?'시공: '+md(s.sched.start)+(s.sched.end&&s.sched.end!==s.sched.start?'~'+md(s.sched.end):''):''].filter(Boolean);
-if(m.wells.length){L.push('','■ 우물조명 T5');m.wells.forEach(w=>{L.push(`- ${roomN(w)} ${w.lines}줄${w.temp?' '+w.temp:''}`);SIDES.forEach(([k,n])=>{const t=lensTxt(w.sides[k]);t&&L.push(`  ${n}: ${t}`)})})}
-if(m.t5s.length){L.push('','■ T5');m.t5s.forEach(x=>L.push(`- ${x.room||'위치 미입력'}: ${lensTxt(x.lens)||'-'}`))}
-if(m.curtains.length){L.push('','■ 커튼박스');m.curtains.forEach(x=>L.push(`- ${roomN(x)}: ${lensTxt(x.lens)||'-'}`))}
-if(lensN(m.sink.lens)||m.sink.slim)L.push('','■ 싱크대 상부장: '+(lensTxt(m.sink.lens)||'-')+(m.sink.slim?` / 초슬림: ${m.sink.slim}`:''));
-if(lensN(m.shoe.lens)||m.shoe.sensor!=='없음')L.push('■ 신발장: 센서 '+m.shoe.sensor+' / '+(lensTxt(m.shoe.lens)||'-'));
-if(lensN(m.bath.lens)||m.bath.sensor!=='없음')L.push('■ 화장실: 센서 '+m.bath.sensor+' / '+(lensTxt(m.bath.lens)||'-'));
-L.push('','■ T5 합계: '+LENS.map(k=>`${k} ${c[k]}개`).join(', '));
-if(m.dls.length){L.push('','■ 다운라이트');m.dls.forEach(d=>L.push(`- ${d.pos?d.pos+' ':''}${d.type} ${d.size}${d.type==='멀티도트'?'':'인치'}${d.prod?' '+d.prod:''} × ${num(d.qty)}`))}
-if(m.sensors.length){L.push('','■ 센서');m.sensors.forEach(x=>L.push(`- ${x.pos?x.pos+' ':''}${x.kind} × ${num(x.qty)}`))}
-if(m.fans.length){L.push('','■ 실링팬');m.fans.forEach(f=>L.push(`- ${f.room||''} ${f.prod||''} × ${num(f.qty)}`))}
-if(m.etc.length){L.push('','■ 기타');m.etc.forEach(x=>L.push(`- ${x.name} ${x.qty||''}`))}return L.join('\n')}
 function t5Sum(s){const c=t5Cnt(s);return`<b>T5 합계</b><div class="tot">${LENS.map(k=>`<span>${k} · ${c[k]}개</span>`).join('')}</div>`}
 const roomSel=(p,x)=>`<label class="f"><span>위치</span><select data-k="${p}.room" data-re="1">${ROOMS.map(r=>`<option${r===x.room?' selected':''}>${r}</option>`).join('')}</select></label>${x.room==='사용자 지정'?`<label class="f"><span>위치 이름</span><input data-k="${p}.custom" value="${esc(x.custom)}" placeholder="직접 입력"></label>`:''}`;
-/* 조명 입력 칸. 준비사항 › 현장 준비와 현장시공 › 사용자재가 같은 자료를 쓴다 */
+/* 조명·자재 입력 칸. 준비 › 현장 준비에서만 적고, 현장관리 › 지출의 '사용한 자재·조명'이 이 자료를 가져다 쓴다(사용자 결정) */
 const wellBox=m=>`${m.wells.map((w,i)=>{const p='mat.wells.'+i;return`<div class="item"><div class="hd"><b>${esc(roomN(w))} 우물</b>${del('mat.wells',i)}</div><div class="grid">${roomSel(p,w)}<div class="f"><span>줄 수</span>${seg(p+'.lines',w.lines,['1','2'])}</div>${fld('색온도',p+'.temp',w.temp,{ph:'예: 4000K'})}</div>${SIDES.map(([k,n])=>`<div class="side"><b>${n}</b> <span class="note">길이별 개수</span>${q4(p+'.sides.'+k,w.sides[k])}</div>`).join('')}</div>`}).join('')}<div class="acts"><button class="btn sm" data-act="madd" data-k2="wells">+ 우물조명</button></div>`;
 const t5Box=m=>`${m.t5s.map((x,i)=>{const p='mat.t5s.'+i;return`<div class="item"><div class="hd"><b>T5 ${i+1}</b>${del('mat.t5s',i)}</div>${fld('위치',p+'.room',x.room,{ph:'직접 입력 (예: 거실 커튼 옆)'})}<div class="side"><span class="note">길이별 개수</span>${q4(p+'.lens',x.lens)}</div></div>`}).join('')}<div class="acts"><button class="btn sm" data-act="madd" data-k2="t5s">+ T5 위치</button></div>`;
-const dlBox=m=>`${m.dls.map((d,i)=>{const p='mat.dls.'+i,md=d.type==='멀티도트';return`<div class="item"><div class="dlg"><label class="f"><span>종류</span><select data-k="${p}.type" data-re="1">${[...DLT,'멀티도트'].map(o=>`<option${o===d.type?' selected':''}>${o}</option>`).join('')}</select></label><label class="f"><span>${md?'구수':'인치'}</span><select data-k="${p}.size" data-re="1">${(md?MDOT:INCH).map(o=>`<option value="${o}"${o===d.size?' selected':''}>${o}${md?'':'인치'}</option>`).join('')}</select></label>${del('mat.dls',i)}<label class="f"><span>위치</span><input data-k="${p}.pos" value="${esc(d.pos)}" placeholder="예: 거실"></label><label class="f"><span>수량</span><input data-k="${p}.qty" inputmode="numeric" value="${esc(d.qty)}" placeholder="0"></label><label class="f all"><span>제품명</span><input data-k="${p}.prod" value="${esc(d.prod)}" placeholder="직접 입력"></label></div></div>`}).join('')}<div class="chipw">${[...DLT,'멀티도트'].map(t=>`<button class="chp" data-act="dladd" data-k2="${t}">+ ${t}</button>`).join('')}</div>`;
+const dlBox=m=>`${m.dls.map((d,i)=>{const p='mat.dls.'+i,md=d.type==='멀티도트';return`<div class="item"><div class="dlg"><label class="f"><span>종류</span><select data-k="${p}.type" data-re="1">${[...DLT,'멀티도트'].map(o=>`<option${o===d.type?' selected':''}>${o}</option>`).join('')}</select></label><label class="f"><span>${md?'구수':'인치'}</span><select data-k="${p}.size" data-re="1">${(md?MDOT:INCH).map(o=>`<option value="${o}"${o===d.size?' selected':''}>${o}${md?'':'인치'}</option>`).join('')}</select></label>${del('mat.dls',i)}<label class="f"><span>위치</span><input data-k="${p}.pos" value="${esc(d.pos)}" placeholder="예: 거실"></label><label class="f"><span>수량</span><input data-k="${p}.qty" inputmode="numeric" value="${esc(d.qty)}" placeholder="0"></label><label class="f all"><span>제품명</span><input data-k="${p}.prod" list="cil" value="${esc(d.prod)}" placeholder="직접 입력"></label></div></div>`}).join('')}<div class="chipw">${[...DLT,'멀티도트'].map(t=>`<button class="chp" data-act="dladd" data-k2="${t}">+ ${t}</button>`).join('')}</div>`;
 const snBox=m=>`${m.sensors.map((x,i)=>{const p='mat.sensors.'+i;return`<div class="item"><div class="hd"><b>${esc(x.pos||'센서')}</b>${del('mat.sensors',i)}</div>${seg(p+'.kind',x.kind,['히든','일반'])}<div class="grid two2" style="margin-top:8px">${fld('위치',p+'.pos',x.pos,{ph:'예: 신발장'})}${fld('수량',p+'.qty',x.qty,{num:1,ph:'0'})}</div></div>`}).join('')}<div class="acts"><button class="btn sm" data-act="madd" data-k2="sensors">+ 센서</button></div>`;
-const etcBox=m=>`${m.etc.map((x,i)=>`<div class="erow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 40px"><input data-k="mat.etc.${i}.name" list="cil" value="${esc(x.name)}" placeholder="품목"><input data-k="mat.etc.${i}.qty" value="${esc(x.qty)}" placeholder="수량·길이">${del('mat.etc',i)}</div>`).join('')}<div class="acts"><button class="btn sm" data-act="madd" data-k2="etc">+ 기타 품목</button></div>`;
+const etcBox=m=>`${m.etc.map((x,i)=>`<div class="erow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 40px"><input data-k="mat.etc.${i}.name" list="cil" value="${esc(x.name)}" placeholder="품목"><input data-k="mat.etc.${i}.qty" value="${esc(x.qty)}" placeholder="수량·길이">${del('mat.etc',i)}</div>`).join('')}<div class="acts"><button class="btn sm" data-act="madd" data-k2="etc">+ 기타 품목</button></div>${useChips(m)}`;
+const curBox=m=>`${m.curtains.map((x,i)=>{const p='mat.curtains.'+i;return`<div class="item"><div class="hd"><b>${esc(roomN(x))} 커튼박스</b>${del('mat.curtains',i)}</div><div class="grid">${roomSel(p,x)}</div><div class="side"><span class="note">길이별 개수</span>${q4(p+'.lens',x.lens)}</div></div>`}).join('')}<div class="acts"><button class="btn sm" data-act="madd" data-k2="curtains">+ 커튼박스</button></div>`;
+const fanMBox=m=>`${m.fans.map((x,i)=>`<div class="erow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,.7fr) 40px"><input data-k="mat.fans.${i}.room" value="${esc(x.room)}" placeholder="위치"><input data-k="mat.fans.${i}.prod" list="cil" value="${esc(x.prod)}" placeholder="제품"><input data-k="mat.fans.${i}.qty" inputmode="numeric" value="${esc(x.qty)}" placeholder="수량">${del('mat.fans',i)}</div>`).join('')}<div class="acts"><button class="btn sm" data-act="madd" data-k2="fans">+ 실링팬</button></div>`;
+/* 자주 안 쓰는 자리는 접어 두고, 적은 것이 있으면 제목 옆에 보인다 */
+const moreBox=m=>{const n=(t,x)=>[x.sensor&&x.sensor!=='없음'?x.sensor+' 센서':'',lensTxt(x.lens)].filter(Boolean).join(' · ')||'';
+  return`<section class="bx fdx">${fold('mcur','커튼박스',m.curtains.length?m.curtains.length+'곳':'',curBox(m))}${fold('msink','싱크대 상부장',esc([lensTxt(m.sink.lens),m.sink.slim].filter(Boolean).join(' · ')),`${q4('mat.sink.lens',m.sink.lens)}<div class="grid" style="margin-top:8px">${fld('초슬림 준비 (2차시공 준비품목에도 보여요)','mat.sink.slim',m.sink.slim,{w:1,ph:'예: 초슬림 600 2개'})}</div>`)}${[['shoe','신발장'],['bath','화장실']].map(([k,t])=>fold('m'+k,t,esc(n(t,m[k])),`<div class="f"><span>센서</span>${seg(`mat.${k}.sensor`,m[k].sensor,SENS)}</div><div class="side">${q4(`mat.${k}.lens`,m[k].lens)}</div>`)).join('')}</section>`};
 const T={
-matB(){const s=cur,m=s.mat;return`<div class="acts full" style="margin:0 0 12px"><button class="btn acc" data-act="kself">자재 목록 보내기</button></div>
-<h2>우물조명 T5 <span class="note">창가를 바라보고 좌·우·위·아래</span></h2>${wellBox(m)}
-<h2 style="margin-top:18px">T5 <span class="note">위치별</span></h2>${t5Box(m)}
-<h2 style="margin-top:18px">커튼박스</h2>${m.curtains.map((x,i)=>{const p='mat.curtains.'+i;return`<div class="item"><div class="hd"><b>${esc(roomN(x))}</b>${del('mat.curtains',i)}</div><div class="grid">${roomSel(p,x)}</div><div class="side">${q4(p+'.lens',x.lens)}</div></div>`}).join('')}<div class="acts"><button class="btn sm" data-act="madd" data-k2="curtains">+ 커튼박스</button></div>
-<h2 style="margin-top:18px">싱크대 상부장</h2><div class="item">${q4('mat.sink.lens',m.sink.lens)}<div class="grid" style="margin-top:8px">${fld('초슬림 준비 (2차시공 준비품목에도 보여요)','mat.sink.slim',m.sink.slim,{w:1,ph:'예: 초슬림 600 2개'})}</div></div>
-<h2 style="margin-top:18px">신발장</h2><div class="item"><div class="f"><span>센서</span>${seg('mat.shoe.sensor',m.shoe.sensor,SENS)}</div><div class="side">${q4('mat.shoe.lens',m.shoe.lens)}</div></div>
-<h2 style="margin-top:18px">화장실</h2><div class="item"><div class="f"><span>센서</span>${seg('mat.bath.sensor',m.bath.sensor,SENS)}</div><div class="side">${q4('mat.bath.lens',m.bath.lens)}</div></div>
-<div class="item" data-live="t5">${t5Sum(s)}</div>
-<h2 style="margin-top:18px">다운라이트</h2>${dlBox(m)}
-<h2 style="margin-top:18px">센서</h2>${snBox(m)}
-<h2 style="margin-top:18px">실링팬</h2>${itemList()}${m.fans.map((x,i)=>`<div class="erow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,.7fr) 40px"><input data-k="mat.fans.${i}.room" value="${esc(x.room)}" placeholder="위치"><input data-k="mat.fans.${i}.prod" list="cil" value="${esc(x.prod)}" placeholder="제품"><input data-k="mat.fans.${i}.qty" inputmode="numeric" value="${esc(x.qty)}" placeholder="수량">${del('mat.fans',i)}</div>`).join('')}<div class="acts"><button class="btn sm" data-act="madd" data-k2="fans">+ 실링팬</button></div>
-<h2 style="margin-top:18px">기타 품목</h2>${itemList()}${etcBox(m)}
-<p class="note">금액은 자재 원가로 자동 계산돼 현장관리 › 현장정보에서만 보여요.</p>`},
 planB(){const s=cur;return`${RO()&&!s.plans.length?none('도면이 없어요.'):''}${drawsBlock('plans')}${area('특이사항','planNote',s.planNote,'도면 관련 특이사항')}`},
-finishB(){const s=cur;return`${itemList()}${s.mat.sink.slim?`<div class="ai">싱크대 초슬림 준비: <b>${esc(s.mat.sink.slim)}</b> <span class="note">(사용자재에서 넘어옴)</span></div>`:''}${s.finish.map((r,i)=>{const P='finish.'+i;return`<div class="item"><div class="hd"><b><span class="pill">${esc(r.kind==='우물'?'우물조명':r.kind)}</span></b>${del('finish',i)}</div>${r.kind==='직접'?`<div class="erow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><input data-k="${P}.name" list="cil" value="${esc(r.name)}" placeholder="품목"><input data-k="${P}.qty" value="${esc(r.qty)}" placeholder="수량·길이"></div>`:r.kind==='T5'?`<div class="grid">${fld('위치',P+'.pos',r.pos)}</div><div class="side">${q4(P+'.lens',r.lens)}</div>`:r.kind==='우물'?`<div class="grid">${fld('위치',P+'.pos',r.pos,{ph:'예: 거실'})}<div class="f"><span>줄 수</span>${seg(P+'.lines',r.lines,['1','2'])}</div></div>${SIDES.map(([k,n])=>`<div class="side"><b>${n}</b>${q4(P+'.sides.'+k,(r.sides||{})[k])}</div>`).join('')}`:`<div class="erow" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr)"><input data-k="${P}.pos" value="${esc(r.pos)}" placeholder="위치"><select class="in" data-k="${P}.type" data-re="1">${[...DLT,'멀티도트'].map(o=>`<option${o===r.type?' selected':''}>${o}</option>`).join('')}</select><select class="in" data-k="${P}.size">${(r.type==='멀티도트'?MDOT:INCH).map(o=>`<option value="${o}"${o===r.size?' selected':''}>${o}${r.type==='멀티도트'?'':'인치'}</option>`).join('')}</select><input data-k="${P}.qty" inputmode="numeric" value="${esc(r.qty)}" placeholder="수량"></div>`}</div>`}).join('')}<div class="chipw" style="margin-bottom:12px">${[['직접','직접 쓰기'],['T5','T5'],['우물','우물조명'],['D.L','다운라이트']].map(([k,l])=>`<button class="chp" data-act="fadd" data-k2="${k}">+ ${l}</button>`).join('')}</div><div class="item" data-live="ct5">${closeT5(s)}</div>${RO()?'':'<p class="note">금액은 현장관리 › 현장정보에서만 보여요.</p>'}`},
+finishB(){const s=cur;return`${itemList()}${s.mat.sink.slim?`<div class="ai">싱크대 초슬림 준비: <b>${esc(s.mat.sink.slim)}</b> <span class="note">(현장 준비에서 넘어옴)</span></div>`:''}${s.finish.map((r,i)=>{const P='finish.'+i;return`<div class="item"><div class="hd"><b><span class="pill">${esc(r.kind==='우물'?'우물조명':r.kind)}</span></b>${del('finish',i)}</div>${r.kind==='직접'?`<div class="erow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><input data-k="${P}.name" list="cil" value="${esc(r.name)}" placeholder="품목"><input data-k="${P}.qty" value="${esc(r.qty)}" placeholder="수량·길이"></div>`:r.kind==='T5'?`<div class="grid">${fld('위치',P+'.pos',r.pos)}</div><div class="side">${q4(P+'.lens',r.lens)}</div>`:r.kind==='우물'?`<div class="grid">${fld('위치',P+'.pos',r.pos,{ph:'예: 거실'})}<div class="f"><span>줄 수</span>${seg(P+'.lines',r.lines,['1','2'])}</div></div>${SIDES.map(([k,n])=>`<div class="side"><b>${n}</b>${q4(P+'.sides.'+k,(r.sides||{})[k])}</div>`).join('')}`:`<div class="erow" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr)"><input data-k="${P}.pos" value="${esc(r.pos)}" placeholder="위치"><select class="in" data-k="${P}.type" data-re="1">${[...DLT,'멀티도트'].map(o=>`<option${o===r.type?' selected':''}>${o}</option>`).join('')}</select><select class="in" data-k="${P}.size">${(r.type==='멀티도트'?MDOT:INCH).map(o=>`<option value="${o}"${o===r.size?' selected':''}>${o}${r.type==='멀티도트'?'':'인치'}</option>`).join('')}</select><input data-k="${P}.qty" inputmode="numeric" value="${esc(r.qty)}" placeholder="수량"></div>`}</div>`}).join('')}<div class="chipw" style="margin-bottom:12px">${[['직접','직접 쓰기'],['T5','T5'],['우물','우물조명'],['D.L','다운라이트']].map(([k,l])=>`<button class="chp" data-act="fadd" data-k2="${k}">+ ${l}</button>`).join('')}</div><div class="item" data-live="ct5">${closeT5(s)}</div>${RO()?'':'<p class="note">금액은 현장관리 › 현장정보에서만 보여요.</p>'}`},
 };
 
 const subSeg=(cur2,opts,act)=>`<div class="kt" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr));margin:0 0 14px">${opts.map(([k,l])=>`<button class="${k===cur2?'on':''}" data-act="${act}" data-k2="${k}">${l}</button>`).join('')}</div>`;
 let fSub='field',mSub='care';
-T.field=()=>subSeg(fSub,[['field','현장시공'],['mat','사용자재'],['plan','현장도면']],'fsub')+(fSub==='mat'?(RO()?box('사용자재',`<div class="pre">${esc(matText(cur))}</div>`):T.matB()):fSub==='plan'?T.planB():T.fieldB());
+T.field=()=>subSeg(fSub,[['field','현장시공'],['plan','현장도면']],'fsub')+(fSub==='plan'?T.planB():T.fieldB());
 T.manage=()=>subSeg(mSub,[['care','고객관리'],['info','현장정보']],'msub')+(mSub==='info'?T.infoB():T.careB());
 function closeT5(s){const c={'1200':0,'900':0,'600':0,'400':0};s.finish.forEach(r=>{if(r.kind==='T5')LENS.forEach(k=>c[k]+=num(r.lens&&r.lens[k]));if(r.kind==='우물')SIDES.forEach(([x])=>LENS.forEach(k=>c[k]+=num(((r.sides||{})[x]||{})[k])*(r.lines==='2'?2:1)))});return`<b>준비품목 T5 자동 합계</b><div class="tot">${LENS.map(k=>`<span>${k} · ${c[k]}개</span>`).join('')}</div>`}
 function ptTxt(p){const q=num(p.qty)||1,c=q*num(p.cost),v=q*num(p.price);return`업체 ${won(c)}원 · 현장 ${won(v)}원 · 마진 <b>${won(v-c)}원</b>`}
-function mcHTML(s){const m=matCost(s);return`<span>T5</span><b>${won(m.t5)}원</b><span>다운라이트</span><b>${won(m.dl)}원</b><span>센서</span><b>${won(m.sensor)}원</b><span>실링팬</span><b>${won(m.fan)}원</b><span>기타</span><b>${won(m.etc)}원</b><span class="t">사용자재 원가</span><b class="t">${won(m.total)}원</b>`}
-function manHTML(s){const m=money(s),R=(l,v)=>v?`<span>${l}</span><b>${won(v)}원</b>`:'';return`<div class="money">${`<span>공급가 (부가세 제외)</span><b>${won(m.t.sup)}원</b>`}${R('사용자재',m.mc.total-m.mc.fan)}${R('실링팬',m.mc.fan)}${R('2차시공 준비품목',m.fin)}${R('인건비',m.crew)}${R('협력업체',m.ptCost)}${R('현장 경비',m.ex)}${R('연결된 명세서',m.inv)}<span class="t">지출 합계</span><b class="t">${won(m.cost)}원</b></div><div class="sum${m.margin<0?' neg':''}"><span>남는 금액 <small>${m.t.sup?Math.round(m.margin/m.t.sup*100):0}%</small></span><b>${won(m.margin)}원</b></div>`}
+function manHTML(s){const m=money(s),R=(l,v)=>v?`<span>${l}</span><b>${won(v)}원</b>`:'';return`<div class="money">${`<span>공급가 (부가세 제외)</span><b>${won(m.t.sup)}원</b>`}${R('사용한 자재',m.mc.total-m.mc.fan)}${R('실링팬',m.mc.fan)}${R('2차시공 준비품목',m.fin)}${R('인건비',m.crew)}${R('협력업체',m.ptCost)}${R('현장 경비',m.ex)}${R('연결된 명세서',m.inv)}<span class="t">지출 합계</span><b class="t">${won(m.cost)}원</b></div><div class="sum${m.margin<0?' neg':''}"><span>남는 금액 <small>${m.t.sup?Math.round(m.margin/m.t.sup*100):0}%</small></span><b>${won(m.margin)}원</b></div>`}
 function rSmart(){const s=cur,p=s.prep;$app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#site-${esc(s.id)}" data-tabgo="prep">← ${esc(s.name||'현장')}</a><span style="flex:1"></span>${saveBtn()}</div><div class="big" style="font-size:28px">스마트홈</div></div><div class="sec"><p class="note">세부 항목은 정해지면 채울 수 있게 비워 두었어요. 항목을 추가해 쓰세요.</p>${chkList('prep.smartItems')}${area('스마트홈 메모','prep.smartMemo',p.smartMemo,'기기, 앱, 계정 정보 등')}</div>`;grow()}
-const LV={pack:()=>packHTML(cur),est:p=>moneyHTML(estSum(getP(O(),p)),'견적 합계'),tot:()=>totHTML(cur),paysum:()=>paySum(cur),figs:()=>figs(),t5:()=>t5Sum(cur),mc:()=>mcHTML(cur),man:()=>manHTML(cur),pt:i=>ptTxt(cur.partners[i]||{}),cr:i=>won(crewAmt(cur.crew[i]||{}))+'원',crewT:()=>won(cur.crew.reduce((a,r)=>a+crewAmt(r),0))+'원',fin:i=>won(finAmt(cur.finish[i]||{}))+'원',finT:()=>won(cur.finish.reduce((a,r)=>a+finAmt(r),0))+'원',ct5:()=>closeT5(cur)};
+const LV={pack:()=>packHTML(cur),est:p=>moneyHTML(estSum(getP(O(),p)),'견적 합계'),tot:()=>totHTML(cur),paysum:()=>paySum(cur),figs:()=>figs(),t5:()=>t5Sum(cur),man:()=>manHTML(cur),pt:i=>ptTxt(cur.partners[i]||{}),cr:i=>won(crewAmt(cur.crew[i]||{}))+'원',crewT:()=>won(cur.crew.reduce((a,r)=>a+crewAmt(r),0))+'원',fin:i=>won(finAmt(cur.finish[i]||{}))+'원',finT:()=>won(cur.finish.reduce((a,r)=>a+finAmt(r),0))+'원',ct5:()=>closeT5(cur)};
 function refresh(){if(view==='inv'){const f=document.getElementById('figs');if(f)f.innerHTML=invFigs();const e=document.querySelector('[data-sum=inv]');if(e)e.textContent=won(invSum(curX).tot)+'원';document.querySelectorAll('[data-amt]').forEach(el=>{const it=curX.items[+el.dataset.amt];if(it)el.textContent=amtTxt(it,curX.vatMode)});return}document.querySelectorAll('[data-live]').forEach(el=>{const [k,a]=el.dataset.live.split('|');try{if(LV[k])el.innerHTML=LV[k](a)}catch(x){}});if(view==='site')document.querySelectorAll('#tabs .tab').forEach((b,i)=>{const s=b.querySelector('sup');if(s)s.textContent=cnt(TABS_ON()[i][0])})}
 function rePanel(){const y=window.scrollY;if(view==='c')rConsult();else if(view==='inv')rInv();else if(view==='vendor')rVendor();else if(view==='costs')rCosts();else if(view==='people')rPeople();else if(view==='smart')rSmart();else if(view==='site'){document.getElementById('panel').innerHTML=T[tab]();grow();refresh()}window.scrollTo(0,y)}
 
@@ -1051,19 +1032,20 @@ const ck=(k,v,label)=>`<label class="sw"><input type="checkbox" data-k="${k}"${v
 const none=t=>`<p class="note none">${t}</p>`;
 const dt=(d,t)=>d?`${md(d)}(${wd(d)})${t?' '+t:''}`:'날짜 미정';
 function schedTxt(s){const a=s.sched.start,b=s.sched.end;return a?dt(a)+(b&&b>a?' ~ '+dt(b):'')+(s.sched.time?' '+s.sched.time:''):'미정'}
-function quick(phone,addr){const d=digits(phone);return`<div class="qk">${d?`<a href="tel:${esc(d)}">${ic('call')}전화</a><a href="${esc(lnk('sms',d))}" ${ext}>${ic('sms')}문자</a>`:''}${addr?`<a href="${esc(lnk('tmap','',addr))}" ${ext}>${ic('map')}T맵</a><button data-act="cpy" data-v="${esc(addr)}">${ic('copy')}주소</button>`:''}${d?`<button data-act="cpy" data-v="${esc(fmtPh(d))}">${ic('copy')}번호</button>`:''}</div>`}
+/* 주소·번호 옆 복사 아이콘. st를 주면(현장·상담 화면) 줄에는 복사 버튼 대신 지금 단계를 보인다(사용자 결정) */
+const cpIc=(v,l)=>v?`<button class="cpi" data-act="cpy" data-v="${esc(v)}" aria-label="${l} 복사" title="${l} 복사">${ic('copy')}</button>`:'';
+function quick(phone,addr,st){const d=digits(phone);return`<div class="qk">${d?`<a href="tel:${esc(d)}">${ic('call')}전화</a><a href="${esc(lnk('sms',d))}" ${ext}>${ic('sms')}문자</a>`:''}${addr?`<a href="${esc(lnk('tmap','',addr))}" ${ext}>${ic('map')}T맵</a>${st?'':`<button data-act="cpy" data-v="${esc(addr)}">${ic('copy')}주소</button>`}`:''}${st?`<div class="qst"><small>진행 단계</small><b>${st}</b></div>`:d?`<button data-act="cpy" data-v="${esc(fmtPh(d))}">${ic('copy')}번호</button>`:''}</div>`}
 function cnt(k){const s=cur,pk=packList(s);return{consult:s.after.filter(x=>!x.done).length||'',book:s.musts.filter(x=>!x.done).length||'',prep:pk.length?pk.filter(x=>x.ok).length+'/'+pk.length:'',field:isToday(s)?'오늘':'',partner:s.partners.length+s.crew.length||'',second:s.closes.length||'',finish:s.done?'완료':'',manage:s.as.filter(a=>!a.done).length?'A/S':''}[k]||''}
 /* 보기 전용: 고른 것만 모아 보여준다 */
 function roPrep(s){const p=s.prep,li=(a,b)=>`<div class="ln"><span>${esc(a)}</span><b>${esc(b)}</b></div>`,w=p.work.filter(x=>x.on);return box('시공 준비',w.map(x=>li(x.k,[x.qty,x.t].filter(Boolean).join(' · ')||'있음')).join('')||none('고른 작업이 없어요.'))+PCATS.map(c=>{const L=p.items.filter(x=>x.cat===c&&x.done);return L.length?box(c==='기타'?'기타 품목':c,L.map(x=>li(x.t,[x.txt,x.qty].filter(Boolean).join(' · ')||'필요')).join('')):''}).join('')}
 function rSite(){
-  if(!T[tab])tab='book';if(TEAM()&&!TABS_ON().some(([k])=>k===tab))tab='prep';const s=cur,g=stageOf(s);
+  if(!T[tab])tab='book';if(TEAM()&&!TABS_ON().some(([k])=>k===tab))tab='prep';const s=cur,g=stageOf(s),adr=String(s.info.address||'').trim(),ph=TEAM()?'':fmtPh(s.info.phone),tb=([k,l])=>`<button class="tab${k===tab?' on':''}${k==='field'&&isToday(s)?' today':''}" data-act="tab" data-k2="${k}">${l}<sup>${cnt(k)}</sup></button>`;
   $app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#home">← 홈</a><span style="flex:1"></span><span class="ld">${RO()?'보기 전용':''}</span>${pmBtn('ghost')}${saveBtn()}<button class="btn ghost sm" data-act="delask">삭제</button></div>
-<div style="display:flex;align-items:flex-end;gap:12px"><input class="nm" style="min-width:0" data-k="name" value="${esc(s.name)}" placeholder="현장명 (예: 래미안 101동 1203호)" aria-label="현장명">${!TEAM()&&s.name===fmtPh(s.info.phone)?smsBtn(s.info.phone):''}</div><div class="hd1">시공 ${esc(schedTxt(s))}</div>${TEAM()||!digits(s.info.phone)||s.name===fmtPh(s.info.phone)?'':`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px"><b style="font-size:18px">${esc(fmtPh(s.info.phone))}</b>${smsBtn(s.info.phone)}</div>`}${quick(s.info.phone,s.info.address)}
-<div class="steps">${STAGES.map((n,i)=>TEAM()&&(!i||i===4)?'':i===g&&!TEAM()?`<button class="cur" data-act="tab" data-k2="${STAGE_TAB[i]}">${n}</button>`:`<span class="${i===g?'cur':i<g?'past':''}">${n}</span>`).join('')}</div></div>
-<nav class="tabs" id="tabs"${TEAM()?' style="grid-template-columns:repeat(3,minmax(0,1fr))"':''}>${TABS_ON().map(([k,l])=>`<button class="tab${k===tab?' on':''}${k==='field'&&isToday(s)?' today':''}" data-act="tab" data-k2="${k}">${l}<sup>${cnt(k)}</sup></button>`).join('')}</nav><div class="sec" id="panel">${T[tab]()}</div>`;grow()}
+<div style="display:flex;align-items:flex-end;gap:12px"><input class="nm" style="min-width:0" data-k="name" value="${esc(s.name)}" placeholder="현장명 (예: 래미안 101동 1203호)" aria-label="현장명">${adr&&adr!==s.name.trim()?s.name===ph?cpIc(ph,'번호'):'':cpIc(s.name===ph?ph:s.name,s.name===ph?'번호':'주소')}</div>${adr&&adr!==s.name.trim()?`<div class="cpl"><span>${esc(adr)}</span>${cpIc(adr,'주소')}</div>`:''}<div class="hd1">시공 ${esc(schedTxt(s))}</div>${TEAM()||!digits(s.info.phone)||s.name===ph?'':`<div class="cpl"><b>${esc(ph)}</b>${cpIc(ph,'번호')}</div>`}${quick(s.info.phone,s.info.address,STAGE_NOW[g])}</div>
+<nav class="tabs${TEAM()?' t3':' t2'}" id="tabs">${TEAM()?TABS_ON().map(tb).join(''):`<div class="tb1">${TABS.slice(0,4).map(tb).join('')}</div><div class="tb2">${TABS.slice(4).map(tb).join('')}</div>`}</nav><div class="sec" id="panel">${T[tab]()}</div>`;grow()}
 
 /* ---------- 준비 목록·자동 정리 ---------- */
-/* 챙길 것 전부. 예약관리의 꼭 준비할 것 + 준비사항에서 고른 것 + 사용자재에 적은 것 */
+/* 챙길 것 전부. 예약의 꼭 준비할 것 + 시공 전 준비에서 고른 것 + 현장 준비에 적은 것 */
 function matLines(s){
   const m=s.mat,c=t5Cnt(s),L=[],t=LENS.filter(k=>c[k]).map(k=>`${k} ${c[k]}개`).join(', ');
   /* 챙길 때는 합계로, 어디에 쓰는지는 아래 작은 글씨로 */
@@ -1186,8 +1168,8 @@ prep(){
   const head=subSeg(pSub,[['pick','시공 전 준비'],['pack','현장 준비']],'psub'),m=s.mat;
   if(RO())return head+(pSub==='pack'?`<section class="bx">${packHTML(s)}</section>`:roPrep(s));
   if(pSub==='pack')return itemList()+head+`<section class="bx glb pkl" data-live="pkl">${packGl(s)}</section>`+box('우물조명 T5',wellBox(m),'<span class="note">창가를 보고 좌·우·위·아래</span>')
-    +box('T5',t5Box(m),'<span class="note">위치별</span>')+box('다운라이트',dlBox(m))+box('센서',snBox(m))+box('기타',etcBox(m))
-    +`<div class="acts full"><button class="btn acc" data-act="pshare">카톡으로 나한테 보내기</button><button class="btn ink" data-act="mailask">이메일로 보내기</button></div><p class="note">폰에서는 열리는 창에서 카카오톡 › 나와의 채팅을 고르세요. 여기에 적은 조명은 현장시공 › 사용자재에도 똑같이 나와요. 시공 전날 아침에는 이 내용이 이메일로 와요.</p>`;
+    +box('T5',t5Box(m)+`<div class="item" data-live="t5" style="margin:12px 0 0">${t5Sum(s)}</div>`,'<span class="note">위치별</span>')+moreBox(m)+box('다운라이트',dlBox(m))+box('센서',snBox(m))+box('실링팬',fanMBox(m))+box('기타',etcBox(m))
+    +`<div class="acts full"><button class="btn acc" data-act="pshare">카톡으로 나한테 보내기</button><button class="btn ink" data-act="mailask">이메일로 보내기</button></div><p class="note">폰에서는 열리는 창에서 카카오톡 › 나와의 채팅을 고르세요. 여기에 적은 것은 현장관리 › 현장정보 › 지출의 '사용한 자재·조명'에 자동으로 들어가고, 금액은 거기서 적어요. 시공 전날 아침에는 이 내용이 이메일로 와요.</p>`;
   const row=(x,i)=>`<div class="pi${x.done?' on':''}"><label><input type="checkbox" data-k="prep.items.${i}.done" data-re="1"${x.done?' checked':''} aria-label="필요"></label><input class="in pn" data-k="prep.items.${i}.t" value="${esc(x.t)}" placeholder="품목" aria-label="품목">${del('prep.items',i)}${x.done?`<div class="pd"><input class="in" data-k="prep.items.${i}.txt" value="${esc(x.txt||'')}" placeholder="규격·내용 (예: 2.5SQ 흰색)" aria-label="규격·내용"><input class="in" data-k="prep.items.${i}.qty" value="${esc(x.qty)}" placeholder="수량" aria-label="수량"></div>`:''}</div>`;
   return head+prepTop(s)+box('시공 준비',WORKS.map(([k,q,ph])=>{const i=p.work.findIndex(w=>w.k===k),w=p.work[i];return`<div class="wk${w.on?' on':''}"><label class="wt"><input type="checkbox" data-k="prep.work.${i}.on" data-re="1"${w.on?' checked':''}><b>${k}</b></label>${w.on?`<div class="wb">${q?`<label class="f wq"><span>${q}</span><input data-k="prep.work.${i}.qty" value="${esc(w.qty)}" inputmode="numeric" placeholder="0"></label>`:''}<label class="f"><span>${k==='실링팬'?'준비 품목':'내용'}</span><textarea class="ag" data-k="prep.work.${i}.t" placeholder="${esc(ph)}">${esc(w.t)}</textarea></label></div>`:''}</div>`}).join(''))
   +PCATS.map(cat=>{const L=p.items.map((x,i)=>({x,i})).filter(o=>o.x.cat===cat),n=L.filter(o=>o.x.done).length,body=L.map(o=>row(o.x,o.i)).join('')+`<div class="acts"><button class="btn sm" data-act="prepadd" data-k2="${cat}">+ ${cat==='기타'?'기타 품목':cat} 추가</button></div>`;return cat==='장비'?`<section class="bx fdx">${fold('eq','장비',n?n+'개 고름':'',body)}</section>`:box(cat==='기타'?'기타 품목':cat,body,`<span class="note">${n?n+'개 고름':'필요한 것만 체크'}</span>`)}).join('')
@@ -1202,7 +1184,7 @@ fieldB(){
 ${s.info.phones.map((x,i)=>`<div class="erow phr"><input data-k="info.phones.${i}.label" value="${esc(x.label)}" placeholder="누구"><input data-k="info.phones.${i}.num" type="tel" value="${esc(x.num)}" placeholder="010-0000-0000">${x.num?`<a class="btn sm" href="tel:${esc(digits(x.num))}">전화</a>`:'<span></span>'}${del('info.phones',i)}</div>`).join('')}<div class="acts"><button class="btn sm" data-act="phadd">+ 연락할 번호</button></div>`)
   +thView(s)
   +box('특이사항',`${[s.aiNote,s.talkNote].filter(Boolean).length?`<div class="ai pre">${esc([s.aiNote,s.talkNote].filter(Boolean).join('\n'))}</div>`:''}<label class="f w"><textarea class="ag" data-k="field.note" aria-label="특이사항" placeholder="예: 아기 있음, 엘리베이터 예약 10시">${esc(f.note)}</textarea></label><div class="acts"><button class="btn sm" data-act="mailask">이메일로 보내기</button></div>
-<div class="smr"><b>우물조명·목공 준비</b>${sum.length?`<ul>${sum.map(([a,b])=>`<li><span class="pill">${a}</span> ${esc(b)}</li>`).join('')}</ul>`:none('사용자재의 우물조명과 준비사항의 목공 자재를 적으면 여기에 모여요.')}</div>`)
+<div class="smr"><b>우물조명·목공 준비</b>${sum.length?`<ul>${sum.map(([a,b])=>`<li><span class="pill">${a}</span> ${esc(b)}</li>`).join('')}</ul>`:none('준비 탭에 우물조명과 목공 자재를 적으면 여기에 모여요.')}</div>`)
   +box('시공 전 체크',chkList('checks.before'))
   +box('마감 체크',chkList('checks.after'))
   +(RO()&&!s.ended?'':box('현장 시공 마감',`${s.ended?`<p class="note" style="margin-top:0">${esc(dt(s.ended.d))}에 '${s.ended.how==='2'?'2차시공 있음':'금일 마감'}'으로 마감했어요.</p>`:''}<div class="two"><button class="btn" data-act="endsec">2차시공 있음</button><button class="btn acc" data-act="endday">금일 마감</button></div>`))},
@@ -1227,19 +1209,20 @@ second(){
 
 finish(){
   const s=cur,t=totals(s);
-  return smsDepBox(S.consults[s.consultId])+(s.done?`<div class="banner"><span>현장 완료 (${esc(md(s.doneDate))}) · 사후관리</span><button class="btn sm" data-act="undone">완료 취소</button></div>`:'')
+  return(s.done?`<div class="banner"><span>현장 완료 (${esc(md(s.doneDate))}) · 사후관리</span><button class="btn sm" data-act="undone">완료 취소</button></div>`:'')
   +box('결제',`<div data-live="paysum">${paySum(s)}</div>${estSum(s.est).tot&&!num(s.pay.total)?'':fld('총 금액 (부가세 포함)','pay.total',s.pay.total,{num:1,w:1,ph:'견적서 품목이 없으면 직접 넣으세요'})}
 ${PAYS.map(([k,l])=>{const p=s.pay[k];return`<div class="pay"><b>${l}</b><div class="grid two2">${fld('금액(원)',`pay.${k}.amount`,p.amount,{num:1})}${fld(p.paid?'받은 날':'받을 날',`pay.${k}.date`,p.date,{t:'date'})}</div>${k==='dep'?`<div class="grid">${fld('받은 계좌','pay.dep.acct',p.acct||'',{w:1,ph:'예: 신한 110-123-456789'})}</div>`:''}${ck(`pay.${k}.paid`,p.paid,'입금 완료')}</div>`}).join('')}`)
   +box('추가 비용',addsRows(s))
   +box('마감 메모',`<textarea class="ag in" data-k="closeMemo" aria-label="마감 메모" placeholder="마감 때 남길 내용">${esc(s.closeMemo||'')}</textarea>`)
-  +box('고객 확인',`<div class="f"><span>후기 이벤트 (셀인카페 후기 · 3만원 상품권)</span>${seg('care.review',s.care.review,['참여','미참여'])}</div>${s.care.review==='참여'?sendBtns('후기','후기 '):''}<div class="bh" style="margin-top:18px"><b>고객 사인</b>${s.sign?'<button class="btn sm" data-act="signclr">다시 받기</button>':''}</div>${s.sign?`<img class="sgi" src="_blob/${encodeURIComponent(s.sign.id)}" alt="고객 사인"><p class="note">${esc(dt(s.sign.date))} 서명</p>`:`<canvas id="sigc" class="sgc" width="1000" height="${window.innerWidth<600?900:560}"></canvas><div class="acts full"><button class="btn" data-act="sigreset">지우기</button><button class="btn ink" data-act="sigsave">사인 저장</button></div>`}`)
+  +box('고객 확인',`<div class="f"><span>후기 이벤트 (셀인카페 후기 · 3만원 상품권)</span>${seg('care.review',s.care.review,['참여','미참여'])}</div>${s.care.review==='참여'?sendBtns('후기','후기 '):''}`)
+  +`<section class="bx fdx">${fold('sg','고객 사인',s.sign?esc(dt(s.sign.date))+' 받음':'아직 안 받음',s.sign?`<img class="sgi" src="_blob/${encodeURIComponent(s.sign.id)}" alt="고객 사인"><p class="note">${esc(dt(s.sign.date))} 서명</p>${RO()?'':'<div class="acts"><button class="btn sm" data-act="signclr">다시 받기</button></div>'}`:`<canvas id="sigc" class="sgc" width="1000" height="${window.innerWidth<600?900:560}"></canvas><div class="acts full"><button class="btn" data-act="sigreset">지우기</button><button class="btn ink" data-act="sigsave">사인 저장</button></div>`)}</section>`
   +(s.done?'':'<button class="btn must big2" data-act="sdone">현장 완전 마감</button>')},
 
 careB(){
   const s=cur,c=s.care,ae=asEnd(s);
   return box('A/S 접수',`${s.as.map((x,i)=>`<div class="af${x.done?' off':''}"><div class="afh"><label class="sw"><input type="checkbox" data-k="as.${i}.done"${x.done?' checked':''} aria-label="처리 완료"></label><div class="aft"><b>${x.done?'처리 완료':'접수'}</b><span>${esc(dt(x.date))}</span>${x.done?`<p>${esc(x.t)}</p>`:''}</div>${del('as',i)}</div>${x.done?'':`<div class="grid two2">${fld('방문일',`as.${i}.date`,x.date,{t:'date',w:1})}</div>${area('내용',`as.${i}.t`,x.t,'예: 거실 T5 1개 깜빡임')}`}</div>`).join('')||none('접수된 A/S가 없어요.')}<div class="acts full"><button class="btn acc" data-act="asadd">+ A/S 접수</button></div><label class="f" style="margin-top:14px"><span>A/S 만료일 ${!c.asEnd&&ae?'(시공일 + 1년 자동)':''}</span><input type="date" data-k="care.asEnd" value="${esc(ae)}"></label>`)
   +box('고객 메모',`<textarea class="ag in" id="cmemo" aria-label="고객 메모" placeholder="연락 온 내용을 적고 등록을 누르세요"></textarea><div class="acts full"><button class="btn ink" data-act="memoadd">등록</button></div>${c.memos.map((m,i)=>`<div class="mm"><div><span class="note">${esc(dt(m.d,m.tm))}</span><p>${esc(m.t)}</p></div>${del('care.memos',i)}</div>`).join('')}`)
-  +`<section class="bx">${callsBlock(s)}</section>`},
+  +`<section class="bx">${RO()?'':smsBtn(s.info.phone,1)}${callsBlock(s)}</section>`},
 
 infoB(){
   const s=cur;
@@ -1248,13 +1231,13 @@ estB(){
   const s=cur,add=estMiss(s);
   return box('금액',`${fld('총 금액 직접 넣기 (부가세 포함)','pay.total',s.pay.total,{num:1,ph:'비우면 아래 품목으로 계산해요'})}<div class="money" data-live="tot">${totHTML(s)}</div>`)+box('추가 비용',addsRows(s))+bookMoney(s)
   +`${estBlock('est',{title:'최종 견적서'})}`
-  +(add.length?box('견적에 없는 사용자재',`${add.map(x=>`<div class="ln"><span>${esc(x.n)}</span><b>${esc(x.q)}</b></div>`).join('')}<div class="acts full"><button class="btn" data-act="estmat">견적 품목에 넣기</button></div><p class="note">사용자재에 적은 조명·실링팬 등이에요. 넣은 뒤 단가를 고쳐 주세요.</p>`):'')},
+  +(add.length?box('견적에 없는 자재',`${add.map(x=>`<div class="ln"><span>${esc(x.n)}</span><b>${esc(x.q)}</b></div>`).join('')}<div class="acts full"><button class="btn" data-act="estmat">견적 품목에 넣기</button></div><p class="note">현장 준비에 적은 조명·실링팬 등이에요. 넣은 뒤 단가를 고쳐 주세요.</p>`):'')},
 outB(){
   const s=cur,rows=matRows(s);
   return box('한눈에 보기',`<div data-live="man">${manHTML(s)}</div>`)
-  +box('인건비',s.crew.length?s.crew.map((r,i)=>`<div class="pay"><b>${esc(r.who||'이름 없음')} <span class="note">${esc(r.trade||'')}</span></b><div class="grid tr3">${fld('인원·일수',`crew.${i}.n`,r.n,{num:1})}${fld('일당(원)',`crew.${i}.wage`,r.wage,{num:1})}${fld('그 외(원)',`crew.${i}.extra`,r.extra,{num:1})}</div></div>`).join(''):none('협력업체 › 투입인원에 넣은 이름이 여기로 와요.'))
+  +box('인건비',s.crew.length?s.crew.map((r,i)=>`<div class="pay"><b>${esc(r.who||'이름 없음')} <span class="note">${esc(r.trade||'')}</span></b><div class="grid tr3">${fld('인원·일수',`crew.${i}.n`,r.n,{num:1})}${fld('일당(원)',`crew.${i}.wage`,r.wage,{num:1})}${fld('그 외(원)',`crew.${i}.extra`,r.extra,{num:1})}</div></div>`).join(''):none('협력 › 투입인원에 넣은 이름이 여기로 와요.'))
   +(s.partners.length?box('협력업체',s.partners.map((p,i)=>`<div class="pay"><b>${esc(p.kind||'')} ${esc(p.vendor||'')}</b><div class="grid tr3">${fld('수량',`partners.${i}.qty`,p.qty,{num:1})}${fld('업체 단가',`partners.${i}.cost`,p.cost,{num:1})}${fld('고객 단가',`partners.${i}.price`,p.price,{num:1})}</div>${ck(`partners.${i}.inEst`,p.inEst,'견적서에 이미 포함')}</div>`).join('')):'')
-  +box('사용한 자재·조명',rows.length?rows.map(x=>`<div class="ln"><span>${esc(x.n)} <em>${esc(x.q)}</em></span><b>${x.a?won(x.a)+'원':'원가 없음'}</b></div>`).join('')+'<p class="note">사용자재와 준비품목에서 자동으로 가져와요. 원가는 <a href="#costs">관리자 › 자재 원가</a>에 넣어요.</p>':none('현장시공 › 사용자재에 적으면 자동으로 나와요.'))
+  +box('사용한 자재·조명',(rows.length?(RO()?rows.map(x=>`<div class="ln"><span>${esc(x.n)} <em>${esc(x.q)}</em></span><b>${useAmt(x)}</b></div>`).join(''):rows.map(useRow).join(''))+`<div class="sum" data-live="useT">${useSum(s)}</div><p class="note">준비 › 현장 준비에 적은 것이 자동으로 나와요. 흐린 숫자는 적은 수량과 <a href="#costs">관리자 › 자재 원가</a>의 단가예요. 실제와 다르면 그 칸에 적으세요. 지우면 자동 값으로 돌아가요.</p>`:none('준비 › 현장 준비에 적으면 자동으로 나와요.'))+(RO()?'':useChips(s.mat)))
   +box('현장 경비',`${s.costs.map((x,i)=>`<div class="erow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) 40px"><select class="in" data-k="costs.${i}.cat">${COSTCATS.map(o=>`<option${o===x.cat?' selected':''}>${o}</option>`).join('')}</select><input data-k="costs.${i}.name" value="${esc(x.name)}" placeholder="내용"><input data-k="costs.${i}.amount" inputmode="numeric" value="${esc(x.amount)}" placeholder="금액">${del('costs',i)}</div>`).join('')}<div class="chipw">${COSTCATS.map(c=>`<button class="chp" data-act="cadd" data-k2="${c}">+ ${c}</button>`).join('')}</div>`)}
 });
 let cSub='pre',pSub='pick',xSub='crew',iSub='est';
@@ -1265,24 +1248,34 @@ function talkCard(e,i,fin){return`<details class="tk"><summary><div><b>${esc(dt(
 function addsRows(s){return`${s.adds.map((a,i)=>`<div class="erow" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.8fr) minmax(0,1.3fr) 40px"><select class="in" data-k="adds.${i}.type">${['추가','차감'].map(o=>`<option${o===a.type?' selected':''}>${o}</option>`).join('')}</select><input data-k="adds.${i}.name" value="${esc(a.name)}" placeholder="내용"><input data-k="adds.${i}.amount" inputmode="numeric" value="${esc(a.amount)}" placeholder="금액">${del('adds',i)}</div>`).join('')}<div class="acts"><button class="btn sm" data-act="add" data-list="adds">+ 추가·차감</button></div><p class="note">${s.est.vat==='별도'?'부가세를 뺀 금액으로 적으면 10%가 더해져요.':s.est.vat==='포함'?'부가세를 넣은 금액으로 적어 주세요.':'부가세 없이 계산해요.'}</p>`}
 /* 현장관리 › 현장정보: 예약금과 잔금. 현장마감의 결제와 같은 칸이다 */
 function bookMoney(s){const d=s.pay.dep,L=PAYS.slice(1).filter(([k])=>num(s.pay[k].amount));
-  return box('예약금·잔금',`<div data-live="paysum">${paySum(s)}</div><div class="grid two2" style="margin-top:10px">${fld('예약금(원)','pay.dep.amount',d.amount,{num:1})}${fld(d.paid?'받은 날':'받을 날','pay.dep.date',d.date,{t:'date'})}</div>${ck('pay.dep.paid',d.paid,'예약금 입금 완료')}${L.map(([k,l])=>`<div class="ln"><span>${l} <em>${esc(s.pay[k].date?dt(s.pay[k].date):'')}</em></span><b>${won(num(s.pay[k].amount))}원${s.pay[k].paid?' · 받음':''}</b></div>`).join('')}`,'<button class="btn sm" data-act="tab" data-k2="finish">1차·2차 결제</button>')}
+  return box('예약금·잔금',`<div data-live="paysum">${paySum(s)}</div><div class="grid two2" style="margin-top:10px">${fld('예약금(원)','pay.dep.amount',d.amount,{num:1})}${fld(d.paid?'받은 날':'받을 날','pay.dep.date',d.date,{t:'date'})}</div>${fld('받은 계좌','pay.dep.acct',d.acct||'',{w:1,ph:'예: 신한 110-123-456789'})}${ck('pay.dep.paid',d.paid,'예약금 입금 완료')}${L.map(([k,l])=>`<div class="ln"><span>${l} <em>${esc(s.pay[k].date?dt(s.pay[k].date):'')}</em></span><b>${won(num(s.pay[k].amount))}원${s.pay[k].paid?' · 받음':''}</b></div>`).join('')}`,'<button class="btn sm" data-act="tab" data-k2="finish">1차·2차 결제</button>')}
 /* 예약관리: 투입인원. 협력업체 › 투입인원과 같은 목록이다 */
 function bookCrew(s){const P=costs.people.filter(p=>p.kind==='투입인원'&&p.name),own=s.crew.map((r,i)=>({r,i})).filter(o=>!P.some(p=>p.id===o.r.pid));
   if(RO())return s.crew.length?box('투입인원',s.crew.map(r=>`<div class="ln"><span>${esc(r.who||'이름 없음')}</span><b>${esc(fmtPh(r.phone))}</b></div>`).join('')):'';
   return box('투입인원'+(s.crew.length?` ${s.crew.length}명`:''),`${P.length?'':'<p class="note" style="margin-top:0"><a href="#people">관리자 › 투입인원·협력업체</a>에 이름을 등록하면 여기서 눌러 고를 수 있어요.</p>'}${own.map(({r,i})=>`<div class="erow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 40px"><input data-k="crew.${i}.who" value="${esc(r.who)}" placeholder="이름" aria-label="이름"><input data-k="crew.${i}.phone" type="tel" value="${esc(r.phone||'')}" placeholder="번호" aria-label="번호">${del('crew',i)}</div>`).join('')}<div class="chipw">${P.map(p=>{const on=s.crew.some(r=>r.pid===p.id);return`<button class="chp${on?' on':''}" data-act="crewtog" data-id="${esc(p.id)}" aria-pressed="${on}">${esc(p.name)}</button>`}).join('')}<button class="chp" data-act="crewown">+ 직접 쓰기</button></div>`,s.crew.length?'<button class="btn sm" data-act="crewmsg">참여 요청 문자</button>':'')}
 function paySum(s){const t=totals(s);if(!t.tot)return`<p class="note" style="margin:0 0 10px">받은 금액 <b>${won(t.got)}원</b> · 총 금액을 넣으면 남은 금액이 계산돼요.</p>`;return`<div class="p3"><div><span>총 금액</span><b>${won(t.tot)}</b></div><div><span>받은 금액</span><b>${won(t.got)}</b></div><div class="hi"><span>잔금</span><b>${won(t.bal)}</b></div></div>`}
 function totHTML(s){const t=totals(s);return`<span>견적 공급가</span><b>${won(t.e.sup)}원</b>${t.ad.sup?`<span>추가·차감</span><b>${won(t.ad.sup)}원</b>`:''}${t.pt.sup?`<span>협력업체</span><b>${won(t.pt.sup)}원</b>`:''}<span>부가세</span><b>${won(t.vat)}원</b><span class="t">총 금액</span><b class="t">${won(t.tot)}원</b><span>받은 금액</span><b>${won(t.got)}원</b>${t.tot?`<span>잔금</span><b>${won(t.bal)}원</b>`:''}`}
-/* 사용한 자재: 이름, 수량, 원가 합계 */
+/* 사용한 자재: 현장 준비와 2차시공 준비품목에서 가져온다. {k 칸 이름, c 원가 묶음, n 이름, v 수량, p 단가, a 금액, a0 자동 금액, ok 챙김}
+   s.use[k] = {q,p}: 현장관리에서 직접 적은 실제 수량과 단가. 비어 있으면 자동 값을 쓴다 */
+const useK=k=>k.replace(/[^0-9A-Za-z가-힣_]/g,'_');
 function matRows(s){
-  const c=t5Cnt(s),R=[];s.finish.forEach(r=>{if(r.kind==='T5')LENS.forEach(k=>c[k]+=num(r.lens&&r.lens[k]));if(r.kind==='우물')SIDES.forEach(([x])=>LENS.forEach(k=>c[k]+=num(((r.sides||{})[x]||{})[k])*(r.lines==='2'?2:1)))});
-  LENS.forEach(k=>c[k]&&R.push({n:'T5 '+k,q:c[k]+'개',a:c[k]*num(costs.t5[k]),v:c[k]}));
-  s.mat.sensors.forEach(x=>num(x.qty)&&R.push({n:`센서 ${x.kind}${x.pos?' '+x.pos:''}`,q:num(x.qty)+'개',v:num(x.qty),a:num(x.qty)*snCost(x.kind)}));
-  const dl={};[...s.mat.dls,...s.finish.filter(r=>r.kind==='D.L')].forEach(d=>{const q=num(d.qty);if(!q)return;const n=`${d.type} ${d.size}${d.type==='멀티도트'?'':'인치'}${d.prod?' '+d.prod:''}`,x=dl[n]=dl[n]||{n,v:0,a:0};x.v+=q;x.a+=q*dlUnit(d)});
-  Object.values(dl).forEach(x=>R.push({...x,q:x.v+'개'}));
-  [['신발장',s.mat.shoe],['화장실',s.mat.bath]].forEach(([n,x])=>x.sensor!=='없음'&&R.push({n:`${n} 센서 ${x.sensor}`,q:'1개',v:1,a:num(costs.sensor[x.sensor])}));
-  s.mat.fans.forEach(f=>(f.prod||f.room)&&R.push({n:'실링팬 '+(f.prod||f.room),q:(num(f.qty)||1)+'개',v:num(f.qty)||1,a:num(f.qty)*(num(f.price)||itemPrice(f.prod))}));
-  [...s.mat.etc,...s.finish.filter(r=>r.kind==='직접')].forEach(x=>x.name&&R.push({n:x.name,q:String(x.qty||''),v:qn(x.qty),a:qn(x.qty)*(num(x.price)||itemPrice(x.name))}));
+  const c=t5Cnt(s),R=[],M=s.prep.matOk,ok=k=>!!M[k.replace(/\./g,'_')],add=(c,k,n,v,a0,p,mk,un='개')=>R.push({c,k:useK(k),n,v0:v,p0:p,a0,un,ok:ok(mk||k)});
+  s.finish.forEach(r=>{if(r.kind==='T5')LENS.forEach(k=>c[k]+=num(r.lens&&r.lens[k]));if(r.kind==='우물')SIDES.forEach(([x])=>LENS.forEach(k=>c[k]+=num(((r.sides||{})[x]||{})[k])*(r.lines==='2'?2:1)))});
+  LENS.forEach(k=>c[k]&&add('t5','t5_'+k,'T5 '+k,c[k],c[k]*num(costs.t5[k]),num(costs.t5[k]),'t5'));
+  s.mat.sensors.forEach(x=>num(x.qty)&&add('sensor','sn'+x.id,`센서 ${x.kind}${x.pos?' '+x.pos:''}`,num(x.qty),num(x.qty)*snCost(x.kind),snCost(x.kind)));
+  const dl={};[...s.mat.dls,...s.finish.filter(r=>r.kind==='D.L')].forEach(d=>{const q=num(d.qty);if(!q)return;const n=`${d.type} ${d.size}${d.type==='멀티도트'?'':'인치'}${d.prod?' '+d.prod:''}`,x=dl[n]=dl[n]||{v:0,a:0};x.v+=q;x.a+=q*dlUnit(d)});
+  Object.entries(dl).forEach(([n,x])=>add('dl','dl'+n,n,x.v,x.a,Math.round(x.a/x.v)));
+  [['신발장',s.mat.shoe],['화장실',s.mat.bath]].forEach(([n,x])=>x.sensor!=='없음'&&add('sensor','sn'+n,`${n} 센서 ${x.sensor}`,1,num(costs.sensor[x.sensor]),num(costs.sensor[x.sensor])));
+  s.mat.fans.forEach(f=>{if(!f.prod&&!f.room)return;const q=num(f.qty)||1,p=num(f.price)||itemPrice(f.prod);add('fan','fan'+f.id,'실링팬 '+(f.prod||f.room),q,q*p,p,'','대')});
+  [...s.mat.etc,...s.finish.filter(r=>r.kind==='직접')].forEach(x=>{if(!x.name)return;const q=qn(x.qty),p=num(x.price)||itemPrice(x.name);add('etc',x.id?'etc'+x.id:'fin'+x.name,x.name,q,q*p,p,'','')});
+  R.forEach(x=>{const u=(s.use||{})[x.k]||{},on=v=>v!=null&&String(v).trim()!=='';x.uq=on(u.q)?u.q:'';x.up=on(u.p)?u.p:'';x.v=on(u.q)?num(u.q):x.v0;x.p=on(u.p)?num(u.p):x.p0;x.a=on(u.q)||on(u.p)?x.v*x.p:x.a0;x.q=x.v+x.un});
   return R}
+const useAmt=x=>x.p?won(x.a)+'원':'단가 없음';
+const useRow=x=>`<div class="usr"><div><b>${esc(x.n)}</b>${x.ok?'<span class="note">✓ 챙김</span>':''}</div><label><span>수량</span><input class="in" data-k="use.${x.k}.q" inputmode="decimal" value="${esc(x.uq)}" placeholder="${x.v0}"></label><label><span>단가(원)</span><input class="in" data-k="use.${x.k}.p" inputmode="numeric" value="${esc(x.up)}" placeholder="${x.p0||'단가'}"></label><b data-live="use|${x.k}">${useAmt(x)}</b></div>`;
+const useSum=s=>`<span>자재 합계</span><b>${won(matRows(s).reduce((a,x)=>a+x.a,0))}원</b>`;
+/* 관리자 › 자재 원가에 등록한 제품. 누르면 이름이 들어가고 단가는 등록한 값을 따라간다 */
+function useChips(m){const L=costs.items.filter(x=>x.name&&![...m.etc.map(e=>e.name),...m.fans.map(e=>e.prod),...m.dls.map(e=>e.prod)].includes(x.name));return L.length?fold('uch','등록한 제품에서 고르기',L.length+'개',`<div class="chipw">${L.map(x=>`<button class="chp" data-act="useadd" data-v="${esc(x.name)}">+ ${esc(x.name)}</button>`).join('')}</div>`):''}
+Object.assign(LV,{use:k=>{const x=matRows(cur).find(y=>y.k===k);return x?useAmt(x):''},useT:()=>useSum(cur)});
 const estMiss=s=>matRows(s).filter(x=>!s.est.items.some(i=>i.name===x.n));
 
 function packHTML(s){const pk=packList(s),ok=pk.filter(x=>x.ok).length;let g='';
@@ -1301,7 +1294,7 @@ function peopleMsg(list,i,chg){
   const pt=list==='partners',r=cur[list][i],key=(pt?'pt':'crew')+(chg?'Chg':''),txt=fillP(costs.msg[key],r,cur,pt),ph=digits(r.phone);
   if(!ph){toast('번호를 먼저 넣어 주세요');return}
   sendTo={phone:ph,obj:null};
-  sheet(`<h2>${esc((pt?r.vendor:r.who)||'')} · ${esc(fmtPh(ph))}</h2>${siteAdr(cur)?'':'<p class="snt bad">현장 주소가 아직 없어요. 예약관리에 주소를 넣으면 문자에 들어가요.</p>'}<label class="f w"><span>보낼 내용 (고쳐 써도 돼요)</span><textarea id="msg" class="tall" style="min-height:260px">${esc(txt)}</textarea></label><div class="acts full"><a id="smsA" class="btn acc" href="${esc(smsHref(txt))}" ${ext} data-act="psent" data-list="${list}" data-i="${i}">문자로 보내기</a><button class="btn" data-act="copy">내용 복사</button></div><div class="acts full"><button class="btn" data-act="close">닫기</button></div>`)}
+  sheet(`<h2>${esc((pt?r.vendor:r.who)||'')} · ${esc(fmtPh(ph))}</h2>${siteAdr(cur)?'':'<p class="snt bad">현장 주소가 아직 없어요. 예약 탭에 주소를 넣으면 문자에 들어가요.</p>'}<label class="f w"><span>보낼 내용 (고쳐 써도 돼요)</span><textarea id="msg" class="tall" style="min-height:260px">${esc(txt)}</textarea></label><div class="acts full"><a id="smsA" class="btn acc" href="${esc(smsHref(txt))}" ${ext} data-act="psent" data-list="${list}" data-i="${i}">문자로 보내기</a><button class="btn" data-act="copy">내용 복사</button></div><div class="acts full"><button class="btn" data-act="close">닫기</button></div>`)}
 function msgBox(k){return`<section class="bx fdx">${fold('msg'+k,'문자 문구 고치기','',`${[[k,k==='pt'?'시공 내용 문자':'참여 요청 문자'],[k+'Chg','바뀐 일정 문자']].map(([x,l])=>`<label class="f w"><span>${l}</span><textarea class="ag" data-cm="${x}">${esc(costs.msg[x])}</textarea></label>`).join('')}<p class="note">{이름} {주소} {시공일} {시간} {이전}${k==='pt'?' {범위} {품목} {자재}':''} 자리는 자동으로 채워져요. 여기서 고치면 모든 현장에 적용돼요.</p>`)}</section>`}
 /* 이미 알린 사람이 있는데 일정이 바뀌면 나에게 확인 메일을 보낸다 */
 const chgT={};
@@ -1311,7 +1304,7 @@ async function chgMail(id){
   const L=[...s.crew.filter(r=>changed(r,s.sched.start,s.sched.time)).map(r=>`- ${r.who} ${fmtPh(r.phone)} (전에 알린 날: ${dt(r.sent.d,r.sent.tm)})`),...s.partners.filter(ptChg).map(p=>`- ${p.kind} ${p.vendor} ${fmtPh(p.phone)} (전에 알린 날: ${ptDt(p.sent.d,p.sent.tm,p.sent.e)}, 바뀐 날: ${ptDt(p.date,p.time,p.end)})`)];
   const sig=schedTxt(s)+L.join();if(!L.length||s.chgSig===sig||!myMail())return;
   const stay=s.partners.filter(p=>p.sent&&p.date&&!ptChg(p)).map(p=>`- ${p.kind} ${p.vendor}: ${ptDt(p.date,p.time,p.end)} (그대로인지 확인)`);
-  try{await mcp.callTool('Gmail','send_message',{to:[myMail()],subject:`[공간누리] 일정 변경 확인 · ${s.name||'현장'}`,body:[`${s.name||'현장'} 시공 일정이 바뀌었습니다.`,'바뀐 일정: '+schedTxt(s),'주소: '+(s.info.address||'-'),'','바뀐 일정을 다시 알려야 하는 사람',...L,...(stay.length?['','날짜를 확인할 협력업체',...stay]:[]),'','앱의 협력업체 탭에서 [바뀐 일정 문자]를 눌러 보내세요.','https://gn-design.kr/app/#site-'+s.id].join('\n')});
+  try{await mcp.callTool('Gmail','send_message',{to:[myMail()],subject:`[공간누리] 일정 변경 확인 · ${s.name||'현장'}`,body:[`${s.name||'현장'} 시공 일정이 바뀌었습니다.`,'바뀐 일정: '+schedTxt(s),'주소: '+(s.info.address||'-'),'','바뀐 일정을 다시 알려야 하는 사람',...L,...(stay.length?['','날짜를 확인할 협력업체',...stay]:[]),'','앱의 협력 탭에서 [바뀐 일정 문자]를 눌러 보내세요.','https://gn-design.kr/app/#site-'+s.id].join('\n')});
     const o=S.sites[id];if(o){o.chgSig=sig;save('sites',o)}toast('일정이 바뀌어 확인 메일을 보냈어요. 바뀐 일정을 문자로 알려 주세요',5000)}catch(e){/* 다음에 바꿀 때 다시 시도한다 */}}
 function rPeople(){
   const L=costs.people;$app.innerHTML=`<div class="top"><a class="btn ghost sm bk" href="#admin">← 관리자</a>${topRow('투입인원·협력업체','등록해 두면 현장에서 골라 문자를 보내요')}</div><div class="sec">${['투입인원',...PTK].map(k=>{const R=L.map((x,i)=>({x,i})).filter(o=>o.x.kind===k);return box(k,`${R.map(({x,i})=>`<div class="erow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 40px"><input data-k="people.${i}.name" value="${esc(x.name)}" placeholder="${k==='투입인원'?'이름':'업체 이름'}"><input data-k="people.${i}.phone" type="tel" value="${esc(x.phone)}" placeholder="010-0000-0000">${del('people',i)}</div>`).join('')}<div class="acts"><button class="btn sm" data-act="pplus" data-k2="${k}">+ ${k==='투입인원'?'인원':k+' 업체'} 추가</button></div>`)}).join('')}${msgBox('crew').replace('문자 문구 고치기','투입인원 문자 문구')}${msgBox('pt').replace('문자 문구 고치기','협력업체 문자 문구')}</div>`;grow()}
@@ -1398,7 +1391,7 @@ async function teamSync(){
 function fileAt(id){for(const k of Object.keys(S))for(const o of Object.values(S[k]))if(JSON.stringify(o).includes(id))return(TEAM()?'team':k)+'/'+o.id;return'settings/templates'}
 
 /* 사람 등록 */
-const SEE={team:'준비·시공·마감 현장의 준비사항, 현장시공, 2차시공과 시공·A/S 일정만 봐요. 금액, 상담, 관리자 메뉴는 안 보여요.',viewer:'대표님과 똑같이 전체를 봐요. 고치거나 지울 수는 없어요.'};
+const SEE={team:'준비·시공·마감 현장의 준비, 현장시공, 2차시공과 시공·A/S 일정만 봐요. 금액, 상담, 관리자 메뉴는 안 보여요.',viewer:'대표님과 똑같이 전체를 봐요. 고치거나 지울 수는 없어요.'};
 let shR='team';
 function rShare(){
   const L=mem.slice().sort((a,b)=>a.r<b.r?1:-1);
@@ -1407,7 +1400,7 @@ ${box('사람 등록',`${!db||!db.people?none('로그인한 앱에서만 등록�
 ${L.map(m=>`<section class="bx"><div class="bh"><h2>${esc(m.n||'이름 없음')}</h2><span class="pill${m.r==='viewer'?' on':''}">${ROLES[m.r]||''}</span></div><p class="note" style="margin-top:0">${esc(m.id)}</p><div class="acts"><button class="btn sm" data-act="shflip" data-id="${esc(m.id)}">${m.r==='team'?'부관리자로 바꾸기':'팀원으로 바꾸기'}</button><button class="btn sm del" data-act="shdel" data-id="${esc(m.id)}">해제</button></div></section>`).join('')||none(memOn?'아직 등록한 사람이 없어요.':'불러오는 중이에요.')}
 ${box('앱 주소 보내기',`<p class="note" style="margin-top:0">등록한 뒤 이 주소를 보내 주세요. 받은 사람은 주소를 열고 등록한 구글 계정으로 로그인하면 돼요.</p><div class="acts full"><button class="btn ink" data-act="shlink">주소 보내기</button></div>`)}</div>`}
 function rMe(){
-  $app.innerHTML=`<div class="top">${topRow('내 정보',ROLES[role]||'대표')}</div><div class="sec">${box(esc(ROLES[role]||'대표')+' 계정',`<p style="margin:0">${esc(window.cloudEmail?window.cloudEmail():'')}</p><p class="note">${TEAM()?'현장의 준비사항, 현장시공, 2차시공과 시공·A/S 일정을 볼 수 있어요. 고치기는 대표님만 할 수 있어요.':'전체 내용을 볼 수 있어요. 고치기는 대표님만 할 수 있어요.'}</p><div class="acts"><button class="btn del" data-cloud="out">로그아웃</button></div>`)}</div>`}
+  $app.innerHTML=`<div class="top">${topRow('내 정보',ROLES[role]||'대표')}</div><div class="sec">${box(esc(ROLES[role]||'대표')+' 계정',`<p style="margin:0">${esc(window.cloudEmail?window.cloudEmail():'')}</p><p class="note">${TEAM()?'현장의 준비, 현장시공, 2차시공과 시공·A/S 일정을 볼 수 있어요. 고치기는 대표님만 할 수 있어요.':'전체 내용을 볼 수 있어요. 고치기는 대표님만 할 수 있어요.'}</p><div class="acts"><button class="btn del" data-cloud="out">로그아웃</button></div>`)}</div>`}
 
 /* ---------- 개인 일정 ---------- */
 const todo0=()=>({id:uid(),title:'',date:selDay||today(),end:'',time:'',memo:'',done:false,gcal:{}});
@@ -1666,7 +1659,7 @@ const pgN=L=>L.length?`${L.filter(x=>x.ok).length}/${L.length} 챙김`:'';
 const pgRow=x=>`<label class="${x.ok?'off':''}"><input type="checkbox" data-k="${esc(x.k)}" data-re="1"${x.ok?' checked':''}><span>${esc(x.t)}${(x.at||[]).map(a=>`<small>${esc(a)}</small>`).join('')}</span></label>`;
 function prepGl(s){
   const pk=packList(s),col=(t,L,no)=>`<div><div class="bh"><b>${t}</b><span class="note">${pgN(L)}</span></div>${L.length?L.map(pgRow).join(''):none(no)}</div>`;
-  return`<div class="pg">${col('필수 사항',pk.filter(x=>x.g==='필수 사항'),'예약관리의 꼭 준비할 것에 적으면 여기에 나와요.')}${col('시공 전 준비',pk.filter(x=>x.g!=='필수 사항'&&x.g!=='조명·센서'),'아래에서 고르면 여기에 모여요.')}</div>`}
+  return`<div class="pg">${col('필수 사항',pk.filter(x=>x.g==='필수 사항'),'예약 탭의 꼭 준비할 것에 적으면 여기에 나와요.')}${col('시공 전 준비',pk.filter(x=>x.g!=='필수 사항'&&x.g!=='조명·센서'),'아래에서 고르면 여기에 모여요.')}</div>`}
 function packGl(s){const L=packList(s).filter(x=>x.g==='조명·센서');return L.length?`<div class="bh"><h2>현장 준비 품목</h2><span class="note">${pgN(L)}</span></div><div class="pg one">${L.map(pgRow).join('')}</div>`:''}
 const prepTop=s=>RO()?'':`<section class="bx glb"><div class="bh"><h2>한눈에 보기</h2><span class="note">챙긴 것은 체크</span></div><div data-live="pgl">${prepGl(s)}</div></section>`;
 Object.assign(LV,{bgl:()=>bookGl(cur),pgl:()=>prepGl(cur),pkl:()=>packGl(cur)});
@@ -1678,7 +1671,7 @@ const FAN=/실링\s*팬|시링\s*팬|씰링\s*팬/;
 function fanSrc(s){const n1=t=>{const m=/(\d+)\s*(대|개)/.exec(t);return m?+m[1]:null},R=[],P=s.prep,
   add=(n,L,Q)=>L.length&&R.push({n,L,q:Q.some(x=>x==null)?null:Q.reduce((x,y)=>x+y,0)});
   const f=s.mat.fans.filter(x=>x.prod||x.room);
-  add('사용자재',f.map(x=>[[x.room||'위치 미입력',x.prod||'제품 미입력',(num(x.qty)||1)+'대'].join(' · '),'prep.matOk.fan'+x.id,P.matOk['fan'+x.id]]),f.map(x=>num(x.qty)||1));
+  add('현장 준비',f.map(x=>[[x.room||'위치 미입력',x.prod||'제품 미입력',(num(x.qty)||1)+'대'].join(' · '),'prep.matOk.fan'+x.id,P.matOk['fan'+x.id]]),f.map(x=>num(x.qty)||1));
   const w=P.work.map((x,i)=>({x,i})).filter(o=>o.x.k==='실링팬'&&o.x.on);
   add('시공 준비',w.map(({x,i})=>[[x.t.trim()||'제품 미입력',x.qty?x.qty+(/^\d+$/.test(x.qty)?'대':''):n1(x.t)==null?'수량 미입력':''].filter(Boolean).join(' · '),`prep.work.${i}.ok`,x.ok]),w.map(({x})=>x.qty?num(x.qty):n1(x.t)));
   const m=s.musts.map((x,i)=>({x,i})).filter(o=>FAN.test(o.x.t));
@@ -1921,7 +1914,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="qk"]
 /* ---------- 고치다가 나갈 때 저장할지 묻기 ----------
    현장·상담 같은 화면은 고치는 대로 저장된다(앱이 꺼져도 안 잃게). 나갈 때 물어서 '저장 안 함'이면 들어오기 전으로 되돌린다.
    되돌리는 것은 사용자가 칸에 넣거나 고른 것뿐이다. 그 사이 자동으로 들어온 녹음·문자·캘린더 기록은 그대로 둔다 */
-const BK_ACT=new Set(['setv','throom','thdel','thprod','thset','afadd','rgd','rgx','must','mustall','mustno','crewadd','crewtog','crewown','ptpick','memoadd','estmat','estonly','estback','estok','payoff','pplus','add','prepadd','madd','dladd','ptadd','fadd','cadd','asadd','citem','vat','iadd','padd','invcancel','qadd','qdel','tadd','tdelyes','eadd']),
+const BK_ACT=new Set(['setv','throom','thdel','thprod','thset','afadd','rgd','rgx','must','mustall','mustno','crewadd','crewtog','crewown','ptpick','memoadd','estmat','estonly','estback','estok','payoff','pplus','add','prepadd','madd','useadd','smsdep','dladd','ptadd','fadd','cadd','asadd','citem','vat','iadd','padd','invcancel','qadd','qdel','tadd','tdelyes','eadd']),
   /* 되돌리면 안 되는 단계. 여기까지 고친 것은 저장한 것으로 본다 */
   BK_DONE=new Set(['confirm','endsec','endday','sdone','qsite','delyes','cdelyes','invdelyes','vdelyes']);
 let W=null;
@@ -2406,12 +2399,12 @@ function smsFill(c){if(RO()||!c)return'';const s=c.siteId&&S.sites[c.siteId],na=
 /* 폰 폴더를 쓰면 이 번호의 문자만 골라 대화 전체를 다시 보고, 아니면 이미 받아 둔 주소와 새 파일에서 찾는다 */
 async function smsNew(c){if(RO())return;const id=c.id,had=!!String(c.addr||'').trim();smsFill(c);await smsDirLoad();
   if(smsDir&&await smsAsk())await smsScan(c).catch(()=>{});else if(mcp&&smsL.last&&!String(c.addr||'').trim())await smsSweep(true);
-  const k=S.consults[id];if(!k)return;const P=smsPro(k),L=[!had&&k.addrSms&&k.addr?'문자에서 주소를 넣었어요: '+k.addr:'',P.length?`문자에서 ${P.map(p=>p.l).join('·')}도 찾았어요. 확인하고 넣어 주세요`:''].filter(Boolean);if(L.length){soft();setTimeout(()=>toast(L.join('. '),6000),900)}}
+  const k=S.consults[id];if(!k)return;if(!had&&k.addrSms&&k.addr){soft();setTimeout(()=>toast('문자에서 주소를 넣었어요: '+k.addr,6000),900)}}
 function smsNote(c){const x=c.addrSms;if(!RO()&&smsL.last&&!c.addr&&!x)return'<p class="note" style="margin:6px 0 0">고객이 문자로 주소를 보내면 여기에 자동으로 들어와요.</p>';return x&&x.a===c.addr?`<details class="note" style="margin:6px 0 0"><summary>${esc(md(smsDay(x.d).d))} 문자에서 가져온 주소예요. 원문 보기</summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(x.t)}</p></details>`:''}
 
 /* ---------- 고객과 나눈 문자: 계약금·계좌·입금 확인 ----------
    대화 전체는 저장하지 않고, 찾은 값과 그 근거가 된 문자 한 통만 고객 기록(c.smsF)에 둔다.
-   돈에 관한 것은 스스로 넣지 않고 대표님이 [넣기]를 눌러야 들어간다 */
+   돈에 관한 것은 스스로 넣지 않는다. 고객 문자 창에서 버튼을 눌러야 들어간다(사용자 결정) */
 const SMSY=365*864e5,DEPW='계약\\s*금|예약\\s*금|선금|착수\\s*금';
 const BANKS='신한|KB\\s*국민|국민|KB|하나|우리|NH\\s*농협|농협|NH|카카오\\s*뱅크|카뱅|카카오|토스\\s*뱅크|토스|케이\\s*뱅크|IBK\\s*기업|기업|IBK|SC\\s*제일|제일|씨티|수협|신협|새마을(?:금고)?|우체국|부산|경남|광주|전북|제주|iM뱅크|대구|산업';
 /* 글 속의 금액들. 50만원, 500,000원, 오십만원, 150만 5천원 */
@@ -2435,7 +2428,7 @@ function smsPaid(x){const t=x.t.replace(/\s+/g,' ');return t.split(/(?<=[.!?~])\
   if(/(입금|송금|이체)\s*(을|은|도|금은)?\s*(완료|했(?!는지)|하였|드렸|해\s*드렸|해\s*놨|해\s*놓았|됐|되었)/.test(s)&&!/(하면|되면|후에)/.test(s))return true;
   return new RegExp('('+DEPW+'|입금액|돈|\\d\\s*만\\s*원?|\\d원).{0,14}(보냈|보내\\s*드렸|부쳤|넣었|쐈)').test(s)&&!/사진|도면|주소|파일|링크|영상|메일/.test(s)})}
 /* ---------- 은행 입금·출금 문자 ----------
-   매출은 현장 공사금액으로 계산하므로 고객 입금은 수입으로 또 넣지 않고 그 현장의 결제 칸에 '입금 완료'로 적는다.
+   매출은 현장 공사금액으로 계산하므로 고객 입금은 수입으로 또 넣지 않는다. 금액이 겹치지 않게 결제 칸에도 스스로 적지 않고 '확인할 입출금 문자'에 모은다(사용자 결정).
    출금은 지출로 넣되, 카드 대금·내 통장끼리 옮긴 돈처럼 이미 셌거나 지출이 아닌 것은 거른다 */
 function smsBankX(x){if(/^0(1\d|50|70)/.test(x.n)&&x.n.length>=10)return null;const t=x.t.normalize('NFC');
   if(!/입금|출금/.test(t)||/예정|안내|실패|미납|연체|인증|광고|청구|요청|바랍|부탁|불가|부족|신청|한도/.test(t))return null;
@@ -2472,7 +2465,7 @@ function smsBankPut(k,all){const C=smsC();if(S.ledger[k.id]||C.gone[k.id]||C.hol
     smsLed(k);return 1}
   const O=smsOwed(),by=O.filter(o=>o.nm.some(n=>k.shop.includes(n))),a=num(k.amt);
   if(by.some(o=>o.p.paid&&num(o.p.amount)===a&&o.p.date&&Math.abs(pd(o.p.date)-pd(k.d))<4*864e5)){smsDone(k.id);return 0}
-  const eq=by.filter(o=>!o.p.paid&&o.amt===a);if(eq.length===1){smsPaidTo(eq[0],k);return 1}
+  const eq=by.filter(o=>!o.p.paid&&o.amt===a);
   const first=by.filter(o=>!o.p.paid)[0],sg=eq[0]||first;if(sg)return hold('보낸 사람 이름이 고객과 같아요',smsOKey(sg));
   const am=O.filter(o=>!o.p.paid&&o.amt===a);if(am.length===1)return hold('받을 금액과 같아요',smsOKey(am[0]));
   return hold('어느 고객이 보낸 돈인지 골라 주세요')}
@@ -2499,38 +2492,38 @@ async function smsScan(c){const N=new Set(custNums(c)),L=[],K=[],had=new Set();f
 /* 넣을 곳: 현장이 있으면 현장의 예약금, 없으면 상담 */
 const smsDepOf=c=>{const s=c.siteId&&S.sites[c.siteId];return s?s.pay.dep:c.dep};
 const smsDepTxt=d=>[num(d.amount)?won(num(d.amount))+'원':'',d.paid?'입금 완료'+(d.date?' '+md(d.date):''):num(d.amount)?'입금 전':''].filter(Boolean).join(' · ')||'없음';
-function smsPro(c){const F=c&&c.smsF;if(!F)return[];const D=smsDepOf(c),L=[],no=F.no||{},add=(k,l,v,s,q)=>{if(no[k]!==v)L.push({k,l,v,s,q})};
-  if(F.amt&&!num(D.amount))add('amt','계약금',F.amt,won(F.amt)+'원',F.amtS);
-  if(F.paid&&!D.paid&&(!num(D.amount)||num(D.amount)===F.amt))add('paid','입금 확인',F.paid,md(F.paid),F.paidS);
-  if(F.acct&&!D.acct)add('acct','받은 계좌',F.acct,F.acct,F.acctS);
-  if(F.cn&&!c.contactName)add('cn','폰 저장 이름',F.cn,F.cn);return L}
-/* 화면에는 한 줄로 알리고, 내용은 팝업에서 보고 저장한다 */
-function smsDepBox(c){if(!c||RO())return'';const P=smsPro(c);return P.length?`<div class="item" style="margin-top:0"><b>문자에서 찾은 내용이 있어요</b><p class="note" style="margin:2px 0 0">${P.map(p=>p.l).join(', ')}</p><div class="acts"><button class="btn acc" data-act="smstalk" data-id="${esc(c.id)}">확인하고 저장</button></div></div>`:''}
-/* 번호 옆 버튼 */
-const smsBtn=d=>!RO()&&digits(d).length>=9&&(smsDirOn()||Object.values(S.consults).some(c=>c.smsF||c.talk&&c.talk.length))?`<button class="btn acc sm" style="flex:none" data-act="smstalk" data-ph="${esc(digits(d))}">문자 내용 저장</button>`:'';
+/* 고객 문자 보기 버튼. 문자는 저장하지 않고 볼 때마다 폰 폴더에서 읽는다 */
+const smsBtn=(d,w)=>!RO()&&digits(d).length>=9?`<button class="btn ${w?'ink wide0':'ghost sm'}" style="flex:none${w?';margin-bottom:14px':''}" data-act="smstalk" data-ph="${esc(digits(d))}">고객 문자 보기</button>`:'';
 /* 상담 없이 만든 현장이면 고객 기록을 만들어 잇는다 */
 function smsWho(b){if(b.dataset.id)return S.consults[b.dataset.id];const d=b.dataset.ph;if(view==='site'&&cur){let c=consultOf(cur)||S.consults[d];if(!c){c=normC({id:d,phone:d,addr:cur.info.address||'',name:cur.info.customer||'',status:2,siteId:cur.id,entries:[]});S.consults[d]=c;save('consults',c)}if(!cur.consultId){cur.consultId=c.id;if(!c.siteId)c.siteId=cur.id;save('sites',cur)}return c}return S.consults[d]}
 const smsTopic=[['일정',/\d{1,2}\s*월\s*\d{1,2}\s*일|\d{1,2}\/\d{1,2}|[월화수목금토일]요일|오전|오후|\d{1,2}\s*시(?!공)|입주|이사|도배/],['금액·결제',/\d\s*만\s*원?|\d,\d{3}|\d원|계약금|예약금|잔금|견적|입금|계좌|할인/],['공사 내용',/조명|우물|간접|다운라이트|T5|실링팬|콘센트|스위치|센서|커튼|온도조절|몰딩|거실|안방|주방|화장실|현관|인치|철거|타공/i]];
 const smsBub=x=>`<div style="display:flex;justify-content:${x.o?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:82%;padding:9px 12px;border-radius:14px;background:${x.o?'#ffe9a8':'#efece4'};color:#1d1c1a;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text">${esc(x.t.slice(0,1500))}<div class="note" style="text-align:right">${smsDay(x.d).t}</div></div></div>`;
 const smsBubs=R=>R.map((x,i)=>{const g=smsDay(x.d).d;return(i&&smsDay(R[i-1].d).d===g?'':`<p class="note" style="text-align:center;margin:14px 0 6px">${esc(dt(g))}</p>`)+smsBub(x)}).join('');
-/* 고객 기록에 남기는 대화: 최근 200통, 합쳐서 6만 자까지 */
-function smsTrim(L){const R=[];let n=0;for(const x of L.slice(-200).reverse()){const t=x.t.slice(0,600);if((n+=t.length)>6e4)break;R.unshift({d:x.d,t,o:x.o?1:0})}return R}
 const smsFold=(title,sub,h)=>`<details class="fd"><summary><b>${title}</b><span>${sub}</span></summary><div class="fdb">${h}</div></details>`;
-let smsTk=null;
+/* 예약금 이야기가 있는 문자인지. {amt 금액, ac 받은 계좌} */
+function smsDepX(x){const t=x.t.normalize('NFC'),ac=x.o?smsAcct(t):'';let amt=smsAmt(t);if(!amt&&!REST.test(t)&&(ac||smsPaid({t,o:x.o}))){const L=smsWons(t);if(L.length===1)amt=L[0].v}
+  return amt||ac||new RegExp(DEPW).test(t)?{amt,ac}:null}
+/* 지금 적힌 값과 같으면 '들어감', 다르면 무엇에서 바뀌는지 함께 보인다 */
+function smsDepBtn(c,k,v){const s=c.siteId&&S.sites[c.siteId],D=smsDepOf(c),now=k==='amt'?num(D.amount)||'':k==='acct'?D.acct||'':(s?s.info.address:c.addr)||'',f=x=>k==='amt'?won(x)+'원':x,same=String(now)===String(v),l={amt:'예약금',acct:'받은 계좌',addr:'주소'}[k];
+  return`<button class="btn sm smd${same?'':' acc'}" data-act="smsdep" data-id="${esc(c.id)}" data-k="${k}" data-v="${esc(v)}"${same?' disabled':''}>${same?'✓ ':''}${l} ${esc(f(v))} · ${same?'들어감':now?'바꾸기':'넣기'}${!same&&now?`<small>지금 ${esc(f(now))}</small>`:''}</button>`}
+function smsDepPut(b){const {id,k,v}=b.dataset,c=S.consults[id];if(!c)return;const s=c.siteId&&S.sites[c.siteId],D=smsDepOf(c);
+  if(k==='amt')D.amount=String(v);else if(k==='acct')D.acct=v;else{if(s){if(!s.name||s.name===fmtPh(s.info.phone)||s.name===s.info.address)s.name=v;s.info.address=v}c.addr=v}
+  if(s)save('sites',s);if(!s||k==='addr')save('consults',c);
+  document.querySelectorAll('.sheet [data-act=smsdep]').forEach(x=>x.outerHTML=smsDepBtn(c,x.dataset.k,x.dataset.v));
+  if(view==='site'){const y=window.scrollY;rSite();window.scrollTo(0,y)}else rePanel();
+  toast(k==='addr'?'주소를 넣었어요':s?'현장정보 › 견적의 예약금 칸에 넣었어요':'계약금 칸에 넣었어요')}
 async function smsTalkSheet(c){if(!c)return;let L=[],e='';await smsDirLoad();if(smsDir){if(!await smsAsk()){toast('허용을 눌러야 문자를 볼 수 있어요',4000);return}toast('문자를 찾는 중…',20000);try{L=await smsScan(c)}catch(x){e=String(x.message||x).slice(0,80)}}
-  c=S.consults[c.id];if(!c)return;const old=c.talk||[];if(!L.length)L=old.map(x=>({...x}));const P=smsPro(c),s=c.siteId&&S.sites[c.siteId],now=(s?s.info.address:c.addr)||'',ad=smsAdrOf(c);smsTk={id:c.id,L,ad:ad&&ad.a};
-  if(!L.length&&!P.length){toast(e?'문자를 읽지 못했어요. '+e:smsDir?'이 번호와 나눈 문자가 백업에 없어요. 백업 앱에서 [지금 백업]을 누른 뒤 다시 해 주세요':'문자는 폰의 업무 앱에서 볼 수 있어요',6000);return}
-  toast(L.length?`문자 ${L.length}통을 정리했어요`:'문자에서 찾은 내용이에요',2000);
-  const row=(k,l,v,on,q,sub)=>`<div class="item" style="margin:0 0 6px;padding:4px 12px 8px"><label class="sw"><input type="checkbox" data-smsp="${k}"${on?' checked':''}> <span>${l} <b>${esc(v)}</b></span></label>${sub?`<p class="note" style="margin:0">${sub}</p>`:''}${q?`<details class="note"><summary>${esc(md(smsDay(q.d).d))} ${q.b?'은행 알림':q.o?'보낸 문자':'받은 문자'} 보기</summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(q.t)}</p></details>`:''}</div>`;
-  const nw=smsTrim(L),fresh=nw.length&&JSON.stringify(nw)!==JSON.stringify(old),D=smsDepOf(c),have=[num(D.amount)?`계약금 ${won(num(D.amount))}원${D.paid?' 입금 완료':''}`:'',D.acct||'',now&&(!ad||ad.a===now)?now:''].filter(Boolean);
+  c=S.consults[c.id];if(!c)return;const F=c.smsF||{},old=!L.length&&!!(c.talk||[]).length;
+  /* 폰이 아니면 예전에 저장해 둔 대화나, 찾아 둔 예약금 문자만 보인다 */
+  if(!L.length)L=(c.talk||[]).map(x=>({...x}));
+  if(!L.length)L=[F.amtS,F.acctS,F.paidS].filter(x=>x&&!x.b).filter((x,i,A)=>A.findIndex(y=>y.d===x.d&&y.t===x.t)===i).sort((a,b)=>a.d-b.d);
+  if(!L.length){toast(e?'문자를 읽지 못했어요. '+e:smsDir?'이 번호와 나눈 문자가 백업에 없어요. 백업 앱에서 [지금 백업]을 누른 뒤 다시 해 주세요':'문자는 폰의 업무 앱에서 볼 수 있어요',6000);return}
+  toast(`문자 ${L.length}통이에요`,1500);
+  const s=c.siteId&&S.sites[c.siteId],now=(s?s.info.address:c.addr)||'',ad=smsAdrOf(c),dep=L.map(x=>({x,r:smsDepX(x)})).filter(o=>o.r).slice(-10);
   const T=smsTopic.map(([n,r])=>[n,L.filter(x=>r.test(x.t)&&!/https?:\/\//.test(x.t)).slice(-12)]).filter(x=>x[1].length);
-  sheet(`<h2>고객 문자 정리</h2><p class="note">${esc(fmtPh(c.phone))} · 맞는 것만 체크하고 저장을 누르세요.</p>${ad&&ad.a!==now?row('addr','주소',ad.a,!now,ad,now?'지금 적힌 주소: '+esc(now)+'<br>체크하면 이 주소로 바뀌어요.':''):''}${P.map(p=>row(p.k,p.l,p.s,true,p.q)).join('')}${fresh?row('talk','문자 대화',(old.length?'새로 온 것까지 ':'')+nw.length+'통',true,null,'고객 기록에 남겨서 PC에서도 볼 수 있어요.'):''}${have.length?`<p class="note">이미 저장된 내용: ${have.map(esc).join(' · ')}</p>`:''}${T.map(([n,R])=>smsFold(n+' 이야기',R.length+'통',smsBubs(R))).join('')}${L.length?smsFold('전체 대화',(L.length>200?'최근 200통':L.length+'통'),smsBubs(L.slice(-200))):''}<div class="acts full"><button class="btn acc" data-savebtn data-act="smsput" data-id="${esc(c.id)}">저장</button><button class="btn" data-act="close">닫기</button></div>${P.length?`<div class="acts full"><button class="btn" data-act="smsskip" data-id="${esc(c.id)}">찾은 내용 다시 안 보기</button></div>`:''}`)}
-function smsPick(id,yes,b){const c=S.consults[id];if(!c)return;const P=smsPro(c),D=smsDepOf(c),s=c.siteId&&S.sites[c.siteId],F=c.smsF||{},root=b.closest('.sheet'),on=k=>{const e=root.querySelector(`[data-smsp="${k}"]`);return yes&&e&&e.checked};let n=0;
-  P.forEach(p=>{if(!yes){F.no=F.no||{};F.no[p.k]=p.v;return}if(!on(p.k))return;n++;
-    if(p.k==='amt')D.amount=String(p.v);else if(p.k==='acct')D.acct=p.v;else if(p.k==='paid'){D.paid=true;D.date=p.v}else c.contactName=p.v});
-  if(smsTk&&smsTk.id===id){if(on('addr')&&smsTk.ad){const a=smsTk.ad;n++;if(s){if(!s.name||s.name===fmtPh(s.info.phone)||s.name===s.info.address)s.name=a;s.info.address=a}c.addr=a}if(on('talk')){n++;c.talk=smsTrim(smsTk.L)}}
-  if(yes&&!n){toast('체크한 내용이 없어요');return}save('consults',c);if(s)save('sites',s);smsTk=null;smsReHold();closeSheet();toast(yes?'문자 내용을 저장했어요':'다시 보여 드리지 않을게요');route(false)}
-const smsTalkBox=c=>c&&c.talk&&c.talk.length?`<section class="bx fdx">${fold('tk','고객 문자','저장한 '+c.talk.length+'통',smsBubs(c.talk))}</section>`:'';
+  sheet(`<h2>고객 문자</h2><p class="note">${esc(fmtPh(c.phone))} · ${old?'예전에 저장해 둔 문자예요. 새 문자는 폰에서 볼 수 있어요.':smsDir?'보기만 하고 저장하지 않아요.':'예약금 이야기가 있던 문자예요. 전체 대화는 폰에서 볼 수 있어요.'}</p>${ad&&ad.a!==now?`<div class="smb">${smsDepBtn(c,'addr',ad.a)}</div>`:''}
+<h3>예약금 문자</h3>${dep.map(({x,r})=>`<p class="note" style="text-align:center;margin:10px 0 0">${esc(dt(smsDay(x.d).d))}</p>${smsBub(x)}${r.amt||r.ac?`<div class="smb${x.o?' r':''}">${r.ac?smsDepBtn(c,'acct',r.ac):''}${r.amt?smsDepBtn(c,'amt',r.amt):''}</div>`:''}`).join('')||none('예약금 이야기가 있는 문자를 찾지 못했어요.')}
+${T.map(([n,R])=>smsFold(n+' 이야기',R.length+'통',smsBubs(R))).join('')}${smsFold('전체 대화',(L.length>200?'최근 200통':L.length+'통'),smsBubs(L.slice(-200)))}<div class="acts full"><button class="btn" data-act="close">닫기</button></div>`)}
 /* 상담에 적은 계약금을 새 현장으로 옮긴다 */
 function smsDepTo(c,s){const d=c&&c.dep;if(d&&(num(d.amount)||d.acct||d.paid)&&!num(s.pay.dep.amount))Object.assign(s.pay.dep,{amount:d.amount,date:d.date,paid:!!d.paid,acct:d.acct||''})}
 
@@ -2594,14 +2587,14 @@ setInterval(()=>{if(!document.hidden)smsSweep()},6e4);
 const smsInBtn=k=>{const o=k.sg&&smsOwed().find(o=>smsOKey(o)===k.sg&&!o.p.paid);return`${o?`<button class="btn sm acc" data-act="smspay" data-id="${esc(k.id)}" data-to="${esc(k.sg)}">${esc(o.t)} ${o.l}으로 넣기</button>`:''}<button class="btn sm${o?'':' acc'}" data-act="smswho" data-id="${esc(k.id)}">고객 고르기</button><button class="btn sm" data-act="smsok" data-id="${esc(k.id)}">기타 수입으로</button>`};
 function smsHoldBox(){const L=Object.values(smsC().hold).sort((a,b)=>b.at-a.at);if(!L.length||RO())return'';return`<section class="bx"><div class="bh"><h2>확인할 입출금 문자 ${L.length}건</h2></div>${L.map(k=>`<div class="item"><div class="hd"><b>${k.io?(k.io>0?'입금 · ':'출금 · '):''}${esc(k.shop||k.card)} ${k.amt?won(num(k.amt))+'원':esc(k.fx)}${k.no?' 취소':''}</b><span class="note">${esc(md(k.d))} · ${esc(k.card)}</span></div><p class="note">${esc(k.why)}</p><div class="acts" style="margin-top:0">${k.no?'':k.io>0?smsInBtn(k):`<button class="btn sm acc" data-act="smsok" data-id="${esc(k.id)}">지출로 넣기</button>`}<button class="btn sm" data-act="smsno" data-id="${esc(k.id)}">${k.no?'확인':'빼기'}</button></div></div>`).join('')}</section>`}
 function smsBox(){if(RO())return'';const C=smsC(),by={};smsAll().forEach(x=>by[x.card]=(by[x.card]||0)+1);[...Object.keys(C.off),...Object.values(C.hold).map(x=>x.card)].forEach(k=>by[k]=by[k]||0);const L=Object.keys(by).sort(),l=smsL.last&&smsDay(smsL.last);
-  return`<h2 style="margin-top:22px" id="smsset">문자 자동 등록</h2>${l?`<p class="note">폰 문자가 연결됐어요. 마지막으로 넘어온 때는 ${esc(md(l.d))} ${l.t}예요. 카드·출금 문자는 운영관리 지출로, 고객 입금은 그 현장의 결제 칸으로, 고객이 문자로 보낸 주소는 빈 주소 칸에 들어가요.</p>`:`<p class="note">${smsAble()?'SMS Backup &amp; Restore 앱이 문자를 저장한 폰 폴더를 한 번만 골라 주세요. 드라이브는 쓰지 않아요.':'폰에 설치한 업무 앱에서 문자 폴더를 고르면 시작돼요. 들어온 내역은 여기서도 보여요.'}</p>`}${smsDir?`<p class="note">폰의 '${esc(smsDir.name)}' 폴더에서 바로 읽고 있어요.</p>`:''}${smsErr?`<p class="note" style="color:var(--red)">${esc(smsErr)}</p>`:''}${smsL.heavy?'<p class="note" style="color:var(--red)">큰 백업 파일이 자주 쌓여 드라이브가 금방 찰 수 있어요. 백업 앱의 백업 유형을 증분 백업으로 바꿔 주세요.</p>':''}
+  return`<h2 style="margin-top:22px" id="smsset">문자 자동 등록</h2>${l?`<p class="note">폰 문자가 연결됐어요. 마지막으로 넘어온 때는 ${esc(md(l.d))} ${l.t}예요. 카드·출금 문자는 운영관리 지출로, 고객 입금은 운영관리의 '확인할 입출금 문자'로, 고객이 문자로 보낸 주소는 빈 주소 칸에 들어가요.</p>`:`<p class="note">${smsAble()?'SMS Backup &amp; Restore 앱이 문자를 저장한 폰 폴더를 한 번만 골라 주세요. 드라이브는 쓰지 않아요.':'폰에 설치한 업무 앱에서 문자 폴더를 고르면 시작돼요. 들어온 내역은 여기서도 보여요.'}</p>`}${smsDir?`<p class="note">폰의 '${esc(smsDir.name)}' 폴더에서 바로 읽고 있어요.</p>`:''}${smsErr?`<p class="note" style="color:var(--red)">${esc(smsErr)}</p>`:''}${smsL.heavy?'<p class="note" style="color:var(--red)">큰 백업 파일이 자주 쌓여 드라이브가 금방 찰 수 있어요. 백업 앱의 백업 유형을 증분 백업으로 바꿔 주세요.</p>':''}
 ${C.from?`<label class="f"><span>이 날짜부터 온 카드·입출금 문자를 넣기</span><input type="date" id="smsfrom" value="${esc(C.from)}"></label>`:''}${L.map(k=>`<label class="sw"><input type="checkbox" data-smscard="${esc(k)}"${C.off[k]?'':' checked'}> ${esc(k)} <span class="note">${by[k]}건</span></label>${C.off[k]&&by[k]?`<button class="btn sm" data-act="smsoff" data-card="${esc(k)}">이미 들어온 ${by[k]}건도 휴지통으로</button>`:''}`).join('')}${L.length?'<p class="note">개인 카드나 개인 통장은 체크를 풀면 앞으로 안 들어가요.</p>':''}<div class="acts">${smsAble()?`<button class="btn${smsDir?'':' acc'}" data-act="smsdir">${smsDir?'폴더 다시 고르기':'문자 폴더 고르기'}</button>`:''}<button class="btn" data-act="smsgo">문자 지금 확인</button></div>`}
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.smscard!=null){const C=smsC(),k=el.dataset.smscard;if(el.checked)delete C.off[k];else C.off[k]=1;saveCosts();rSettings()}else if(el.id==='smsfrom'&&el.value){smsC().from=el.value;saveCosts();smsL.seen={};smsKeep();toast('그 날짜부터 다시 확인할게요');smsSweep(true).then(soft)}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act^="sms"]');if(!b)return;const a=b.dataset.act,k=b.dataset.id&&smsC().hold[b.dataset.id];
   /* 고르는 화면이 떠 있는 동안 폰이 크롬을 끄지 않게, 무거운 앱 화면을 닫고 가벼운 화면에서 고른다 */
   if(a==='smsdir'){location.replace('folder.html');return}
   if(a==='smsgo'){if(smsDir&&!await smsAsk()){toast('허용을 눌러야 문자를 가져올 수 있어요',4000);return}b.disabled=true;toast('문자를 확인하는 중…',30000);const was=smsL.last;await smsSweep(true);if(view==='settings')rSettings();else if(view==='home')route(false);if(smsErr)toast('문자를 읽지 못했어요. '+smsErr,5000);else if(!smsL.last)toast(smsDir?'이 폴더에 문자 백업 파일이 없어요. 백업 앱에서 [지금 백업]을 누르거나 폴더를 다시 골라 주세요':'문자 백업을 아직 못 찾았어요. 폰에서 문자 폴더를 골라 주세요',6000);else if(was===smsL.last)toast('새로 넘어온 문자가 없어요',3000);else toast('문자를 확인했어요',2500)}
-  else if(a==='smsput'||a==='smsskip')smsPick(b.dataset.id,a==='smsput',b);
+  else if(a==='smsdep')smsDepPut(b);
   else if(a==='smstalk')smsTalkSheet(smsWho(b));
   else if(a==='smswho'&&k)smsPaySheet(k);
   else if(a==='smspay'&&k){const o=smsOwed().find(o=>smsOKey(o)===b.dataset.to);if(!o)return;smsPaidTo(o,k);closeSheet();toast(`${o.t} ${o.l} 입금 완료로 적었어요`,3500);route(false)}
@@ -2665,7 +2658,6 @@ else if(a==='ssend'){sendTo=tgt(cur);openSend(b.dataset.ch,b.dataset.cat)}
 else if(a==='scat'){openSend(sendCh,b.dataset.k2)}
 else if(a==='copy'){if(await copyMsg()){sendTo&&logSend();toast('복사했어요. 대화창에 붙여넣으세요')}}
 else if(a==='sent'){sendTo&&logSend()}
-else if(a==='kself'){shareText(matText(cur))}
 else if(a==='cdelask'){sheet(`<p><b>${esc(fmtPh(curC.phone))}</b> 상담을 삭제할까요? 기록이 지워지고 되돌릴 수 없어요.${curC.siteId?' 만들어진 현장은 남아요.':''}</p><div class="acts full"><button class="btn del" data-act="cdelyes">삭제</button><button class="btn" data-act="close">취소</button></div>`)}
 else if(a==='cdelyes'){closeSheet();if(mcp)Object.values(curC.gcal||{}).forEach(g=>g&&g.id&&mcp.callTool('Google Calendar','delete_event',{eventId:g.id,cal:g.cal,notificationLevel:'NONE'}).catch(()=>{}));trashPut({type:'doc',kind:'consults',doc:clone(curC),label:'상담 '+fmtPh(curC.phone)+(curC.addr?' · '+curC.addr:'')});remove('consults',curC.id);location.hash='home';toast('삭제했어요')}
 else if(a==='mon'){calM+=i;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}rSched()}
@@ -2691,11 +2683,11 @@ else if(a==='sigreset'){const c=document.getElementById('sigc');c.getContext('2d
 else if(a==='sigsave'){const c=document.getElementById('sigc');if(!c.dataset.ink){toast('사인을 먼저 받아 주세요');return}if(!assets){toast('저장은 다음 단계(구글 연결) 뒤에 돼요');return}b.disabled=true;try{const bl=await new Promise(ok=>c.toBlob(ok,'image/png'));const r=await assets.upload(bl);cur.sign={id:r.id,date:today()};save('sites',cur);rePanel();toast('사인을 저장했어요')}catch(x){b.disabled=false;toast('사인 저장 실패')}}
 else if(a==='signclr'){const id=cur.sign&&cur.sign.id;cur.sign=null;save('sites',cur);rePanel();if(assets&&id)assets.delete(id).catch(()=>{})}
 else if(a==='sdone'){const c=document.getElementById('sigc');if(!cur.sign&&!b.dataset.sure){b.dataset.sure='1';b.textContent=c&&c.dataset.ink?'사인을 저장하지 않았어요. 한 번 더 누르면 완료':'고객 사인이 없어요. 한 번 더 누르면 완료';return}cur.done=true;cur.doneDate=today();if(!cur.care.asEnd){const x=new Date();x.setFullYear(x.getFullYear()+1);cur.care.asEnd=ymd(x)}save('sites',cur);rSite();doneSheet(cur)}
-else if(a==='stage'){cur.stage=i;save('sites',cur);document.querySelectorAll('.steps button').forEach((x,j)=>x.className=j<i?'past':j===i?'cur':'');toast(STAGES[i]+' 단계로 변경')}
+else if(a==='useadd'){cur.mat.etc.push({id:uid(),name:b.dataset.v,qty:'1',price:''});save('sites',cur);rePanel()}
 else if(a==='cpy'){try{await navigator.clipboard.writeText(b.dataset.v);toast('복사했어요: '+b.dataset.v)}catch(x){sheet(`<p>길게 눌러 복사하세요</p><input class="in" value="${esc(b.dataset.v)}" readonly><div class="acts full"><button class="btn" data-act="close">닫기</button></div>`)}}
 else if(a==='fsub'){fSub=b.dataset.k2;rePanel()}
 else if(a==='msub'){mSub=b.dataset.k2;rePanel()}
-else if(a==='tab'){let k2=b.dataset.k2;if(k2==='mat'||k2==='plan'){fSub=k2;k2='field'}if(k2==='care'){mSub='care';k2='manage'}if(k2==='money'){mSub='info';iSub='est';k2='manage'}if(k2==='pt'){xSub='pt';k2='partner'}b.dataset.k2=k2;tab=k2;try{localStorage.setItem('gnapp-tab2',tab)}catch(x){}document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.k2===tab));document.getElementById('panel').innerHTML=T[tab]();grow();document.getElementById('tabs').scrollIntoView({block:'start'})}
+else if(a==='tab'){let k2=b.dataset.k2;if(k2==='plan'){fSub=k2;k2='field'}if(k2==='mat'){pSub='pack';k2='prep'}if(k2==='care'){mSub='care';k2='manage'}if(k2==='money'){mSub='info';iSub='est';k2='manage'}if(k2==='pt'){xSub='pt';k2='partner'}b.dataset.k2=k2;tab=k2;try{localStorage.setItem('gnapp-tab2',tab)}catch(x){}document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.k2===tab));document.getElementById('panel').innerHTML=T[tab]();grow();document.getElementById('tabs').scrollIntoView({block:'start'})}
 else if(a==='add'){getP(O(),list).push(newFor(list));saveO();rePanel()}
 else if(a==='del'){const arr=getP(O(),list),it=arr[i];const k=kindOf();if(k==='sites'||k==='consults')trashItem(k,O(),list,it);arr.splice(i,1);saveO();rePanel();if(k==='sites'||k==='consults')toast('휴지통으로 옮겼어요 (관리자 › 휴지통)')}
 else if(a==='rmfile'){const f=getP(O(),list).splice(i,1)[0];saveO();rePanel();if(assets&&f&&f.id)[f.id,f.th].filter(Boolean).forEach(x=>assets.delete(x).catch(()=>{}))}
