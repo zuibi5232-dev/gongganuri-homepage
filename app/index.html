@@ -498,7 +498,7 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 <div class="wrap" id="app"><div class="top"><h1>공간누리 업무<small>불러오는 중</small></h1></div></div>
 <nav class="bn" id="bn"></nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="cloud.js?v=10f1c8bf"></script>
+<script src="cloud.js?v=1da75266"></script>
 <script>
 {
 /* ---------- 기본 ---------- */
@@ -815,7 +815,7 @@ let calNames=null;
 function calBox(){
   if(!calNames&&mcp){calNames={...CALN};mcp.callTool('Google Calendar','list_calendars',{}).then(r=>{const L=r.payload&&r.payload.list;if(L&&L.length){calNames=Object.fromEntries(L.map(x=>[x.k,x.n]));if(view==='settings')rSettings()}}).catch(()=>{calNames=null})}
   const N=calNames||CALN;return`<section class="bx"><div class="bh"><h2>구글 캘린더 종류</h2></div><p class="note" style="margin-top:0">앱에서 저장한 일정이 종류에 맞는 캘린더로 자동으로 들어가요. 바꾸면 이미 올린 앞으로의 일정도 옮겨요.</p><div class="grid two2" style="margin-top:10px">${CKIND.map(([k,l])=>`<label class="f"><span>${l}</span><select data-k="cals.${k}">${Object.entries(N).map(([v,n])=>`<option value="${v}"${v===calFor(k)?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}</div></section>`}
-function rSettings(){$app.innerHTML=`<div class="top"><a class="btn ghost sm bk" href="#admin">← 관리자</a>${topRow('설정','알림, AI, 녹음, 백업')}</div><div class="sec"><div class="grid">${fld('알림 받을 이메일','email',costs.email,{t:'email',w:1,ph:'비우면 로그인한 지메일로 보내요'})}</div><h2 style="margin-top:22px">시공 전날 아침 이메일</h2><p class="note">전날 아침 7~8시에 시공 일정·주소와 아래에서 고른 내용이 와요. 그날 낮에 잡은 일정은 저녁 6~7시에 와요.</p>${MPART.map(([k,n])=>`<label class="sw"><input type="checkbox" data-k="eve.${k}"${(costs.eve||{})[k]!==false?' checked':''}> ${n}</label>`).join('')}<p class="note">일정이 바뀌면 확인 메일도 와요.</p>${smsBox()}${calBox()}${window.aiSet?window.aiSet():''}<label class="sw"><input type="checkbox" data-k="aiAuto"${costs.aiAuto!==false?' checked':''}> 새 통화 녹음을 자동으로 텍스트·요약하기</label><label class="sw"><input type="checkbox" data-k="mailAuto"${costs.mailAuto!==false?' checked':''}> AI 요약 때 중요한 통화면 자동으로 이메일 보내기</label><p class="note">일정 변경·일정 확정·준비 요청·중요한 문구가 있는 통화를 AI가 골라 내 Gmail로 보내요. AI 요약을 연결한 뒤부터 보내요.</p><h2 style="margin-top:22px">통화 녹음 자동 받기</h2>${window.phoneRec?phoneRec.setting():''}<div class="acts"><button class="btn" data-act="dsweep">드라이브에서 찾기</button></div><h2 style="margin-top:22px">로그인·백업</h2><p class="note">${esc(window.cloudEmail())} 계정으로 로그인했어요. 백업 파일은 가끔 저장해 두세요.</p><div class="acts"><button class="btn" data-cloud="save">백업 파일 저장</button><label class="btn">백업 파일 불러오기<input type="file" id="cfile" accept=".json,application/json" hidden></label><button class="btn" data-cloud="paste">복사한 자료 붙여넣기</button><button class="btn acc" id="cload" data-cloud="load" hidden>이 자료 넣기</button></div><p class="note" id="cmsg" role="status"></p><div class="acts"><button class="btn del" data-cloud="out">로그아웃</button></div></div>`}
+function rSettings(){$app.innerHTML=`<div class="top"><a class="btn ghost sm bk" href="#admin">← 관리자</a>${topRow('설정','알림, AI, 녹음, 백업')}</div><div class="sec"><div class="grid">${fld('알림 받을 이메일','email',costs.email,{t:'email',w:1,ph:'비우면 로그인한 지메일로 보내요'})}</div><h2 style="margin-top:22px">시공 전날 아침 이메일</h2><p class="note">전날 아침 7~8시에 시공 일정·주소와 아래에서 고른 내용이 와요. 그날 낮에 잡은 일정은 저녁 6~7시에 와요.</p>${MPART.map(([k,n])=>`<label class="sw"><input type="checkbox" data-k="eve.${k}"${(costs.eve||{})[k]!==false?' checked':''}> ${n}</label>`).join('')}<p class="note">일정이 바뀌면 확인 메일도 와요.</p>${smsBox()}${calBox()}${window.aiSet?window.aiSet():''}<label class="sw"><input type="checkbox" data-k="aiAuto"${costs.aiAuto!==false?' checked':''}> 새 통화 녹음을 자동으로 텍스트·요약하기</label><label class="sw"><input type="checkbox" data-k="mailAuto"${costs.mailAuto!==false?' checked':''}> AI 요약 때 중요한 통화면 자동으로 이메일 보내기</label><p class="note">일정 변경·일정 확정·준비 요청·중요한 문구가 있는 통화를 AI가 골라 내 Gmail로 보내요. AI 요약을 연결한 뒤부터 보내요.</p><h2 style="margin-top:22px">통화 녹음 자동 받기</h2>${window.phoneRec?phoneRec.setting():''}<div class="acts">${mcp&&!RO()?'<button class="btn" data-act="recclean">안 쓰는 녹음 지우기</button>':''}<button class="btn" data-act="dsweep">드라이브에서 찾기</button></div><h2 style="margin-top:22px">로그인·백업</h2><p class="note">${esc(window.cloudEmail())} 계정으로 로그인했어요. 백업 파일은 가끔 저장해 두세요.</p><div class="acts"><button class="btn" data-cloud="save">백업 파일 저장</button><label class="btn">백업 파일 불러오기<input type="file" id="cfile" accept=".json,application/json" hidden></label><button class="btn" data-cloud="paste">복사한 자료 붙여넣기</button><button class="btn acc" id="cload" data-cloud="load" hidden>이 자료 넣기</button></div><p class="note" id="cmsg" role="status"></p><div class="acts"><button class="btn del" data-cloud="out">로그아웃</button></div></div>`}
 /* ---------- 견적서 ---------- */
 function moneyHTML(x,label='합계'){return`<span>공급가</span><b>${won(x.sup)}원</b><span>부가세</span><b>${won(x.vat)}원</b><span class="t">${label}</span><b class="t">${won(x.tot)}원</b>`}
 function estBlock(p,o={}){const e=getP(O(),p);const img=(e.pages||[]).length;return`<div class="${o.title?'bx':''} estb"><div class="hd bh"><h2>${o.title||'견적서'}</h2>${e.items.length?`<span class="note">${e.items.length}품목</span>`:''}</div>${upBtn(p+'.files','견적서 PDF·사진 올리기','application/pdf,image/*','est')}${img?`<p class="note" style="margin:8px 0 6px">견적서 원본 ${img}쪽 · 누르면 크게 보여요</p><div class="pages">${e.pages.map((g,i)=>`<a class="th" href="_blob/${encodeURIComponent(g.id)}" target="_blank" rel="noopener"><img src="_blob/${encodeURIComponent(g.id)}" alt="견적서 ${i+1}쪽" loading="lazy"></a>`).join('')}</div><div class="acts"><button class="btn sm" data-act="estclr" data-p="${p}">원본 지우기</button></div>`:''}${sample&&imgOK&&img?`<div class="acts" style="margin-bottom:8px"><button class="btn ink" data-act="aiest" data-p="${p}">AI로 견적 품목 정리</button></div>`:''}
@@ -1967,6 +1967,64 @@ const rec=byOld(files.filter(x=>isAud(x)||isTxt(x)));let n=0,who=0;for(const cid
 if(n||manual)soft();if(n)toast(`새 통화 녹음 ${n}개를 고객 ${who}명에게 넣었어요`,4000);else if(manual)drvReport(rec.filter(isAud),Object.values(S.consults))}catch(e){if(manual)drvErr(e)}drvBusy=false}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)driveSweep(false)});
 setInterval(()=>{if(!document.hidden)driveSweep(false)},6e4);
+/* ---------- 드라이브 통화 녹음 정리: 앱에 없는 번호의 녹음만 골라 지운다 ---------- */
+const REC_F=/^통화[ _].+_\d{6}_\d{6}.*\.(m4a|mp3|amr|3gp|3ga|aac|wav|ogg)$/i;
+let RC=null;
+const gb=n=>n>=1073741824?(n/1073741824).toFixed(1)+'GB':n>=1048576?Math.round(n/1048576)+'MB':Math.max(n?1:0,Math.round(n/1024))+'KB';
+const recWho=t=>t.normalize('NFC').replace(/^통화[ _]+/,'').replace(/_\d{6}_\d{6}.*$/,'').trim();
+const recNum=w=>{const d=digits(w);return d.length>=8&&!/[가-힣a-z]/i.test(w)?(/^82/.test(d)?'0'+d.slice(2):d):''};
+/* 남길 것: 자료 어디든 적힌 번호(고객·업체·휴지통·설정의 사람), 폰 저장 이름, 이미 기록에 붙은 파일 */
+function recKeep(){
+  const all=JSON.stringify([S,costs]),nums=new Set((all.match(/(?:\+?82[- ]?|0)\d{1,2}[- .]?\d{3,4}[- .]?\d{4}/g)||[]).map(x=>{const d=digits(x);return/^82/.test(d)?'0'+digits(d.slice(2)).replace(/^0/,''):d})),ids=new Set(all.match(/[\w-]{25,}/g)||[]),cs=Object.values(S.consults).concat(Object.values(S.trash).filter(t=>t.kind==='consults'&&t.doc).map(t=>t.doc));
+  return x=>{const n=recNum(recWho(x.title));return n&&nums.has(n)||ids.has(x.id)||cs.some(c=>recHit(c,x))}}
+const recReady=()=>mode==='db'&&loaded.sites&&loaded.consults&&loaded.vendors&&loaded.trash&&navigator.onLine;
+async function recList(trashed,step){
+  const out=[];let token='';
+  for(let p=0;p<300;p++){const r=await mcp.callTool('Google Drive','search_files',{query:`name contains '통화' and (mimeType contains 'audio/' or mimeType contains 'video/') and trashed = ${trashed} and 'me' in owners`,pageSize:100,...(token?{pageToken:token}:{})}),v=r.payload||{};
+    out.push(...(v.files||[]));step&&step(out.length);token=v.nextPageToken||'';if(!token)break}
+  return out.filter(x=>REC_F.test(x.title.normalize('NFC')))}
+const recCall=(tool,a)=>mcp.callTool('Drive',tool,a).then(r=>r.payload);
+const recBody=h=>{const e=document.getElementById('rcb');if(e)e.innerHTML=h;return e};
+async function recClean(){
+  if(!mcp||RO())return;if(!recReady()){toast('자료를 다 불러온 뒤에 다시 눌러 주세요. 인터넷 연결도 확인해 주세요',4000);return}
+  RC=null;sheet('<h2>통화 녹음 정리</h2><div id="rcb"><p id="rcs">드라이브의 녹음을 찾는 중이에요.</p></div><div class="acts full"><button class="btn" data-act="close">닫기</button></div>');
+  try{
+    const step=n=>{const e=document.getElementById('rcs');if(e)e.textContent=`드라이브의 녹음을 찾는 중이에요. ${n}개`};
+    const live=await recList(false,step),bin=await recList(true),q=await recCall('quota',{}).catch(e=>/unknown/.test(e.message)?null:Promise.reject(e));
+    RC={live,bin,q,old:q===null};recPaint()
+  }catch(e){recBody('<p>녹음을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.</p>')}}
+function recPaint(){
+  if(!RC||!document.getElementById('rcb'))return;
+  const keep=recKeep(),month=today(-30),G={},sum=L=>L.reduce((a,x)=>a+(x.size||0),0),stay=[],recent=[];
+  RC.live.forEach(x=>{if(keep(x)){stay.push(x);return}const w=recWho(x.title),n=recNum(w);(G[n||w]=G[n||w]||{n,w,L:[]}).L.push(x)});
+  RC.G=Object.values(G).map(g=>({...g,sz:sum(g.L)})).sort((a,b)=>b.sz-a.sz);
+  RC.G.forEach(g=>g.L.forEach(x=>recDate(x).d>=month&&recent.push(x)));
+  const nums=RC.G.filter(g=>g.n),nms=RC.G.filter(g=>!g.n),bin=RC.bin.filter(x=>!keep(x));
+  const rows=(L,on)=>L.map(g=>`<label class="sw"><input type="checkbox" data-rcg="${RC.G.indexOf(g)}"${on?' checked':''}> <span>${esc(g.n?fmtPh(g.n):g.w)} <span class="note">${g.L.length}개 · ${gb(g.sz)}</span></span></label>`).join('');
+  const all=L=>L.flatMap(g=>g.L);
+  recBody(`${RC.q&&RC.q.limit?`<p>드라이브 <b>${gb(RC.q.limit)}</b> 중 <b>${gb(RC.q.used)}</b>를 쓰고 있어요.</p>`:''}
+<p class="note">등록 고객과 앱에 번호가 있는 사람의 녹음 ${stay.length}개(${gb(sum(stay))})는 남겨요.</p>
+${bin.length?`<div class="item"><b>휴지통에 녹음 ${bin.length}개(${gb(sum(bin))})가 있어요</b><p class="note">휴지통에 있는 동안은 자리가 안 나요.</p><div class="acts full"><button class="btn del" data-act="rcgone"${RC.old?' disabled':''}>완전히 지우고 자리 만들기</button></div></div>`:''}
+${RC.G.length?`<details open><summary><b>등록 안 된 번호</b> ${all(nums).length}개 · ${gb(sum(all(nums)))}</summary>${rows(nums,1)||'<p class="note">없어요.</p>'}</details>
+<details><summary><b>이름으로 저장된 사람</b> ${all(nms).length}개 · ${gb(sum(all(nms)))}</summary><p class="note">앱에 이름이 없는 사람이에요. 지울 사람만 골라 주세요.</p>${rows(nms,0)||'<p class="note">없어요.</p>'}</details>
+<label class="sw"><input type="checkbox" id="rcm" checked> <span>최근 한 달 통화는 남기기 <span class="note">${recent.length}개</span></span></label>
+<p id="rct" aria-live="polite"></p><p class="note">폰에 Autosync가 켜져 있으면 먼저 꺼 주세요. 켜진 채로 지우면 폰의 녹음도 지워지거나 다시 올라올 수 있어요.</p>${RC.old?'<p class="snt bad">구글 연결 프로그램을 새 버전으로 바꿔야 지울 수 있어요.</p>':''}<div class="acts full"><button class="btn acc" data-act="rcdel">고른 녹음 휴지통으로</button></div>`:'<p>지울 녹음이 없어요.</p>'}`);
+  RC.keep=keep;RC.month=month;RC.trash=bin;recSum()}
+function recPick(){const m=document.getElementById('rcm').checked;return[...document.querySelectorAll('[data-rcg]:checked')].flatMap(e=>RC.G[+e.dataset.rcg].L).filter(x=>!m||recDate(x).d<RC.month)}
+function recSum(){const t=document.getElementById('rct');if(!t)return;const L=recPick();t.innerHTML=`지울 녹음 <b>${L.length}개 · ${gb(L.reduce((a,x)=>a+(x.size||0),0))}</b>`;document.querySelector('[data-act="rcdel"]').disabled=!L.length||RC.old}
+/* 버튼을 한 번 더 눌러야 시작한다. 지우기 직전에 남길 것을 다시 확인한다 */
+async function recGo(b,L,forever){
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent=forever?`${L.length}개를 되돌릴 수 없게 지워요. 한 번 더 누르세요`:`${L.length}개를 옮겨요. 한 번 더 누르세요`;return}
+  if(!recReady()){toast('인터넷 연결을 확인하고 다시 눌러 주세요');return}
+  const keep=recKeep();L=L.filter(x=>!keep(x));const gone=new Set();let bad=0;
+  recBody('<p id="rcs"></p><p class="note">앱을 켜 둔 채로 기다려 주세요. 중간에 닫아도 남은 것은 다시 눌러 이어서 지울 수 있어요.</p>');
+  for(let i=0;i<L.length;i+=25){const e=document.getElementById('rcs');if(e)e.textContent=`${forever?'지우는':'옮기는'} 중이에요. ${i}/${L.length}`;
+    try{const r=await recCall('recDel',{ids:L.slice(i,i+25).map(x=>x.id),forever:!!forever});r.done.forEach(x=>gone.add(x));bad+=r.bad}catch(x){bad+=Math.min(25,L.length-i);if(bad>=50&&!gone.size)break}}
+  if(forever)RC.bin=RC.bin.filter(x=>!gone.has(x.id));else{RC.bin=RC.bin.concat(RC.live.filter(x=>gone.has(x.id)));RC.live=RC.live.filter(x=>!gone.has(x.id))}
+  RC.q=await recCall('quota',{}).catch(()=>RC.q);recPaint();
+  toast(bad?`${gone.size}개를 ${forever?'지웠고':'옮겼고'} ${bad}개는 못 했어요. 다시 눌러 주세요`:forever?`${gone.size}개를 완전히 지웠어요`:`${gone.size}개를 휴지통으로 옮겼어요`,5000)}
+document.addEventListener('change',e=>{if(e.target.dataset.rcg||e.target.id==='rcm'){const b=document.querySelector('[data-act="rcdel"]');if(b){delete b.dataset.sure;b.textContent='고른 녹음 휴지통으로'}recSum()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='recclean')recClean();else if(a==='rcdel')recGo(b,recPick());else if(a==='rcgone')recGo(b,RC.trash,1)});
 /* ---------- 문자 자동 등록: 폰의 SMS Backup & Restore가 내 드라이브에 올린 문자를 읽는다 ----------
    카드 승인 문자 → 운영관리 지출, 고객이 보낸 주소 → 상담·현장 주소.
    그 밖의 문자는 읽고 바로 버린다. 주소로 보이는 문자만 이 기기에 180일 동안 둔다(나중에 번호를 등록할 때 찾으려고) */
