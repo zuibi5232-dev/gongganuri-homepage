@@ -513,6 +513,7 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 .rgg .s b,.rgg .e b,.rgg .s small,.rgg .e small{color:#0c3318;opacity:1;font-weight:700}.rgg .s i,.rgg .e i{display:none}.rgg .mid b{opacity:1}
 .rgs{margin:8px 2px;font-size:16px}.rgf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rgl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-right:auto}
 .ec.hp{white-space:normal}.ec .pn{display:inline-block;white-space:nowrap}.ec .pn i{font-style:normal}@media(max-width:520px){.ec.hp .tm{white-space:nowrap}.ec .pn{display:block}.ec .pn i{display:none}}
+.pkl:empty{display:none}.pg.one{display:block}.pg label small{display:block;font-size:14px;font-weight:500;color:var(--mut)}
 [hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:#1d1c1a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate h1{font-size:26px;margin:14px 0 6px}#gate p{color:#cfcabf;margin:0 0 20px}#gate .btn{min-width:240px;min-height:52px;font-size:17px}@media(max-width:480px){.top h1{font-size:22px;white-space:nowrap}}
 </style>
 </head>
@@ -588,10 +589,13 @@ function toV2(s){
   if(s.care.memo&&!s.care.memos.length)s.care.memos.push({id:'m0',d:s.created||today(),t:s.care.memo});
   if(s.sched.memo&&!s.talkNote)s.talkNote=s.sched.memo;
   s.v2=1}
-const MSG0={crew:'[공간누리] {이름}님, 공간누리 시공에 참여해 주세요.\n\n현장: {주소}\n날짜: {시공일}\n시간: {시간}\n\n참여 가능하신지 답장 부탁드립니다.',crewChg:'[공간누리] {이름}님, 시공 일정이 바뀌었습니다.\n\n현장: {주소}\n바뀐 날짜: {시공일}\n시간: {시간}\n(이전 일정: {이전})\n\n확인하시면 답장 부탁드립니다.',pt:'[공간누리] {이름} 담당자님, 시공 부탁드립니다.\n\n현장: {주소}\n날짜: {시공일}\n시간: {시간}\n시공 범위: {범위}\n시공 품목: {품목}\n자재: {자재}\n\n확인하시면 답장 부탁드립니다.',ptChg:'[공간누리] {이름} 담당자님, 시공 일정이 바뀌었습니다.\n\n현장: {주소}\n바뀐 날짜: {시공일}\n시간: {시간}\n(이전 일정: {이전})\n\n확인하시면 답장 부탁드립니다.'};
+const MSG0={crew:'[공간누리] {이름}님, 안녕하세요.\n함께하실 시공 일정을 안내드립니다.\n\n현장: {주소}\n날짜: {시공일}\n시간: {시간}\n\n현장을 함께 해주셔서 항상 감사합니다.',crewChg:'[공간누리] {이름}님, 시공 일정이 바뀌었습니다.\n\n현장: {주소}\n바뀐 날짜: {시공일}\n시간: {시간}\n(이전 일정: {이전})\n\n확인하시면 답장 부탁드립니다.',pt:'[공간누리] {이름} 담당자님, 시공 부탁드립니다.\n\n현장: {주소}\n날짜: {시공일}\n시간: {시간}\n시공 범위: {범위}\n시공 품목: {품목}\n자재: {자재}\n\n확인하시면 답장 부탁드립니다.',ptChg:'[공간누리] {이름} 담당자님, 시공 일정이 바뀌었습니다.\n\n현장: {주소}\n바뀐 날짜: {시공일}\n시간: {시간}\n(이전 일정: {이전})\n\n확인하시면 답장 부탁드립니다.'};
 /* 앱 일정 종류 → 구글 캘린더. 관리자 › 설정에서 바꿀 수 있다 */
 const CKIND=[['build','시공','main'],['thermo','온도조절기','team'],['second','2차시공','second'],['wall','도배','wall'],['out','다른 협력업체','out'],['shop','쇼룸상담','office'],['visit','현장상담','meet'],['as','A/S','as'],['pay','입금 예정일','mine'],['me','개인 일정','mine']];
 const CALN={main:'ㄱ. 조명시공',second:'ㄱ. 2차 작업',wall:'ㄱ. 도배시공',out:'ㄱ. 외부작업',as:'AS',meet:'견적 미팅',office:'사무실상담',check:'사전점검',team:'온도조절기',mine:'민교 개인일정'};
+/* 저장돼 있던 예전 참여 요청 문구를 새 문구로 바꾼다. 직접 고친 문구는 답장 부탁 문장만 바꾼다(사용자 요청) */
+const MSG_OLD='[공간누리] {이름}님, 공간누리 시공에 참여해 주세요.\n\n현장: {주소}\n날짜: {시공일}\n시간: {시간}\n\n참여 가능하신지 답장 부탁드립니다.';
+const msgUp=c=>{const m=c.msg;if(m&&m.crew)m.crew=m.crew.trim()===MSG_OLD?MSG0.crew:m.crew.replace(/참여 가능하신지 답장 부탁드립니다\.?/,'현장을 함께 해주셔서 항상 감사합니다.');return c};
 const COST0={cals:Object.fromEntries(CKIND.map(([k,,d])=>[k,d])),email:'',eve:{work:true,pack:true,note:true,people:true,talk:false},mailAuto:true,aiAuto:true,people:[],msg:MSG0,t5:{'1200':'','900':'','600':'','400':''},dl:{},md:{'5구':'','10구':'','15구':''},sensor:{'노출':'','히든':''},smps:'',items:[]};
 DLT.forEach(t=>{COST0.dl[t]={};INCH.forEach(i=>COST0.dl[t][ik(i)]='')});
 
@@ -1036,7 +1040,7 @@ function matLines(s){
   return L}
 function packList(s){
   const p=s.prep;
-  return[...s.musts.map((x,i)=>({t:x.t,ok:x.done,k:`musts.${i}.done`,g:'꼭 준비'})).filter(x=>x.t),
+  return[...s.musts.map((x,i)=>({t:x.t,ok:x.done,k:`musts.${i}.done`,g:'필수 사항'})).filter(x=>x.t),
     ...p.work.map((w,i)=>({t:[w.k,w.qty?w.qty+(/^\d+$/.test(w.qty)?'개':''):'',w.t].filter(Boolean).join(' · '),ok:w.ok,on:w.on,k:`prep.work.${i}.ok`,g:'시공 준비'})).filter(x=>x.on),
     ...matLines(s).map(([k,t,at])=>({t,at,ok:p.matOk[k.replace(/\./g,'_')],k:'prep.matOk.'+k.replace(/\./g,'_'),g:'조명·센서'})),
     ...p.items.map((x,i)=>({t:[x.t,x.txt,x.qty].filter(Boolean).join(' · '),ok:x.ok,on:x.done&&x.t,k:`prep.items.${i}.ok`,g:x.cat})).filter(x=>x.on)]}
@@ -1141,11 +1145,11 @@ prep(){
   const s=cur,p=s.prep;
   const head=subSeg(pSub,[['pick','시공 전 준비'],['pack','현장 준비']],'psub'),m=s.mat;
   if(RO())return head+(pSub==='pack'?`<section class="bx">${packHTML(s)}</section>`:roPrep(s));
-  if(pSub==='pack')return prepTop(s)+itemList()+head+box('우물조명 T5',wellBox(m),'<span class="note">창가를 보고 좌·우·위·아래</span>')
+  if(pSub==='pack')return itemList()+head+`<section class="bx glb pkl" data-live="pkl">${packGl(s)}</section>`+box('우물조명 T5',wellBox(m),'<span class="note">창가를 보고 좌·우·위·아래</span>')
     +box('T5',t5Box(m),'<span class="note">위치별</span>')+box('다운라이트',dlBox(m))+box('센서',snBox(m))+box('기타',etcBox(m))
-    +`<section class="bx" data-live="pack">${packHTML(s)}</section><div class="acts full"><button class="btn acc" data-act="pshare">카톡으로 나한테 보내기</button><button class="btn ink" data-act="mailask">이메일로 보내기</button></div><p class="note">폰에서는 열리는 창에서 카카오톡 › 나와의 채팅을 고르세요. 여기에 적은 조명은 현장시공 › 사용자재에도 똑같이 나와요. 시공 전날 아침에는 이 내용이 이메일로 와요.</p>`;
+    +`<div class="acts full"><button class="btn acc" data-act="pshare">카톡으로 나한테 보내기</button><button class="btn ink" data-act="mailask">이메일로 보내기</button></div><p class="note">폰에서는 열리는 창에서 카카오톡 › 나와의 채팅을 고르세요. 여기에 적은 조명은 현장시공 › 사용자재에도 똑같이 나와요. 시공 전날 아침에는 이 내용이 이메일로 와요.</p>`;
   const row=(x,i)=>`<div class="pi${x.done?' on':''}"><label><input type="checkbox" data-k="prep.items.${i}.done" data-re="1"${x.done?' checked':''} aria-label="필요"></label><input class="in pn" data-k="prep.items.${i}.t" value="${esc(x.t)}" placeholder="품목" aria-label="품목">${del('prep.items',i)}${x.done?`<div class="pd"><input class="in" data-k="prep.items.${i}.txt" value="${esc(x.txt||'')}" placeholder="규격·내용 (예: 2.5SQ 흰색)" aria-label="규격·내용"><input class="in" data-k="prep.items.${i}.qty" value="${esc(x.qty)}" placeholder="수량" aria-label="수량"></div>`:''}</div>`;
-  return prepTop(s)+head+box('시공 준비',WORKS.map(([k,q,ph])=>{const i=p.work.findIndex(w=>w.k===k),w=p.work[i];return`<div class="wk${w.on?' on':''}"><label class="wt"><input type="checkbox" data-k="prep.work.${i}.on" data-re="1"${w.on?' checked':''}><b>${k}</b></label>${w.on?`<div class="wb">${q?`<label class="f wq"><span>${q}</span><input data-k="prep.work.${i}.qty" value="${esc(w.qty)}" inputmode="numeric" placeholder="0"></label>`:''}<label class="f"><span>${k==='실링팬'?'준비 품목':'내용'}</span><textarea class="ag" data-k="prep.work.${i}.t" placeholder="${esc(ph)}">${esc(w.t)}</textarea></label></div>`:''}</div>`}).join(''))
+  return head+prepTop(s)+box('시공 준비',WORKS.map(([k,q,ph])=>{const i=p.work.findIndex(w=>w.k===k),w=p.work[i];return`<div class="wk${w.on?' on':''}"><label class="wt"><input type="checkbox" data-k="prep.work.${i}.on" data-re="1"${w.on?' checked':''}><b>${k}</b></label>${w.on?`<div class="wb">${q?`<label class="f wq"><span>${q}</span><input data-k="prep.work.${i}.qty" value="${esc(w.qty)}" inputmode="numeric" placeholder="0"></label>`:''}<label class="f"><span>${k==='실링팬'?'준비 품목':'내용'}</span><textarea class="ag" data-k="prep.work.${i}.t" placeholder="${esc(ph)}">${esc(w.t)}</textarea></label></div>`:''}</div>`}).join(''))
   +PCATS.map(cat=>{const L=p.items.map((x,i)=>({x,i})).filter(o=>o.x.cat===cat),n=L.filter(o=>o.x.done).length,body=L.map(o=>row(o.x,o.i)).join('')+`<div class="acts"><button class="btn sm" data-act="prepadd" data-k2="${cat}">+ ${cat==='기타'?'기타 품목':cat} 추가</button></div>`;return cat==='장비'?`<section class="bx fdx">${fold('eq','장비',n?n+'개 고름':'',body)}</section>`:box(cat==='기타'?'기타 품목':cat,body,`<span class="note">${n?n+'개 고름':'필요한 것만 체크'}</span>`)}).join('')
   +box('스마트홈',ck('prep.smart',p.smart,'스마트홈 시공 있음')+(p.smart?`<a class="btn ink wide0" href="#smart-${esc(s.id)}">스마트홈 페이지 열기</a>`:''))
   +box('고객 안내',`<p class="note" style="margin-top:0">시공 안내, 차량 등록 문구를 골라 보내요.</p>${sendBtns('준비')}`)},
@@ -1251,12 +1255,14 @@ const changed=(r,d,t)=>!!(r.sent&&sigOf(r.sent.d,r.sent.tm)!==sigOf(d,t));
 const ptDt=(d,t,e)=>dt(d)+(e>d?' ~ '+dt(e):'')+(t?' '+t:'');
 const ptChg=p=>!!p.sent&&(changed(p,p.date,p.time)||(p.sent.e||'')!==(p.end||''));
 const sentLine=(r,chg)=>r.sent?`<p class="snt${chg?' bad':''}">${chg?`일정이 바뀌었어요. 전에 알린 날: ${esc(ptDt(r.sent.d,r.sent.tm,r.sent.e))}`:`${esc(md(r.sent.at))}에 ${esc(ptDt(r.sent.d,r.sent.tm,r.sent.e))} 일정을 알렸어요`}</p>`:'';
-function fillP(t,r,s,pt){const d=pt?r.date:s.sched.start,tm=pt?r.time:s.sched.time;const v={'이름':pt?r.vendor:r.who,'주소':s.info.address||s.name,'시공일':d?dt(d)+((pt?r.end:s.sched.end)>d?' ~ '+dt(pt?r.end:s.sched.end):''):'추후 안내','시간':tm||'추후 안내','이전':r.sent?ptDt(r.sent.d,r.sent.tm,r.sent.e):'-','범위':r.range||'-','품목':r.item||'-','자재':r.mat||'-','고객':s.info.customer||''};return String(t||'').replace(/\{([^}]+)\}/g,(m,k)=>k in v?v[k]||'':m)}
+/* 문자에 넣을 현장 주소. 주소를 몰라 전화번호로 만든 현장은 이름이 고객 번호라서 쓰지 않는다 */
+const isPh=t=>/^[\d\s()+-]{8,}$/.test(t||''),siteAdr=s=>{const c=consultOf(s);return[s.info.address,c&&c.addr,s.name].map(x=>String(x||'').trim()).find(x=>x&&!isPh(x))||''};
+function fillP(t,r,s,pt){const d=pt?r.date:s.sched.start,tm=pt?r.time:s.sched.time;const v={'이름':pt?r.vendor:r.who,'주소':siteAdr(s)||'추후 안내','시공일':d?dt(d)+((pt?r.end:s.sched.end)>d?' ~ '+dt(pt?r.end:s.sched.end):''):'추후 안내','시간':tm||'추후 안내','이전':r.sent?ptDt(r.sent.d,r.sent.tm,r.sent.e):'-','범위':r.range||'-','품목':r.item||'-','자재':r.mat||'-','고객':s.info.customer||''};return String(t||'').replace(/\{([^}]+)\}/g,(m,k)=>k in v?v[k]||'':m)}
 function peopleMsg(list,i,chg){
   const pt=list==='partners',r=cur[list][i],key=(pt?'pt':'crew')+(chg?'Chg':''),txt=fillP(costs.msg[key],r,cur,pt),ph=digits(r.phone);
   if(!ph){toast('번호를 먼저 넣어 주세요');return}
   sendTo={phone:ph,obj:null};
-  sheet(`<h2>${esc((pt?r.vendor:r.who)||'')} · ${esc(fmtPh(ph))}</h2><label class="f w"><span>보낼 내용 (고쳐 써도 돼요)</span><textarea id="msg" class="tall" style="min-height:260px">${esc(txt)}</textarea></label><div class="acts full"><a id="smsA" class="btn acc" href="${esc(smsHref(txt))}" ${ext} data-act="psent" data-list="${list}" data-i="${i}">문자로 보내기</a><button class="btn" data-act="copy">내용 복사</button></div><div class="acts full"><button class="btn" data-act="close">닫기</button></div>`)}
+  sheet(`<h2>${esc((pt?r.vendor:r.who)||'')} · ${esc(fmtPh(ph))}</h2>${siteAdr(cur)?'':'<p class="snt bad">현장 주소가 아직 없어요. 예약관리에 주소를 넣으면 문자에 들어가요.</p>'}<label class="f w"><span>보낼 내용 (고쳐 써도 돼요)</span><textarea id="msg" class="tall" style="min-height:260px">${esc(txt)}</textarea></label><div class="acts full"><a id="smsA" class="btn acc" href="${esc(smsHref(txt))}" ${ext} data-act="psent" data-list="${list}" data-i="${i}">문자로 보내기</a><button class="btn" data-act="copy">내용 복사</button></div><div class="acts full"><button class="btn" data-act="close">닫기</button></div>`)}
 function msgBox(k){return`<section class="bx fdx">${fold('msg'+k,'문자 문구 고치기','',`${[[k,k==='pt'?'시공 내용 문자':'참여 요청 문자'],[k+'Chg','바뀐 일정 문자']].map(([x,l])=>`<label class="f w"><span>${l}</span><textarea class="ag" data-cm="${x}">${esc(costs.msg[x])}</textarea></label>`).join('')}<p class="note">{이름} {주소} {시공일} {시간} {이전}${k==='pt'?' {범위} {품목} {자재}':''} 자리는 자동으로 채워져요. 여기서 고치면 모든 현장에 적용돼요.</p>`)}</section>`}
 /* 이미 알린 사람이 있는데 일정이 바뀌면 나에게 확인 메일을 보낸다 */
 const chgT={};
@@ -1547,12 +1553,16 @@ function bookGl(s){
   return`<div class="gl">${L.map(([t,v,ok,go])=>{const c=ok===1?'ok':ok===0?'no':'',b=`<i>${ok===1?'✓':ok===0?'!':'·'}</i><span>${esc(t)}</span><b>${esc(v)}</b>`;return go?`<button class="${c}" data-act="${go[0]==='#'?'jump':go==='post'?'gopost':'tab'}" data-k2="${esc(go)}">${b}</button>`:`<div class="${c}">${b}</div>`}).join('')}</div>`}
 const custLine=s=>`<div class="grid cl">${fld('현장 주소','info.address',s.info.address)}${fld('연락처','info.phone',s.info.phone,{t:'tel'})}</div>`;
 const bookTop=s=>`<section class="bx glb"><div class="bh"><h2>한눈에 보기</h2></div>${custLine(s)}<div data-live="bgl">${bookGl(s)}</div></section>`;
-/* 준비사항: 고른 것만 모아 여기서 바로 챙김 표시를 한다 */
+/* 준비사항 맨 위. 예약관리의 꼭 준비할 것은 '필수 사항'으로 먼저, 그 아래 시공 전 준비. 여기서 바로 챙김 표시를 한다.
+   조명·센서는 현장에서 바로 준비하는 품목이라 [현장 준비]에만 보인다(사용자 결정) */
+const pgN=L=>L.length?`${L.filter(x=>x.ok).length}/${L.length} 챙김`:'';
+const pgRow=x=>`<label class="${x.ok?'off':''}"><input type="checkbox" data-k="${esc(x.k)}" data-re="1"${x.ok?' checked':''}><span>${esc(x.t)}${(x.at||[]).map(a=>`<small>${esc(a)}</small>`).join('')}</span></label>`;
 function prepGl(s){
-  const pk=packList(s),site=x=>x.g==='꼭 준비'||x.g==='조명·센서',col=(t,L)=>`<div><div class="bh"><b>${t}</b><span class="note">${L.length?`${L.filter(x=>x.ok).length}/${L.length} 챙김`:''}</span></div>${L.length?L.map(x=>`<label class="${x.ok?'off':''}"><input type="checkbox" data-k="${esc(x.k)}" data-re="1"${x.ok?' checked':''}><span>${esc(x.t)}</span></label>`).join(''):none('아직 고른 것이 없어요.')}</div>`;
-  return`<div class="pg">${col('시공 전 준비',pk.filter(x=>!site(x)))}${col('현장 준비',pk.filter(site))}</div>`}
+  const pk=packList(s),col=(t,L,no)=>`<div><div class="bh"><b>${t}</b><span class="note">${pgN(L)}</span></div>${L.length?L.map(pgRow).join(''):none(no)}</div>`;
+  return`<div class="pg">${col('필수 사항',pk.filter(x=>x.g==='필수 사항'),'예약관리의 꼭 준비할 것에 적으면 여기에 나와요.')}${col('시공 전 준비',pk.filter(x=>x.g!=='필수 사항'&&x.g!=='조명·센서'),'아래에서 고르면 여기에 모여요.')}</div>`}
+function packGl(s){const L=packList(s).filter(x=>x.g==='조명·센서');return L.length?`<div class="bh"><h2>현장 준비 품목</h2><span class="note">${pgN(L)}</span></div><div class="pg one">${L.map(pgRow).join('')}</div>`:''}
 const prepTop=s=>RO()?'':`<section class="bx glb"><div class="bh"><h2>한눈에 보기</h2><span class="note">챙긴 것은 체크</span></div><div data-live="pgl">${prepGl(s)}</div></section>`;
-Object.assign(LV,{bgl:()=>bookGl(cur),pgl:()=>prepGl(cur)});
+Object.assign(LV,{bgl:()=>bookGl(cur),pgl:()=>prepGl(cur),pkl:()=>packGl(cur)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="jump"]');if(!b)return;const t=b.dataset.k2.slice(1),x=[...document.querySelectorAll('#panel>.bx h2')].find(h=>h.textContent.startsWith(t));if(x){const y=x.closest('.bx').getBoundingClientRect().top+window.scrollY-(document.getElementById('tabs').offsetHeight+12);window.scrollTo({top:y,behavior:'smooth'})}});
 /* ---------- 달력 하나로 시작일·마감일 고르기 ----------
    첫 번째로 누른 날이 시작일, 그 뒤의 날을 누르면 마감일. 하루면 시작일만 누르면 된다.
@@ -2545,7 +2555,7 @@ async function tplImgs(inp){const t=tpl[+inp.dataset.tup],fs=[...inp.files];if(!
 window.addEventListener('hashchange',()=>{if(bkHold())return;closeSheet();if(DW&&!dwDirty()&&!DW.busy)closeDraw();route();if(DW&&!DW.busy)askLeave()});
 
 /* ---------- 시작 ---------- */
-try{Object.keys(S).forEach(k=>JSON.parse(localStorage.getItem('gnapp-'+k)||'[]').forEach(o=>{if(o&&o.id)S[k][o.id]=norm(k,o)}));tpl=JSON.parse(localStorage.getItem('gnapp-tpl')||'[]');costs=fill(JSON.parse(localStorage.getItem('gnapp-costs')||'{}'),COST0)}catch(e){}
+try{Object.keys(S).forEach(k=>JSON.parse(localStorage.getItem('gnapp-'+k)||'[]').forEach(o=>{if(o&&o.id)S[k][o.id]=norm(k,o)}));tpl=JSON.parse(localStorage.getItem('gnapp-tpl')||'[]');costs=msgUp(fill(JSON.parse(localStorage.getItem('gnapp-costs')||'{}'),COST0))}catch(e){}
 setRole(role);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.GN={S,esc,soft,toast,isAud,recHit,recDate,drvAttach,driveImport,fileAt,ai:a=>{sample=a;imgOK=!!a;route(false);if(a)autoAI()},home:()=>route(false),ready:()=>loaded.consults};
@@ -2557,7 +2567,7 @@ c.use('assets').then(a=>{assets=a;soft()}).catch(()=>{});c.use('sample').then(a=
 const d=await c.use('db').catch(()=>null);if(!d){mode='local';pending.clear();tplP=false;route(false);return}
 db=d;mode='db';setRole(window.gnRole||'owner');route(false);if(role==='owner'&&d.people)d.people.watch(l=>{mem=l;memOn=1;teamLater();if(view==='share')soft()});[...pending].forEach(k=>flush(k));if(tplP)saveTpl();if(cosP)saveCosts();Object.keys(S).forEach(listen);
 if(TEAM())return;let tfirst=true;db.doc('settings/templates').onSnapshot(s=>{if(s.metadata.fromCache&&tfirst)return;tfirst=false;if(!tplP){tpl=s.exists?clone((s.data()||{}).items||[]):[];persist('tpl');soft()}},()=>{});
-let cfirst=true;db.doc('settings/costs').onSnapshot(s=>{if(s.metadata.fromCache&&cfirst)return;if(cfirst)setTimeout(calFix,9000);cfirst=false;if(!cosP){costs=fill(s.exists?clone(s.data()||{}):{},COST0);persist('costs');soft()}loaded.costs=1;setTimeout(smsSweep,0)},()=>{});
+let cfirst=true;db.doc('settings/costs').onSnapshot(s=>{if(s.metadata.fromCache&&cfirst)return;if(cfirst)setTimeout(calFix,9000);cfirst=false;if(!cosP){costs=msgUp(fill(s.exists?clone(s.data()||{}):{},COST0));persist('costs');soft()}loaded.costs=1;setTimeout(smsSweep,0)},()=>{});
 setTimeout(()=>{if(Object.keys(S).some(k=>!loaded[k]))toast('서버 연결이 늦어요. 기기에 저장된 내용을 먼저 보여드려요',3500)},10000)})();
 }
 </script>
