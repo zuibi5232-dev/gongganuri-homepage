@@ -528,7 +528,7 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 <div class="wrap" id="app"><div class="top"><h1>공간누리 업무<small>불러오는 중</small></h1></div></div>
 <nav class="bn" id="bn"></nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="cloud.js?v=0d0809ea"></script>
+<script src="cloud.js?v=dc0edb58"></script>
 <script>
 {
 /* ---------- 기본 ---------- */
@@ -1756,22 +1756,26 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="rg"]
     else{if(one)RG=null;else{RG.step=1;const x=pd(d);RG.ym=[x.getFullYear(),x.getMonth()]}rgPut(k,[d,''])}
     rgDraw(k,a,d)}});
 /* ---------- 사진·영상: 바로 찍기, 영상 올리기, 갤러리 [공유]로 받기 ---------- */
-const isVid=f=>/^video\//.test(f&&f.type||''),VID_MAX=300e6;
+const isVid=f=>/^video\//.test(f&&f.type||''),VID_MAX=1e9;
+/* 영상은 올리지 않고 이 기기 안(gnvideo)에만 둔다(사용자 결정). 번호는 ph-로 시작하고, 첫 장면 그림만 올려서 다른 기기에서도 있는 줄 알게 한다 */
+const vidUrl=id=>'_blob/'+encodeURIComponent(id),vidHas=async id=>!id.startsWith('ph-')||!!await(await caches.open('gnvideo')).match(new URL(vidUrl(id),location.href.split('#')[0]).href);
 function camBtns(list){if(RO()||!assets)return upBtn(list,'현장 사진 올리기','image/*');
   const b=(cls,l,ac,more)=>`<label class="up ${cls}">${l}<input type="file" data-up="${list}" accept="${ac}"${more}></label>`;
-  return`<div class="cam">${b('cma','＋ 사진·영상 고르기','image/*,video/*',' multiple')}${b('cmb','사진 찍기','image/*',' capture="environment"')}${b('cmb','영상 찍기','video/*',' capture="environment"')}</div>`}
-const vidTh=f=>`<button class="th vth" data-act="vplay" data-id="${esc(f.id)}" aria-label="영상 보기">${f.th?`<img src="_blob/${encodeURIComponent(f.th)}" alt="" loading="lazy">`:''}<i>▶ 영상</i></button>`;
+  return`<div class="cam">${b('cma','＋ 사진·영상 고르기','image/*,video/*',' multiple')}${b('cmb','사진 찍기','image/*',' capture="environment"')}${b('cmb','영상 찍기','video/*',' capture="environment"')}</div><p class="note" style="margin:-4px 0 12px">사진은 올라가고, 영상은 이 기기에만 저장돼요.</p>`}
+const vidTh=f=>`<button class="th vth" data-act="vplay" data-id="${esc(f.id)}" data-n="${esc(f.name||'영상')}" aria-label="영상 보기">${f.th?`<img src="_blob/${encodeURIComponent(f.th)}" alt="" loading="lazy">`:''}<i>▶ 영상</i></button>`;
 /* 영상 첫 장면. 폰이 못 읽는 영상이면 그림 없이 올린다 */
 function vidShot(f){return new Promise(ok=>{const v=document.createElement('video'),u=URL.createObjectURL(f);let end=b=>{end=()=>{};clearTimeout(t);URL.revokeObjectURL(u);v.removeAttribute('src');ok(b)};const t=setTimeout(()=>end(null),6000);
   v.muted=true;v.playsInline=true;v.preload='auto';v.onerror=()=>end(null);v.onloadeddata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/2)};
   v.onseeked=()=>{try{const r=Math.min(1,480/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*r);c.height=Math.round(v.videoHeight*r);c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>end(b),'image/jpeg',.8)}catch(e){end(null)}};v.src=u})}
 async function upVid(f){if(f.size>VID_MAX)throw{code:'vid_big'};
-  const r=await assets.upload(f,{type:f.type,step:p=>toast(`영상 올리는 중… ${Math.round(p*100)}%`,90000)});
+  const id='ph-'+uid()+Date.now().toString(36);navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
+  try{await(await caches.open('gnvideo')).put(new URL(vidUrl(id),location.href.split('#')[0]).href,new Response(f,{headers:{'content-type':f.type}}))}catch(e){throw{code:'vid_full'}}
   let th='';const b=await vidShot(f);if(b)try{th=(await assets.upload(b)).id}catch(e){/* 첫 장면 그림은 없어도 된다 */}
-  return{id:r.id,name:f.name,type:f.type,memo:'',date:today(),...(th&&{th})}}
+  return{id,name:f.name,type:f.type,memo:'',date:today(),...(th&&{th})}}
 /* 올리는 동안 폰 화면이 꺼지면 끊기므로 켜 둔다 */
 async function awake(run){let k=null;try{k=await navigator.wakeLock.request('screen')}catch(e){/* 지원하지 않으면 그냥 올린다 */}try{return await run()}finally{k&&k.release().catch(()=>{})}}
-function vidOpen(id){sheet(`<video class="vbig" controls autoplay playsinline src="_blob/${encodeURIComponent(id)}"></video><p class="note" id="vmsg">처음 볼 때는 받아 오느라 조금 걸려요.</p><div class="acts full"><button class="btn" data-act="close">닫기</button></div>`);
+async function vidOpen(id,n){const here=id.startsWith('ph-');if(!await vidHas(id)){sheet(`<h2>다른 기기에 있는 영상이에요</h2><p>이 영상은 처음 넣은 폰에만 저장돼 있어요. 그 폰의 업무 앱에서 열어 주세요.</p><div class="acts full"><button class="btn" data-act="close">닫기</button></div>`);return}
+  sheet(`<video class="vbig" controls autoplay playsinline src="_blob/${encodeURIComponent(id)}"></video><p class="note" id="vmsg">${here?'불러오는 중이에요.':'처음 볼 때는 받아 오느라 조금 걸려요.'}</p><div class="acts full">${here?`<a class="btn" href="${vidUrl(id)}" download="${esc(n)}">파일로 저장</a>`:''}<button class="btn" data-act="close">닫기</button></div>`);
   const v=document.querySelector('.vbig'),m=document.getElementById('vmsg');v.onloadeddata=()=>m.remove();v.onerror=()=>{m.textContent='영상을 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'}}
 
 /* 갤러리에서 [공유] › 공간누리: sw.js가 받아 gnshare에 두고 #put으로 연다 */
@@ -1792,7 +1796,7 @@ function shList(q){const el=document.getElementById('shl');if(!el)return;const t
   el.innerHTML=L.length?L.map(x=>`<button class="btn shr" data-act="shgo" data-h="${esc(x.h)}"><b>${esc(x.a||fmtPh(x.n||''))}</b><span class="note">${esc([x.w,x.a&&x.n?fmtPh(x.n):''].filter(Boolean).join(' · '))}</span></button>`).join(''):'<p class="note">찾는 현장이 없어요.</p>'}
 document.addEventListener('input',e=>{if(e.target.id==='shq')shList(e.target.value)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
-  if(a==='vplay')vidOpen(b.dataset.id);
+  if(a==='vplay')vidOpen(b.dataset.id,b.dataset.n);
   else if(a==='shno'){shDrop();closeSheet()}
   else if(a==='shgo'){const fs=shFiles,h=b.dataset.h;if(!fs)return;closeSheet();if(h.startsWith('site-'))tab='book';location.hash=h;
     setTimeout(async()=>{const o=O();if(!o||!h.endsWith(o.id))return;const inp={dataset:{up:h.startsWith('c-')?'entries.'+Math.max(0,o.entries.findIndex(x=>x.id===cEid))+'.photos':'photos'},value:''};if(await upload(inp,fs)===fs.length)shDrop();else toast('못 올린 파일이 있어요. 갤러리에서 다시 공유해 주세요',5000)},150)}});
@@ -2147,7 +2151,7 @@ else if(um==='est'){const e=getP(o,list.replace(/\.files$/,''));if(isPdf){toast(
 else if(um==='draw'){const arr=getP(o,list);if(isPdf){toast('PDF를 그림으로 바꾸는 중…',90000);const pgs=await pdfImgs(f);for(let j=0;j<pgs.length;j++){const x=await assets.upload(pgs[j]);arr.push(newDraw(x.id,f.name+(pgs.length>1?` ${j+1}쪽`:'')))}}else{const r=await assets.upload(await shrink(f,2400));arr.push(newDraw(r.id,f.name))}}
 else if(isVid(f))getP(o,list).push(await upVid(f));
 else{const r=await assets.upload(await shrink(f));getP(o,list).push({id:r.id,name:f.name,type:r.contentType||f.type,memo:'',date:today()})}
-n++;save(kind,o);toast(`올리는 중… ${n}/${fs.length}`,90000)}catch(e){toast(e&&e.code==='unsupported_type'?e.message:e&&e.code==='too_large'?f.name+': 32MB보다 커요':e&&e.code==='vid_big'?'영상이 너무 커요. 300MB까지 올릴 수 있어요':e&&e.code==='drive_full'&&isVid(f)?'구글 드라이브가 가득 차서 영상을 올리지 못했어요. 드라이브를 비우면 올라가요':e&&e.code==='drive_full'?'구글 드라이브가 가득 차서 올리지 못했어요':e&&e.code==='server_unavailable'?'인터넷 연결을 확인하고 다시 올려 주세요':isPdf&&!window.pdfjsLib?'PDF 변환 도구를 불러오지 못했어요':'업로드 실패: '+f.name,4000)}}if(O()===o)rePanel();if(n&&W&&W.key===kind+'/'+o.id)W.up=1;n&&toast(`${n}개 올렸어요`);if(n&&est){if(est.pic)est.rows=[];await estRead(estTo,est)}if(um==='draw'&&O()===o&&getP(o,list).length===n0+1&&!ovOpen())openDraw(list,n0);return n}
+n++;save(kind,o);toast(`올리는 중… ${n}/${fs.length}`,90000)}catch(e){toast(e&&e.code==='unsupported_type'?e.message:e&&e.code==='too_large'?f.name+': 32MB보다 커요':e&&e.code==='vid_big'?'영상이 너무 커요. 1GB까지 넣을 수 있어요':e&&e.code==='vid_full'?'기기 저장 공간이 모자라 영상을 저장하지 못했어요':e&&e.code==='drive_full'?'구글 드라이브가 가득 차서 올리지 못했어요':e&&e.code==='server_unavailable'?'인터넷 연결을 확인하고 다시 올려 주세요':isPdf&&!window.pdfjsLib?'PDF 변환 도구를 불러오지 못했어요':'업로드 실패: '+f.name,4000)}}if(O()===o)rePanel();if(n&&W&&W.key===kind+'/'+o.id)W.up=1;n&&toast(fs.every(isVid)?`영상 ${n}개를 이 기기에 저장했어요`:`${n}개 넣었어요`);if(n&&est){if(est.pic)est.rows=[];await estRead(estTo,est)}if(um==='draw'&&O()===o&&getP(o,list).length===n0+1&&!ovOpen())openDraw(list,n0);return n}
 /* PC: 캡처한 스튜디오 도면 붙여넣기, 파일 끌어다 놓기 */
 document.addEventListener('paste',e=>{if(ovOpen())return;const f=[...(e.clipboardData?e.clipboardData.files:[])].filter(x=>/^image\/|pdf/.test(x.type));if(!f.length)return;const t=[...document.querySelectorAll('input[data-mode="draw"]')].find(x=>x.closest('.up').offsetParent);if(!t)return;e.preventDefault();upload(t,f.map(x=>/^image\.\w+$/.test(x.name)?new File([x],'스튜디오 도면.png',{type:x.type}):x))});
 document.addEventListener('dragover',e=>{if([...(e.dataTransfer?e.dataTransfer.types:[])].includes('Files')){e.preventDefault();const u=e.target.closest&&e.target.closest('.up');document.querySelectorAll('.up.ov').forEach(x=>x!==u&&x.classList.remove('ov'));u&&u.classList.add('ov')}});
