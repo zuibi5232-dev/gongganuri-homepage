@@ -519,7 +519,8 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 @media(max-width:520px){.mcal .cwk .ec{padding:2px 2px;margin:0 1px;letter-spacing:-.05em}}
 .cam{display:grid;margin-bottom:12px;grid-template-columns:1fr 1fr;gap:8px}.cam .up{margin:0}.cam .cma{grid-column:1/-1}@media(hover:hover) and (pointer:fine){.cam .cmb{display:none}}.vth{position:relative;border:0;padding:0;width:100%;cursor:pointer;color:inherit}.vth i{position:absolute;left:8px;bottom:8px;background:#1b1a17;color:#fff;font-style:normal;font-size:13px;padding:3px 8px;border-radius:6px}.vbig{width:100%;max-height:70vh;background:#000;border-radius:8px}.shr{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;margin-top:8px;height:auto;padding:10px 14px;white-space:normal}#shl{max-height:50vh;overflow:auto;margin:10px 0}
 .eg{background:var(--soft);border-radius:10px;padding:12px 14px;margin:8px 0}.eg p{margin:4px 0 0}.eg .acts{margin-top:10px}.eg .bad{color:var(--red,#b3261e);font-weight:700}
-.pmh{display:flex;align-items:center;justify-content:space-between;gap:10px}.pmh h2{margin:0}.pm{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:16px 0;cursor:pointer}.pm.off{opacity:.55}.pmd{display:block;font-weight:700}.pmd i{font-style:normal;font-weight:400;font-size:14px;margin-left:4px}.pmn{display:block;font-size:19px;margin-top:2px}.pm p{margin:8px 0 0}.pmf{border:2px solid var(--acc);border-radius:10px;padding:10px 12px;margin-top:10px}.pmf b{font-size:18px}.pmf b i{font-style:normal;font-size:14px;font-weight:400}.pmf p{margin:4px 0 0;font-size:17px}.pmf small{display:block;margin-top:6px;font-size:14px}.pmf .bad{color:#b3261e;font-weight:700}
+.pmh{display:flex;align-items:center;justify-content:space-between;gap:10px}.pmh h2{margin:0}.pm{border-top:1px solid var(--line);padding:16px 0}.pmg{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.pm.off{opacity:.55}.pmd{display:block;font-weight:700}.pmd i{font-style:normal;font-weight:400;font-size:14px;margin-left:4px}.pmn{display:block;font-size:19px;margin-top:2px}.pm p{margin:8px 0 0}.pmf{border:2px solid var(--acc);border-radius:10px;padding:10px 12px;margin-top:10px}.pmf b{font-size:18px}.pmf b i{font-style:normal;font-size:14px;font-weight:400}.pmf p{margin:4px 0 0;font-size:17px}.pmf small{display:block;margin-top:6px;font-size:14px}.pmf .bad{color:#b3261e;font-weight:700}
+.pmf.done{border-color:#5fd07f}.pmfl{display:flex;align-items:center;gap:10px;justify-content:space-between}.pmfl p{min-width:0}.pmfl+.pmfl{margin-top:4px}.pmk{flex:none;min-height:44px}.pmk.on,.pmc .chp.on{background:#5fd07f;border-color:#5fd07f;color:#0c3318}.pmc{margin-top:10px}
 [hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:#1d1c1a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate h1{font-size:26px;margin:14px 0 6px}#gate p{color:#cfcabf;margin:0 0 20px}#gate .btn{min-width:240px;min-height:52px;font-size:17px}@media(max-width:480px){.top h1{font-size:22px;white-space:nowrap}}
 </style>
 </head>
@@ -886,7 +887,7 @@ function rSettings(){$app.innerHTML=`<div class="top"><a class="btn ghost sm bk"
 /* ---------- 견적서 ---------- */
 function moneyHTML(x,label='합계'){return`<span>공급가</span><b>${won(x.sup)}원</b><span>부가세</span><b>${won(x.vat)}원</b><span class="t">${label}</span><b class="t">${won(x.tot)}원</b>`}
 function estBlock(p,o={}){const e=getP(O(),p);const img=(e.pages||[]).length;return`<div class="${o.title?'bx':''} estb"><div class="hd bh"><h2>${o.title||'견적서'}</h2>${e.items.length?`<span class="note">${e.items.length}품목</span>`:''}</div>${upBtn(p+'.files','견적서 PDF·사진 올리기','application/pdf,image/*','est')}${img?`<p class="note" style="margin:8px 0 6px">${e.pages.some(g=>g.made)?'맨 앞은 정리한 견적서, 뒤는 원본이에요':`견적서 원본 ${img}쪽`} · 누르면 크게 보여요</p><div class="pages">${e.pages.map((g,i)=>`<a class="th" href="_blob/${encodeURIComponent(g.id)}" target="_blank" rel="noopener"><img src="_blob/${encodeURIComponent(g.id)}" alt="견적서 ${i+1}쪽" loading="lazy"></a>`).join('')}</div><div class="acts"><button class="btn sm" data-act="estclr" data-p="${p}">원본 지우기</button></div>`:''}${estTop(e,p)}
-<div style="margin:8px 0 6px">${seg(p+'.vat',e.vat,['별도','포함','면세'])}<p class="note" style="margin:4px 0 0">단가에 부가세가 ${e.vat==='포함'?'들어 있어요':e.vat==='면세'?'없어요':'별도예요 (10% 따로 계산)'}</p></div>
+<div style="margin:8px 0 6px">${o.title?'':seg(p+'.vat',e.vat,['별도','포함','면세'])}<p class="note" style="margin:4px 0 0">단가에 부가세가 ${e.vat==='포함'?'들어 있어요':e.vat==='면세'?'없어요':'별도예요 (10% 따로 계산)'}</p></div>
 ${e.items.length?`<div class="ehd"><span>품목</span><span>수량</span><span>단가</span><span></span></div>`:''}${e.items.map((it,i)=>`<div class="erow"><input data-k="${p}.items.${i}.name" value="${esc(it.name)}" placeholder="품목"><input data-k="${p}.items.${i}.qty" inputmode="numeric" value="${esc(it.qty)}"><input data-k="${p}.items.${i}.price" inputmode="numeric" value="${esc(it.price)}" placeholder="0">${del(p+'.items',i)}</div>`).join('')}<div class="acts" style="margin-top:6px"><button class="btn sm" data-act="add" data-list="${p}.items">+ 품목</button></div><div class="money" data-live="est|${p}">${moneyHTML(estSum(e),'견적 합계')}</div>${o.noNote?'':`<label class="f w"><span>견적 메모</span><textarea class="ag" data-k="${p}.note" placeholder="변경·추가 내용">${esc(e.note)}</textarea></label>`}</div>`}
 
 /* ---------- 도면 목록 ---------- */
@@ -1244,10 +1245,9 @@ infoB(){
   return subSeg(iSub,[['est','견적'],['out','지출']],'isub')+(iSub==='out'?T.outB():T.estB())},
 estB(){
   const s=cur,add=estMiss(s);
-  return box('금액',`${fld('총 금액 직접 넣기 (부가세 포함)','pay.total',s.pay.total,{num:1,ph:'비우면 아래 품목으로 계산해요'})}<div class="money" data-live="tot">${totHTML(s)}</div>`)+bookMoney(s)
+  return box('금액',`${fld('총 금액 직접 넣기 (부가세 포함)','pay.total',s.pay.total,{num:1,ph:'비우면 아래 품목으로 계산해요'})}<div class="money" data-live="tot">${totHTML(s)}</div>`)+box('추가 비용',addsRows(s))+bookMoney(s)
   +`${estBlock('est',{title:'최종 견적서'})}`
-  +(add.length?box('견적에 없는 사용자재',`${add.map(x=>`<div class="ln"><span>${esc(x.n)}</span><b>${esc(x.q)}</b></div>`).join('')}<div class="acts full"><button class="btn" data-act="estmat">견적 품목에 넣기</button></div><p class="note">사용자재에 적은 조명·실링팬 등이에요. 넣은 뒤 단가를 고쳐 주세요.</p>`):'')
-  +box('추가 비용',addsRows(s))},
+  +(add.length?box('견적에 없는 사용자재',`${add.map(x=>`<div class="ln"><span>${esc(x.n)}</span><b>${esc(x.q)}</b></div>`).join('')}<div class="acts full"><button class="btn" data-act="estmat">견적 품목에 넣기</button></div><p class="note">사용자재에 적은 조명·실링팬 등이에요. 넣은 뒤 단가를 고쳐 주세요.</p>`):'')},
 outB(){
   const s=cur,rows=matRows(s);
   return box('한눈에 보기',`<div data-live="man">${manHTML(s)}</div>`)
@@ -1261,7 +1261,7 @@ const PTK=['도배','필름','목공','전기','기타'];
 const hasTalk=e=>!!((e.audio||[]).length||(e.summary||'').trim()||(e.transcript||'').trim());
 /* 지난 상담 카드. 누르면 녹음·텍스트가 펼쳐진다 */
 function talkCard(e,i,fin){return`<details class="tk"><summary><div><b>${esc(dt(e.date,ctime(e)))} ${esc(e.kind)}상담</b>${fin?'<span class="pill on">최종 상담</span>':''}<p>${esc((e.summary||(e.audio.length?'요약 없음 · 눌러서 녹음 듣기':'내용 없음')).slice(0,400))}</p></div></summary><div class="fdb">${e.audio.map(player).join('')}${e.transcript?`<h3>통화 텍스트</h3><div class="ai pre scr">${esc(e.transcript)}</div>`:''}${e.draws.length||(e.photos||[]).length?`<div class="pages">${[...e.draws.map(d=>d.ann||d.src),...(e.photos||[]).map(f=>isVid(f)?f.th:f.id)].filter(Boolean).map(id=>`<a class="th" href="_blob/${encodeURIComponent(id)}"><img src="_blob/${encodeURIComponent(id)}" alt="" loading="lazy"></a>`).join('')}</div>`:''}</div></details>`}
-function addsRows(s){return`${s.adds.map((a,i)=>`<div class="erow" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.8fr) minmax(0,1.3fr) 40px"><select class="in" data-k="adds.${i}.type">${['추가','차감'].map(o=>`<option${o===a.type?' selected':''}>${o}</option>`).join('')}</select><input data-k="adds.${i}.name" value="${esc(a.name)}" placeholder="내용"><input data-k="adds.${i}.amount" inputmode="numeric" value="${esc(a.amount)}" placeholder="금액">${del('adds',i)}</div>`).join('')}<div class="acts"><button class="btn sm" data-act="add" data-list="adds">+ 추가·차감</button></div><p class="note">부가세는 견적 기준(${esc(s.est.vat)})으로 계산해요.</p>`}
+function addsRows(s){return`${s.adds.map((a,i)=>`<div class="erow" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.8fr) minmax(0,1.3fr) 40px"><select class="in" data-k="adds.${i}.type">${['추가','차감'].map(o=>`<option${o===a.type?' selected':''}>${o}</option>`).join('')}</select><input data-k="adds.${i}.name" value="${esc(a.name)}" placeholder="내용"><input data-k="adds.${i}.amount" inputmode="numeric" value="${esc(a.amount)}" placeholder="금액">${del('adds',i)}</div>`).join('')}<div class="acts"><button class="btn sm" data-act="add" data-list="adds">+ 추가·차감</button></div><p class="note">${s.est.vat==='별도'?'부가세를 뺀 금액으로 적으면 10%가 더해져요.':s.est.vat==='포함'?'부가세를 넣은 금액으로 적어 주세요.':'부가세 없이 계산해요.'}</p>`}
 /* 현장관리 › 현장정보: 예약금과 잔금. 현장마감의 결제와 같은 칸이다 */
 function bookMoney(s){const d=s.pay.dep,L=PAYS.slice(1).filter(([k])=>num(s.pay[k].amount));
   return box('예약금·잔금',`<div data-live="paysum">${paySum(s)}</div><div class="grid two2" style="margin-top:10px">${fld('예약금(원)','pay.dep.amount',d.amount,{num:1})}${fld(d.paid?'받은 날':'받을 날','pay.dep.date',d.date,{t:'date'})}</div>${ck('pay.dep.paid',d.paid,'예약금 입금 완료')}${L.map(([k,l])=>`<div class="ln"><span>${l} <em>${esc(s.pay[k].date?dt(s.pay[k].date):'')}</em></span><b>${won(num(s.pay[k].amount))}원${s.pay[k].paid?' · 받음':''}</b></div>`).join('')}`,'<button class="btn sm" data-act="tab" data-k2="finish">1차·2차 결제</button>')}
@@ -1629,7 +1629,7 @@ async function estImg(at){let h=at();if(!h||!assets||!h.e.items.length)return fa
 const estSig=e=>JSON.stringify([e.vat,e.note,e.items.map(x=>[x.name,x.qty,x.price])]);
 function estTop(e,p){const made=e.pages.find(x=>x.made),raw=e.pages.length-(made?1:0),g=e.got,busy=estBusy.has(O().id+p),t=view==='site'&&num(cur.pay.total);
   if(RO())return'';if(busy)return'<p class="snt">견적서를 읽는 중이에요. 다른 화면으로 가도 돼요.</p>';
-  return(g&&g.n?`<div class="eg"><b>견적서에서 ${g.n}품목, ${won(g.tot)}원을 넣었어요.</b>${g.want?`<p class="bad">견적서에 적힌 합계는 ${won(g.want)}원이에요. 품목과 부가세 기준을 확인해 주세요.</p>`:'<p>금액을 한 번 확인해 주세요.</p>'}<div class="acts">${g.old?`<button class="btn sm" data-act="estonly" data-p="${p}">이 견적서만 남기기</button>`:''}<button class="btn sm" data-act="estback" data-p="${p}">넣은 것 빼기</button><button class="btn sm" data-act="estok" data-p="${p}">확인했어요</button></div></div>`:g&&g.dup?`<div class="eg"><p>이미 들어 있는 품목이라 더하지 않았어요.</p><div class="acts"><button class="btn sm" data-act="estok" data-p="${p}">확인했어요</button></div></div>`:'')
+  return(g&&g.n?`<div class="eg"><b>견적서에서 ${g.n}품목, ${won(g.tot)}원을 넣었어요.</b>${g.want?`<p class="bad">견적서에 적힌 합계는 ${won(g.want)}원이에요. 품목과 단가를 확인해 주세요.</p>`:'<p>금액을 한 번 확인해 주세요.</p>'}<div class="acts">${g.old?`<button class="btn sm" data-act="estonly" data-p="${p}">이 견적서만 남기기</button>`:''}<button class="btn sm" data-act="estback" data-p="${p}">넣은 것 빼기</button><button class="btn sm" data-act="estok" data-p="${p}">확인했어요</button></div></div>`:g&&g.dup?`<div class="eg"><p>이미 들어 있는 품목이라 더하지 않았어요.</p><div class="acts"><button class="btn sm" data-act="estok" data-p="${p}">확인했어요</button></div></div>`:'')
   +(e.wait==='ai'&&!(sample&&imgOK)&&raw?'<div class="eg"><p>사진이나 손글씨 견적서를 자동으로 읽으려면 AI 연결이 필요해요.</p><div class="acts"><a class="btn sm ink" href="#settings">AI 연결하러 가기</a></div></div>':'')
   +(t&&e.items.length?`<div class="eg"><p>지금은 직접 넣은 총 금액 ${won(t)}원으로 계산하고 있어요.</p><div class="acts"><button class="btn sm ink" data-act="payoff">품목 합계로 계산하기</button></div></div>`:'')
   +`<div class="acts" style="margin-bottom:8px">${raw&&sample&&imgOK?`<button class="btn sm ink" data-act="aiest" data-p="${p}">원본 다시 읽기</button>`:''}${e.items.length?`<button class="btn sm" data-act="estimg" data-p="${p}">${made?made.sum===estSig(e)?'':'고친 내용으로 이미지 다시 만들기':'깔끔한 이미지로 만들기'}</button>`:''}</div>`.replace(/<button[^>]*><\/button>/,'')}
@@ -1673,38 +1673,45 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act="jump"
 /* ---------- [준비]: 보고 있는 달에 준비할 것을 시공 날짜별로 ----------
    사용자 결정: 품목은 약식으로, 실링팬은 정확하게(위치·제품·수량을 줄이지 않고) */
 const FAN=/실링\s*팬|시링\s*팬|씰링\s*팬/;
-/* 실링팬이 적힌 곳마다 [어디, 줄들, 대수(모르면 null), 챙겼는지]. 앞에 있을수록 자세한 곳 */
-function fanSrc(s){const n1=t=>{const m=/(\d+)\s*(대|개)/.exec(t);return m?+m[1]:null},sum=a=>a.some(x=>x==null)?null:a.reduce((x,y)=>x+y,0),R=[];
+/* 실링팬이 적힌 곳마다 {n 어디, L [글, 챙김 칸, 챙겼는지], q 대수(모르면 null)}. 앞에 있을수록 자세한 곳 */
+function fanSrc(s){const n1=t=>{const m=/(\d+)\s*(대|개)/.exec(t);return m?+m[1]:null},R=[],P=s.prep,
+  add=(n,L,Q)=>L.length&&R.push({n,L,q:Q.some(x=>x==null)?null:Q.reduce((x,y)=>x+y,0)});
   const f=s.mat.fans.filter(x=>x.prod||x.room);
-  if(f.length)R.push(['사용자재',f.map(x=>[x.room||'위치 미입력',x.prod||'제품 미입력',(num(x.qty)||1)+'대'].join(' · ')),sum(f.map(x=>num(x.qty)||1)),f.every(x=>s.prep.matOk['fan'+x.id])]);
-  const w=s.prep.work.filter(x=>x.k==='실링팬'&&x.on);
-  if(w.length)R.push(['시공 준비',w.map(x=>[x.t.trim()||'제품 미입력',x.qty?x.qty+(/^\d+$/.test(x.qty)?'대':''):n1(x.t)==null?'수량 미입력':''].filter(Boolean).join(' · ')),sum(w.map(x=>x.qty?num(x.qty):n1(x.t))),w.every(x=>x.ok)]);
-  const m=s.musts.filter(x=>FAN.test(x.t));
-  if(m.length)R.push(['필수 사항',m.map(x=>x.t.trim()),sum(m.map(x=>n1(x.t))),m.every(x=>x.done)]);
-  const i=s.prep.items.filter(x=>x.done&&FAN.test(x.t+' '+(x.txt||'')));
-  if(i.length)R.push(['준비 품목',i.map(x=>[x.t,x.txt,x.qty].filter(Boolean).join(' · ')),sum(i.map(x=>x.qty?num(x.qty):null)),i.every(x=>x.ok)]);
+  add('사용자재',f.map(x=>[[x.room||'위치 미입력',x.prod||'제품 미입력',(num(x.qty)||1)+'대'].join(' · '),'prep.matOk.fan'+x.id,P.matOk['fan'+x.id]]),f.map(x=>num(x.qty)||1));
+  const w=P.work.map((x,i)=>({x,i})).filter(o=>o.x.k==='실링팬'&&o.x.on);
+  add('시공 준비',w.map(({x,i})=>[[x.t.trim()||'제품 미입력',x.qty?x.qty+(/^\d+$/.test(x.qty)?'대':''):n1(x.t)==null?'수량 미입력':''].filter(Boolean).join(' · '),`prep.work.${i}.ok`,x.ok]),w.map(({x})=>x.qty?num(x.qty):n1(x.t)));
+  const m=s.musts.map((x,i)=>({x,i})).filter(o=>FAN.test(o.x.t));
+  add('필수 사항',m.map(({x,i})=>[x.t.trim(),`musts.${i}.done`,x.done]),m.map(({x})=>n1(x.t)));
+  const p=P.items.map((x,i)=>({x,i})).filter(o=>o.x.done&&FAN.test(o.x.t+' '+(o.x.txt||'')));
+  add('준비 품목',p.map(({x,i})=>[[x.t,x.txt,x.qty].filter(Boolean).join(' · '),`prep.items.${i}.ok`,x.ok]),p.map(({x})=>x.qty?num(x.qty):null));
   const e=s.est.items.filter(x=>FAN.test(x.name)&&!/설치|시공비|타공|보강|철거|인건비/.test(x.name));
-  if(e.length)R.push(['견적서',e.map(x=>`${x.name} · ${num(x.qty)||1}대`),sum(e.map(x=>num(x.qty)||1)),false]);
+  add('견적서',e.map(x=>{const k='fanest_'+x.name.replace(/[\s.]/g,'_');return[`${x.name} · ${num(x.qty)||1}대`,'prep.matOk.'+k,P.matOk[k]]}),e.map(x=>num(x.qty)||1));
   return R}
-function fanBox(s){const R=fanSrc(s);if(!R.length)return'';const a=R[0],o=R.slice(1),bad=a[2]!=null&&o.filter(x=>x[2]!=null&&x[2]!==a[2]);
-  return`<div class="pmf"><b>실링팬${a[2]!=null?' '+a[2]+'대':''}${a[3]?' <i>챙김</i>':''}</b>${a[1].map(t=>`<p>${esc(t.replace(/ · (\d+대)$/,'\u00a0·\u00a0$1'))}</p>`).join('')}${o.filter(x=>x[1].join()!==a[1].join()).map(x=>`<small>${x[0]}: ${esc(x[1].join(' / '))}</small>`).join('')}${bad&&bad.length?`<small class="bad">${bad.map(x=>`${x[0]}에는 ${x[2]}대`).join(', ')}로 적혀 있어요. 수량을 확인해 주세요.</small>`:''}</div>`}
-/* 실링팬을 뺀 나머지는 남은 것만 짧게 */
-function pmRest(s){const L=packList(s).filter(x=>!/^prep\.matOk\.fan/.test(x.k)&&!(x.g==='시공 준비'&&/^실링팬/.test(x.t))&&!FAN.test(x.t)),left=L.filter(x=>!x.ok),th=thHas(thOf(s))&&thGroup(thOf(s)).map(([p,r])=>`온도조절기 ${p||''} ${r.length}개`.replace(/ +/g,' '));
-  const t=[...(th||[]),...left.map(x=>glCut(x.t,26))];if(!t.length)return L.length?'<p class="pmr">나머지는 모두 챙겼어요.</p>':'';
-  return`<p class="pmr">${t.slice(0,12).map(esc).join(', ')}${t.length>12?` 외 ${t.length-12}개`:''}</p>${L.length>left.length?`<p class="note">${L.length-left.length}개는 챙겼어요.</p>`:''}`}
+const pmCk=(s,k,ok,cls,txt)=>RO()?'':`<button class="${cls}${ok?' on':''}" data-act="pmck" data-i="${esc(s.id)}" data-k="${esc(k)}" aria-pressed="${!!ok}">${txt}</button>`;
+function fanBox(s){const R=fanSrc(s);if(!R.length)return'';const a=R[0],o=R.slice(1),bad=a.q!=null?o.filter(x=>x.q!=null&&x.q!==a.q):[],txt=x=>x.L.map(l=>l[0]).join(' / '),all=a.L.every(l=>l[2]);
+  return`<div class="pmf${all?' done':''}"><b>실링팬${a.q!=null?' '+a.q+'대':''}${all?' <i>모두 준비됨</i>':''}</b>${a.L.map(([t,k,ok])=>`<div class="pmfl"><p>${esc(t.replace(/ · (\d+대)$/,'\u00a0·\u00a0$1'))}</p>${pmCk(s,k,ok,'btn sm pmk',ok?'✓ 준비됨':'준비 체크')}</div>`).join('')}${o.filter(x=>txt(x)!==txt(a)).map(x=>`<small>${x.n}: ${esc(txt(x))}</small>`).join('')}${bad.length?`<small class="bad">${bad.map(x=>`${x.n}에는 ${x.q}대`).join(', ')}로 적혀 있어요. 수량을 확인해 주세요.</small>`:''}</div>`}
+/* 실링팬을 뺀 나머지는 짧게. 누르면 준비됨으로 바뀐다 */
+function pmRest(s){const L=packList(s).filter(x=>!/^prep\.matOk\.fan/.test(x.k)&&!(x.g==='시공 준비'&&/^실링팬/.test(x.t))&&!FAN.test(x.t)),M=s.prep.matOk;
+  if(thHas(thOf(s)))thGroup(thOf(s)).forEach(([p,r])=>{const k='th_'+(p||'').replace(/[\s.]/g,'_');L.push({t:`온도조절기 ${p?p+' ':''}${r.length}개`,k:'prep.matOk.'+k,ok:M[k]})});
+  if(!L.length)return'';const n=L.filter(x=>x.ok).length;L.sort((a,b)=>!!a.ok-!!b.ok);
+  return`<div class="chipw pmc">${L.map(x=>RO()?`<span class="chp${x.ok?' on':''}">${x.ok?'✓ ':''}${esc(glCut(x.t,26))}</span>`:pmCk(s,x.k,x.ok,'chp',(x.ok?'✓ ':'')+esc(glCut(x.t,26)))).join('')}</div>${n?`<p class="note">${L.length}개 가운데 ${n}개 준비됨</p>`:''}`}
 let pmY=0,pmM=0;
 function pmList(){const ym=`${pmY}-${String(pmM+1).padStart(2,'0')}`,t0=today(),L=[];
   for(const s of Object.values(S.sites)){const a=s.sched.start,z=s.sched.end&&s.sched.end>a?s.sched.end:a;
     if(a&&a.slice(0,7)<=ym&&z.slice(0,7)>=ym)L.push({s,d:a,z,k:'시공',h:fanBox(s)+pmRest(s)});
     s.closes.forEach((c,i)=>{if((c.date||'').startsWith(ym))L.push({s,d:c.date,z:c.date,k:`${i+2}차 시공`,h:(t=>t?`<p class="pmr">${esc(glCut(t,120))}</p>`:'')([c.memo,i?'':finText(s)].filter(Boolean).join('\n'))})})}
-  const row=x=>`<button class="pm${x.z<t0?' off':''}" data-act="pmgo" data-i="${esc(x.s.id)}" data-v="${x.k==='시공'?'prep':'second'}"><span class="pmd">${esc(dt(x.d))}${x.z>x.d?' ~ '+esc(md(x.z)):''} ${esc(x.k)}${x.d>=t0?` <i>${x.d===t0?'오늘':Math.round((pd(x.d)-pd(t0))/864e5)+'일 뒤'}</i>`:''}</span><b class="pmn">${esc(evApt(x.s.info.address,x.s.name,x.s.info.phone))}</b>${x.h||'<p class="note">아직 적은 준비 품목이 없어요.</p>'}</button>`;
-  L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);const up=L.filter(x=>x.z>=t0),old=L.filter(x=>x.z<t0),fan=up.reduce((n,x)=>n+(x.k==='시공'&&(fanSrc(x.s)[0]||[])[2]||0),0);
+  const row=x=>`<div class="pm${x.z<t0?' off':''}"><button class="pmg" data-act="pmgo" data-i="${esc(x.s.id)}" data-v="${x.k==='시공'?'prep':'second'}"><span class="pmd">${esc(dt(x.d))}${x.z>x.d?' ~ '+esc(md(x.z)):''} ${esc(x.k)}${x.d>=t0?` <i>${x.d===t0?'오늘':Math.round((pd(x.d)-pd(t0))/864e5)+'일 뒤'}</i>`:''}</span><b class="pmn">${esc(evApt(x.s.info.address,x.s.name,x.s.info.phone))} ›</b></button>${x.h||'<p class="note">아직 적은 준비 품목이 없어요.</p>'}</div>`;
+  L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);const up=L.filter(x=>x.z>=t0),old=L.filter(x=>x.z<t0),fan=up.reduce((n,x)=>n+(x.k==='시공'&&(fanSrc(x.s)[0]||{}).q||0),0);
   return`<div class="pmh"><button class="btn sm" data-act="pmm" data-i="-1" aria-label="이전 달">‹</button><h2>${pmM+1}월 준비할 것</h2><button class="btn sm" data-act="pmm" data-i="1" aria-label="다음 달">›</button></div>${fan?`<p class="note" style="text-align:center">남은 시공에 실링팬 모두 ${fan}대</p>`:''}${up.map(row).join('')}${old.length?`<h3>지난 시공</h3>${old.map(row).join('')}`:''}${L.length?'':`<p class="note" style="text-align:center">이 달에 잡힌 시공이 없어요.</p>`}`}
 const pmBtn=cls=>`<button class="btn ${cls} sm" data-act="pmon">준비</button>`;
 ['pmon','pmm','pmgo'].forEach(k=>LOOK.add(k));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='pmon'){const d=view==='site'&&pd(cur.sched.start)||(view==='sched'?new Date(calY,calM,1):pd(today()));pmY=d.getFullYear();pmM=d.getMonth();sheet(`<div id="pml">${pmList()}</div><div class="acts full"><button class="btn" data-act="close">닫기</button></div>`)}
   else if(a==='pmm'){const d=new Date(pmY,pmM+ +b.dataset.i,1);pmY=d.getFullYear();pmM=d.getMonth();document.getElementById('pml').innerHTML=pmList()}
+  else if(a==='pmck'){const s=S.sites[b.dataset.i],k=b.dataset.k;if(!s)return;const v=!getP(s,k),fan=x=>x.L.some(l=>l[1]===k);setP(s,k,v);
+    /* 같은 실링팬이 여러 곳에 적혀 있으면 준비사항 쪽 체크도 함께 맞춘다 */
+    const R=fanSrc(s);if(R[0]&&fan(R[0])){const all=R[0].L.every(l=>l[2]);R.slice(1).forEach(x=>x.L.forEach(l=>setP(s,l[1],all)))}
+    save('sites',s);const box=document.querySelector('.sheet>div'),y=box.scrollTop;document.getElementById('pml').innerHTML=pmList();box.scrollTop=y;if(view==='site'&&cur.id===s.id)rePanel()}
   else if(a==='pmgo'){closeSheet();tab=b.dataset.v;pSub='pick';const h='#site-'+b.dataset.i;if(location.hash===h){rSite();window.scrollTo(0,0)}else location.hash=h}});
 /* ---------- 달력 하나로 시작일·마감일 고르기 ----------
    첫 번째로 누른 날이 시작일, 그 뒤의 날을 누르면 마감일. 하루면 시작일만 누르면 된다.
