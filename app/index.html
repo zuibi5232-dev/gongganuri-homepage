@@ -519,6 +519,7 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 @media(max-width:520px){.mcal .cwk .ec{padding:2px 2px;margin:0 1px;letter-spacing:-.05em}}
 .cam{display:grid;margin-bottom:12px;grid-template-columns:1fr 1fr;gap:8px}.cam .up{margin:0}.cam .cma{grid-column:1/-1}@media(hover:hover) and (pointer:fine){.cam .cmb{display:none}}.vth{position:relative;border:0;padding:0;width:100%;cursor:pointer;color:inherit}.vth i{position:absolute;left:8px;bottom:8px;background:#1b1a17;color:#fff;font-style:normal;font-size:13px;padding:3px 8px;border-radius:6px}.vbig{width:100%;max-height:70vh;background:#000;border-radius:8px}.shr{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;margin-top:8px;height:auto;padding:10px 14px;white-space:normal}#shl{max-height:50vh;overflow:auto;margin:10px 0}
 .eg{background:var(--soft);border-radius:10px;padding:12px 14px;margin:8px 0}.eg p{margin:4px 0 0}.eg .acts{margin-top:10px}.eg .bad{color:var(--red,#b3261e);font-weight:700}
+.pmh{display:flex;align-items:center;justify-content:space-between;gap:10px}.pmh h2{margin:0}.pm{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:16px 0;cursor:pointer}.pm.off{opacity:.55}.pmd{display:block;font-weight:700}.pmd i{font-style:normal;font-weight:400;font-size:14px;margin-left:4px}.pmn{display:block;font-size:19px;margin-top:2px}.pm p{margin:8px 0 0}.pmf{border:2px solid var(--acc);border-radius:10px;padding:10px 12px;margin-top:10px}.pmf b{font-size:18px}.pmf b i{font-style:normal;font-size:14px;font-weight:400}.pmf p{margin:4px 0 0;font-size:17px}.pmf small{display:block;margin-top:6px;font-size:14px}.pmf .bad{color:#b3261e;font-weight:700}
 [hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:#1d1c1a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate h1{font-size:26px;margin:14px 0 6px}#gate p{color:#cfcabf;margin:0 0 20px}#gate .btn{min-width:240px;min-height:52px;font-size:17px}@media(max-width:480px){.top h1{font-size:22px;white-space:nowrap}}
 </style>
 </head>
@@ -836,7 +837,7 @@ function monthCells(y,m){const first=new Date(y,m,1),start=new Date(y,m,1-first.
 function rSched(){const ev=evts(),by={};ev.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));const t0=today();const cells=monthCells(calY,calM);gmeLoad(ymd(cells[0]),ymd(cells[cells.length-1]));const dayEv=by[selDay]||[];
 const cal=`<div class="mh"><button class="btn sm" data-act="mon" data-i="-1" aria-label="이전 달">‹</button><b>${calY}년 ${calM+1}월</b><button class="btn sm" data-act="mon" data-i="1" aria-label="다음 달">›</button></div>${monthHTML(calY,calM,by,'day',t0,selDay,evCal)}`;
 const lg=`<div class="lg">${(TEAM()?[['w','시공'],['t','온도조절기'],['y','2차시공'],['as','A/S']]:[['c','상담'],['w','시공'],['t','온도조절기'],['p','입금'],['pt','협력'],['as','A/S'],['y','2차'],['me','개인']]).map(([k,n])=>`<span><i class="ec k-${k}">${n}</i></span>`).join('')}</div>`;
-$app.innerHTML=`<div class="top">${topRow('스케줄',TEAM()?'시공·2차시공·A/S':'상담·시공·결제·협력업체·A/S·개인',RO()?'':'<button class="btn acc" data-act="qknew">+ 일정 등록</button>')}</div><div class="sec sgrid"><div>${cal}${lg}</div><div><h2 style="margin-top:14px">${esc(dlabel(selDay))}</h2>${dayEv.length?dayEv.map(evRow).join(''):'<p class="note">일정이 없어요.</p>'}
+$app.innerHTML=`<div class="top">${topRow('스케줄',TEAM()?'시공·2차·A/S':'날짜를 누르면 일정','<button class="btn ghost" data-act="pmon">준비</button>'+(RO()?'':'<button class="btn acc" data-act="qknew">+ 일정 등록</button>'))}</div><div class="sec sgrid"><div>${cal}${lg}</div><div><h2 style="margin-top:14px">${esc(dlabel(selDay))}</h2>${dayEv.length?dayEv.map(evRow).join(''):'<p class="note">일정이 없어요.</p>'}
 ${RO()?'':`<h2 style="margin-top:22px">구글캘린더</h2><label class="sw"><input type="checkbox" id="gauto"${gOn?' checked':''}> 현장 일정이 바뀌면 자동으로 반영</label><div class="acts"><button class="btn ink" data-act="gall">모든 현장 지금 반영</button></div><p class="note">상담(쇼룸·현장), 시공, 온도조절기, 2차시공, 받을 돈, 협력업체, A/S, 개인 일정이 올라가요. 앱에서 지우면 캘린더에서도 지워져요.</p>`}</div></div>`}
 
 /* ---------- 운영관리 ---------- */
@@ -1054,7 +1055,7 @@ function cnt(k){const s=cur,pk=packList(s);return{consult:s.after.filter(x=>!x.d
 function roPrep(s){const p=s.prep,li=(a,b)=>`<div class="ln"><span>${esc(a)}</span><b>${esc(b)}</b></div>`,w=p.work.filter(x=>x.on);return box('시공 준비',w.map(x=>li(x.k,[x.qty,x.t].filter(Boolean).join(' · ')||'있음')).join('')||none('고른 작업이 없어요.'))+PCATS.map(c=>{const L=p.items.filter(x=>x.cat===c&&x.done);return L.length?box(c==='기타'?'기타 품목':c,L.map(x=>li(x.t,[x.txt,x.qty].filter(Boolean).join(' · ')||'필요')).join('')):''}).join('')}
 function rSite(){
   if(!T[tab])tab='book';if(TEAM()&&!TABS_ON().some(([k])=>k===tab))tab='prep';const s=cur,g=stageOf(s);
-  $app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#home">← 홈</a><span style="flex:1"></span><span class="ld">${RO()?'보기 전용':''}</span><button class="btn ghost sm" data-act="mailask">이메일</button>${saveBtn()}<button class="btn ghost sm" data-act="delask">삭제</button></div>
+  $app.innerHTML=`<div class="dtop"><div class="row"><a class="btn ghost sm" href="#home">← 홈</a><span style="flex:1"></span><span class="ld">${RO()?'보기 전용':''}</span>${pmBtn('ghost')}${saveBtn()}<button class="btn ghost sm" data-act="delask">삭제</button></div>
 <div style="display:flex;align-items:flex-end;gap:12px"><input class="nm" style="min-width:0" data-k="name" value="${esc(s.name)}" placeholder="현장명 (예: 래미안 101동 1203호)" aria-label="현장명">${!TEAM()&&s.name===fmtPh(s.info.phone)?smsBtn(s.info.phone):''}</div><div class="hd1">시공 ${esc(schedTxt(s))}</div>${TEAM()||!digits(s.info.phone)||s.name===fmtPh(s.info.phone)?'':`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px"><b style="font-size:18px">${esc(fmtPh(s.info.phone))}</b>${smsBtn(s.info.phone)}</div>`}${quick(s.info.phone,s.info.address)}
 <div class="steps">${STAGES.map((n,i)=>TEAM()&&(!i||i===4)?'':i===g&&!TEAM()?`<button class="cur" data-act="tab" data-k2="${STAGE_TAB[i]}">${n}</button>`:`<span class="${i===g?'cur':i<g?'past':''}">${n}</span>`).join('')}</div></div>
 <nav class="tabs" id="tabs"${TEAM()?' style="grid-template-columns:repeat(3,minmax(0,1fr))"':''}>${TABS_ON().map(([k,l])=>`<button class="tab${k===tab?' on':''}${k==='field'&&isToday(s)?' today':''}" data-act="tab" data-k2="${k}">${l}<sup>${cnt(k)}</sup></button>`).join('')}</nav><div class="sec" id="panel">${T[tab]()}</div>`;grow()}
@@ -1669,6 +1670,42 @@ function packGl(s){const L=packList(s).filter(x=>x.g==='조명·센서');return 
 const prepTop=s=>RO()?'':`<section class="bx glb"><div class="bh"><h2>한눈에 보기</h2><span class="note">챙긴 것은 체크</span></div><div data-live="pgl">${prepGl(s)}</div></section>`;
 Object.assign(LV,{bgl:()=>bookGl(cur),pgl:()=>prepGl(cur),pkl:()=>packGl(cur)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="jump"]');if(!b)return;const t=b.dataset.k2.slice(1),x=[...document.querySelectorAll('#panel>.bx h2')].find(h=>h.textContent.startsWith(t));if(x){const y=x.closest('.bx').getBoundingClientRect().top+window.scrollY-(document.getElementById('tabs').offsetHeight+12);window.scrollTo({top:y,behavior:'smooth'})}});
+/* ---------- [준비]: 보고 있는 달에 준비할 것을 시공 날짜별로 ----------
+   사용자 결정: 품목은 약식으로, 실링팬은 정확하게(위치·제품·수량을 줄이지 않고) */
+const FAN=/실링\s*팬|시링\s*팬|씰링\s*팬/;
+/* 실링팬이 적힌 곳마다 [어디, 줄들, 대수(모르면 null), 챙겼는지]. 앞에 있을수록 자세한 곳 */
+function fanSrc(s){const n1=t=>{const m=/(\d+)\s*(대|개)/.exec(t);return m?+m[1]:null},sum=a=>a.some(x=>x==null)?null:a.reduce((x,y)=>x+y,0),R=[];
+  const f=s.mat.fans.filter(x=>x.prod||x.room);
+  if(f.length)R.push(['사용자재',f.map(x=>[x.room||'위치 미입력',x.prod||'제품 미입력',(num(x.qty)||1)+'대'].join(' · ')),sum(f.map(x=>num(x.qty)||1)),f.every(x=>s.prep.matOk['fan'+x.id])]);
+  const w=s.prep.work.filter(x=>x.k==='실링팬'&&x.on);
+  if(w.length)R.push(['시공 준비',w.map(x=>[x.t.trim()||'제품 미입력',x.qty?x.qty+(/^\d+$/.test(x.qty)?'대':''):n1(x.t)==null?'수량 미입력':''].filter(Boolean).join(' · ')),sum(w.map(x=>x.qty?num(x.qty):n1(x.t))),w.every(x=>x.ok)]);
+  const m=s.musts.filter(x=>FAN.test(x.t));
+  if(m.length)R.push(['필수 사항',m.map(x=>x.t.trim()),sum(m.map(x=>n1(x.t))),m.every(x=>x.done)]);
+  const i=s.prep.items.filter(x=>x.done&&FAN.test(x.t+' '+(x.txt||'')));
+  if(i.length)R.push(['준비 품목',i.map(x=>[x.t,x.txt,x.qty].filter(Boolean).join(' · ')),sum(i.map(x=>x.qty?num(x.qty):null)),i.every(x=>x.ok)]);
+  const e=s.est.items.filter(x=>FAN.test(x.name)&&!/설치|시공비|타공|보강|철거|인건비/.test(x.name));
+  if(e.length)R.push(['견적서',e.map(x=>`${x.name} · ${num(x.qty)||1}대`),sum(e.map(x=>num(x.qty)||1)),false]);
+  return R}
+function fanBox(s){const R=fanSrc(s);if(!R.length)return'';const a=R[0],o=R.slice(1),bad=a[2]!=null&&o.filter(x=>x[2]!=null&&x[2]!==a[2]);
+  return`<div class="pmf"><b>실링팬${a[2]!=null?' '+a[2]+'대':''}${a[3]?' <i>챙김</i>':''}</b>${a[1].map(t=>`<p>${esc(t.replace(/ · (\d+대)$/,'\u00a0·\u00a0$1'))}</p>`).join('')}${o.filter(x=>x[1].join()!==a[1].join()).map(x=>`<small>${x[0]}: ${esc(x[1].join(' / '))}</small>`).join('')}${bad&&bad.length?`<small class="bad">${bad.map(x=>`${x[0]}에는 ${x[2]}대`).join(', ')}로 적혀 있어요. 수량을 확인해 주세요.</small>`:''}</div>`}
+/* 실링팬을 뺀 나머지는 남은 것만 짧게 */
+function pmRest(s){const L=packList(s).filter(x=>!/^prep\.matOk\.fan/.test(x.k)&&!(x.g==='시공 준비'&&/^실링팬/.test(x.t))&&!FAN.test(x.t)),left=L.filter(x=>!x.ok),th=thHas(thOf(s))&&thGroup(thOf(s)).map(([p,r])=>`온도조절기 ${p||''} ${r.length}개`.replace(/ +/g,' '));
+  const t=[...(th||[]),...left.map(x=>glCut(x.t,26))];if(!t.length)return L.length?'<p class="pmr">나머지는 모두 챙겼어요.</p>':'';
+  return`<p class="pmr">${t.slice(0,12).map(esc).join(', ')}${t.length>12?` 외 ${t.length-12}개`:''}</p>${L.length>left.length?`<p class="note">${L.length-left.length}개는 챙겼어요.</p>`:''}`}
+let pmY=0,pmM=0;
+function pmList(){const ym=`${pmY}-${String(pmM+1).padStart(2,'0')}`,t0=today(),L=[];
+  for(const s of Object.values(S.sites)){const a=s.sched.start,z=s.sched.end&&s.sched.end>a?s.sched.end:a;
+    if(a&&a.slice(0,7)<=ym&&z.slice(0,7)>=ym)L.push({s,d:a,z,k:'시공',h:fanBox(s)+pmRest(s)});
+    s.closes.forEach((c,i)=>{if((c.date||'').startsWith(ym))L.push({s,d:c.date,z:c.date,k:`${i+2}차 시공`,h:(t=>t?`<p class="pmr">${esc(glCut(t,120))}</p>`:'')([c.memo,i?'':finText(s)].filter(Boolean).join('\n'))})})}
+  const row=x=>`<button class="pm${x.z<t0?' off':''}" data-act="pmgo" data-i="${esc(x.s.id)}" data-v="${x.k==='시공'?'prep':'second'}"><span class="pmd">${esc(dt(x.d))}${x.z>x.d?' ~ '+esc(md(x.z)):''} ${esc(x.k)}${x.d>=t0?` <i>${x.d===t0?'오늘':Math.round((pd(x.d)-pd(t0))/864e5)+'일 뒤'}</i>`:''}</span><b class="pmn">${esc(evApt(x.s.info.address,x.s.name,x.s.info.phone))}</b>${x.h||'<p class="note">아직 적은 준비 품목이 없어요.</p>'}</button>`;
+  L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);const up=L.filter(x=>x.z>=t0),old=L.filter(x=>x.z<t0),fan=up.reduce((n,x)=>n+(x.k==='시공'&&(fanSrc(x.s)[0]||[])[2]||0),0);
+  return`<div class="pmh"><button class="btn sm" data-act="pmm" data-i="-1" aria-label="이전 달">‹</button><h2>${pmM+1}월 준비할 것</h2><button class="btn sm" data-act="pmm" data-i="1" aria-label="다음 달">›</button></div>${fan?`<p class="note" style="text-align:center">남은 시공에 실링팬 모두 ${fan}대</p>`:''}${up.map(row).join('')}${old.length?`<h3>지난 시공</h3>${old.map(row).join('')}`:''}${L.length?'':`<p class="note" style="text-align:center">이 달에 잡힌 시공이 없어요.</p>`}`}
+const pmBtn=cls=>`<button class="btn ${cls} sm" data-act="pmon">준비</button>`;
+['pmon','pmm','pmgo'].forEach(k=>LOOK.add(k));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='pmon'){const d=view==='site'&&pd(cur.sched.start)||(view==='sched'?new Date(calY,calM,1):pd(today()));pmY=d.getFullYear();pmM=d.getMonth();sheet(`<div id="pml">${pmList()}</div><div class="acts full"><button class="btn" data-act="close">닫기</button></div>`)}
+  else if(a==='pmm'){const d=new Date(pmY,pmM+ +b.dataset.i,1);pmY=d.getFullYear();pmM=d.getMonth();document.getElementById('pml').innerHTML=pmList()}
+  else if(a==='pmgo'){closeSheet();tab=b.dataset.v;pSub='pick';const h='#site-'+b.dataset.i;if(location.hash===h){rSite();window.scrollTo(0,0)}else location.hash=h}});
 /* ---------- 달력 하나로 시작일·마감일 고르기 ----------
    첫 번째로 누른 날이 시작일, 그 뒤의 날을 누르면 마감일. 하루면 시작일만 누르면 된다.
    key가 's:'로 시작하면 지금 화면 자료의 자리(시작/마감), 'i:'면 입력 창 안 숨은 칸의 id 두 개다. 마감 자리가 비면 하루만 고른다 */
