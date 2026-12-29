@@ -535,6 +535,11 @@ body[data-view=settings] .sec>*,body[data-view=ops] .sec>*,body[data-view=trash]
 .pmf.done{border-color:#5fd07f}.pmfl{display:flex;align-items:center;gap:10px;justify-content:space-between}.pmfl p{min-width:0}.pmfl+.pmfl{margin-top:4px}.pmk{flex:none;min-height:44px}.pmk.on,.pmc .chp.on{background:#5fd07f;border-color:#5fd07f;color:#0c3318}.pmc{margin-top:10px}
 .hin{background:none;border:0;border-bottom:1px solid #4a4640;border-radius:0;color:#fff;font:inherit;font-size:16px;min-height:44px;padding:0 2px;flex:1 1 0;min-width:0}.hin.b{font-size:18px;font-weight:700;flex:0 1 9.5em}.hin::placeholder{color:#9b958a;font-weight:400}.hin:focus{outline:0;border-bottom-color:var(--acc)}
 @media(min-width:700px){.hin{field-sizing:content;flex:0 1 auto;min-width:9em;max-width:calc(100% - 54px)}}
+.pr{display:flex;align-items:flex-start;gap:12px;width:100%;box-sizing:border-box;padding:11px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;min-height:48px}button.pr{cursor:pointer}.pr input{width:24px;height:24px;flex:none;margin:0;accent-color:#1b1a17}.pr>i{flex:none;width:24px;height:24px;box-sizing:border-box;border:2px solid #8d877c;border-radius:6px;font-style:normal;font-weight:700;font-size:15px;line-height:20px;text-align:center}.pr.on>i{background:#5fd07f;border-color:#5fd07f;color:#0c3318}.prn{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.prn b{display:block;font-size:17px;line-height:1.4;white-space:pre-line}.prn small{display:block;font-size:15px;line-height:1.45;color:var(--mut);white-space:pre-line}.pr em{flex:0 1 auto;max-width:48%;font-style:normal;font-weight:700;font-size:17px;line-height:1.4;text-align:right}.pr em.no{color:#b3261e;font-size:15px}.pr.on .prn b,.pr.on em{color:var(--mut);text-decoration:line-through}
+.prw{background:var(--panel);border-radius:10px;padding:10px 12px;margin-top:12px}.prw b{font-size:15px}.prw p{margin:2px 0 0;font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
+.prg{margin-top:12px}.prg h4{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--mut)}
+.pmw{margin:22px 0 0;font-weight:700;font-size:15px;color:var(--mut)}.pmw span{font-weight:400}.pmday{margin-top:10px}.pmday h3{display:flex;align-items:baseline;gap:6px;margin:0;padding:10px 12px;border-radius:10px;background:#1b1a17;color:#fff;font-size:18px;font-weight:500}.pmday h3 b{font-weight:700}.pmday h3 span{margin-left:auto;font-size:15px}.pmday h3.t{background:var(--acc);color:#1b1a17}.pmday .pm{border-top:0;padding:14px 0}.pmday .pm+.pm{border-top:2px solid var(--line)}.pmday .pmg{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.pmday .pmn{margin:0;font-size:20px}.pmk2{font-size:15px}.pmday .pmg .note{margin:0 0 0 auto}
+.pmold{margin-top:22px}.pmold summary{padding:12px 0;font-weight:700;cursor:pointer}
 [hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:99;background:#1d1c1a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#gate[hidden]{display:none}#gate h1{font-size:26px;margin:14px 0 6px}#gate p{color:#cfcabf;margin:0 0 20px}#gate .btn{min-width:240px;min-height:52px;font-size:17px}@media(max-width:480px){.top h1{font-size:22px;white-space:nowrap}}
 </style>
 </head>
@@ -1253,9 +1258,9 @@ ptB(){
 
 second(){
   const s=cur;
-  return(s.closes.length?s.closes.map((c,j)=>box(`${j+2}차시공`,`<div class="grid two2">${fld('날짜',`closes.${j}.date`,c.date,{t:'date'})}${fld('시간',`closes.${j}.time`,c.time,{t:'time'})}${area('할 일',`closes.${j}.memo`,c.memo,'1차에 못 끝낸 내용')}</div>`,del('closes',j))).join(''):none('2차시공이 없어요.'))
+  return`<section class="bx glb" data-live="fgl">${finTop(s)}</section>`+(s.closes.length?s.closes.map((c,j)=>box(`${j+2}차시공`,`<div class="grid two2">${fld('날짜',`closes.${j}.date`,c.date,{t:'date'})}${fld('시간',`closes.${j}.time`,c.time,{t:'time'})}${area('할 일',`closes.${j}.memo`,c.memo,'1차에 못 끝낸 내용')}</div>`,del('closes',j))).join(''):none('2차시공 날짜가 없어요.'))
   +`<div class="acts full" style="margin:0 0 16px"><button class="btn" data-act="cladd">+ ${s.closes.length+2}차시공 추가</button><button class="btn ink" data-act="gsync">구글캘린더에 반영</button></div>`
-  +box('준비품목',T.finishB())},
+  +box('준비품목 추가·고치기',T.finishB())},
 
 finish(){
   const s=cur,t=totals(s);
@@ -1894,19 +1899,53 @@ function fanSrc(s){const n1=t=>{const m=/(\d+)\s*(대|개)/.exec(t);return m?+m[
 const pmCk=(s,k,ok,cls,txt)=>RO()?'':`<button class="${cls}${ok?' on':''}" data-act="pmck" data-i="${esc(s.id)}" data-k="${esc(k)}" aria-pressed="${!!ok}">${txt}</button>`;
 function fanBox(s){const R=fanSrc(s);if(!R.length)return'';const a=R[0],o=R.slice(1),bad=a.q!=null?o.filter(x=>x.q!=null&&x.q!==a.q):[],txt=x=>x.L.map(l=>l[0]).join(' / '),all=a.L.every(l=>l[2]);
   return`<div class="pmf${all?' done':''}"><b>실링팬${a.q!=null?' '+a.q+'대':''}${all?' <i>모두 준비됨</i>':''}</b>${a.L.map(([t,k,ok])=>`<div class="pmfl"><p>${esc(t.replace(/ · (\d+대)$/,'\u00a0·\u00a0$1'))}</p>${pmCk(s,k,ok,'btn sm pmk',ok?'✓ 준비됨':'준비 체크')}</div>`).join('')}${o.filter(x=>txt(x)!==txt(a)).map(x=>`<small>${x.n}: ${esc(txt(x))}</small>`).join('')}${bad.length?`<small class="bad">${bad.map(x=>`${x.n}에는 ${x.q}대`).join(', ')}로 적혀 있어요. 수량을 확인해 주세요.</small>`:''}</div>`}
-/* 실링팬을 뺀 나머지는 짧게. 누르면 준비됨으로 바뀐다 */
-function pmRest(s){const L=packList(s).filter(x=>!/^prep\.matOk\.fan/.test(x.k)&&!(x.g==='시공 준비'&&/^실링팬/.test(x.t))&&!FAN.test(x.t)),M=s.prep.matOk;
-  if(thHas(thOf(s)))thGroup(thOf(s)).forEach(([p,r])=>{const k='th_'+(p||'').replace(/[\s.]/g,'_');L.push({t:`온도조절기 ${p?p+' ':''}${r.length}개`,k:'prep.matOk.'+k,ok:M[k]})});
-  if(!L.length)return'';const n=L.filter(x=>x.ok).length;L.sort((a,b)=>!!a.ok-!!b.ok);
-  return`<div class="chipw pmc">${L.map(x=>RO()?`<span class="chp${x.ok?' on':''}">${x.ok?'✓ ':''}${esc(glCut(x.t,26))}</span>`:pmCk(s,x.k,x.ok,'chp',(x.ok?'✓ ':'')+esc(glCut(x.t,26)))).join('')}</div>${n?`<p class="note">${L.length}개 가운데 ${n}개 준비됨</p>`:''}`}
+/* ---------- 준비 품목 줄: 이름 · 어디/규격 · 수량을 칸을 나눠 보여준다 ----------
+   줄 하나는 {g 묶음, n 이름, d 규격·위치, q 수량, k 챙김 칸, ok}. 2차시공 탭과 [준비]가 같이 쓴다 */
+const qU=(q,u='개')=>{const t=String(q==null?'':q).trim();return/^\d+$/.test(t)?t+u:t};
+function prList(s){const R=packList(s).filter(x=>!/^prep\.matOk\.fan/.test(x.k)&&!(x.g==='시공 준비'&&/^실링팬/.test(x.t))&&!FAN.test(x.t)).map(x=>{
+    const r={g:x.g,k:x.k,ok:!!x.ok,n:x.t,d:(x.at||[]).join('\n'),q:''},o=/^prep\.(work|items)\./.test(x.k)?getP(s,x.k.replace(/\.ok$/,'')):null;
+    if(o)return/^prep\.work/.test(x.k)?{...r,n:o.k,d:o.t||'',q:qU(o.qty)}:{...r,n:o.t,d:o.txt||'',q:qU(o.qty)};
+    if(x.g==='조명·센서'){const t5=/^T5 (.+)$/.exec(x.t),m=/^(.*\S)\s+(\d+개|수량 미입력)$/.exec(x.t);/* 자리가 하나면 수량은 오른쪽에만 */
+      if((x.at||[]).length===1&&!/우물/.test(x.at[0]))r.d=t5?x.at[0].split(':')[0]:x.at[0].replace(/\s(\d+개|수량 미입력)$/,'');
+      if(t5)return{...r,n:'T5',q:t5[1]};if(m)return{...r,n:m[1],q:m[2]};if(/^싱크대 초슬림 /.test(x.t))return{...r,n:'싱크대 초슬림',q:x.t.slice(8)}}
+    return r});
+  if(thHas(thOf(s)))thGroup(thOf(s)).forEach(([p,L])=>{const k='prep.matOk.th_'+(p||'').replace(/[\s.]/g,'_');R.push({g:'온도조절기',n:p||'제품 미정',d:L.join(', '),q:L.length+'개',k,ok:!!getP(s,k)})});
+  return R}
+/* 2차시공 준비품목. 다 적지 않은 것도 무엇이 빠졌는지 보인다 */
+function finList(s){const R=s.finish.map((r,i)=>{const o={k:`finish.${i}.ok`,ok:!!r.ok,d:r.pos||''};
+    if(r.kind==='직접')return{...o,n:r.name||'품목 이름 미입력',d:'',q:qU(r.qty)||'수량 미입력'};
+    if(r.kind==='T5')return{...o,n:'T5',q:lenK(r.lens)||'개수 미입력'};
+    if(r.kind==='우물'){const c=SIDES.map(([k,n])=>{const x=lenK((r.sides||{})[k]);return x?n+' '+x:''}).filter(Boolean),t={};SIDES.forEach(([k])=>LENS.forEach(l=>{const q=num(((r.sides||{})[k]||{})[l])*(r.lines==='2'?2:1);if(q)t[l]=(t[l]||0)+q}));
+      return{...o,n:`우물조명 ${r.lines||1}줄`,d:[r.pos,...c].filter(Boolean).join('\n'),q:LENS.filter(l=>t[l]).map(l=>`${l} ${t[l]}개`).join(', ')||'개수 미입력'}}
+    return{...o,n:`다운라이트 ${r.type} ${r.size}${r.type==='멀티도트'?'':'인치'}`,q:qU(r.qty)||'수량 미입력'}});
+  if(s.mat.sink.slim)R.push({n:'싱크대 초슬림',d:'현장 준비에서 넘어옴',q:s.mat.sink.slim,k:'prep.matOk.slim',ok:!!s.prep.matOk.slim});
+  return R}
+const prIn=x=>`<span class="prn"><b>${esc(x.n)}</b>${x.d?`<small>${esc(x.d)}</small>`:''}</span>${x.q?`<em${/미입력/.test(x.q)?' class="no"':''}>${esc(x.q)}</em>`:''}`;
+/* 화면 안에서는 네모를 눌러 챙김 표시 */
+const prCk=x=>`<label class="pr${x.ok?' on':''}"><input type="checkbox" data-k="${esc(x.k)}" data-re="1"${x.ok?' checked':''} aria-label="${esc(x.n)} 챙김">${prIn(x)}</label>`;
+/* 창 안에서는 줄 전체가 버튼 */
+const prBt=(s,x)=>RO()?`<div class="pr${x.ok?' on':''}"><i>${x.ok?'✓':''}</i>${prIn(x)}</div>`:`<button class="pr${x.ok?' on':''}" data-act="pmck" data-i="${esc(s.id)}" data-k="${esc(x.k)}" aria-pressed="${x.ok}"><i>${x.ok?'✓':''}</i>${prIn(x)}</button>`;
+const lenK=l=>lensTxt(l).replace(/×(\d+)/g,' $1개');
+const prN=L=>L.length?`${L.filter(x=>x.ok).length}/${L.length} 챙김`:'';
+/* 2차시공 탭 맨 위 */
+function finTop(s){const L=finList(s),C=s.closes.map((c,j)=>({c,j})).filter(o=>o.c.date||(o.c.memo||'').trim());
+  return`<div class="bh"><h2>준비할 품목</h2><span class="note">${prN(L)}</span></div>${L.length?L.map(prCk).join(''):none('아직 없어요. 아래 준비품목에서 추가하면 여기에 모두 나와요.')}${C.map(({c,j})=>`<div class="prw"><b>${j+2}차시공 ${esc(dt(c.date,c.time))}</b>${(c.memo||'').trim()?`<p>${esc(c.memo.trim())}</p>`:''}</div>`).join('')}`}
+LV.fgl=()=>finTop(cur);
 let pmY=0,pmM=0;
+const pmGrp=(s,L)=>[...new Set(L.map(x=>x.g))].map(g=>`<div class="prg"><h4>${esc(g)}</h4>${L.filter(x=>x.g===g).map(x=>prBt(s,x)).join('')}</div>`).join('');
+const pmWk=d=>{const x=pd(d);x.setDate(x.getDate()-(x.getDay()+6)%7);return ymd(x)};
+/* 사용자 결정(2026-12-29): 요일(날짜)마다 그날 챙길 품목을 줄이지 않고 나열한다 */
 function pmList(){const ym=`${pmY}-${String(pmM+1).padStart(2,'0')}`,t0=today(),L=[];
   for(const s of Object.values(S.sites)){const a=s.sched.start,z=s.sched.end&&s.sched.end>a?s.sched.end:a;
-    if(a&&a.slice(0,7)<=ym&&z.slice(0,7)>=ym)L.push({s,d:a,z,k:'시공',h:fanBox(s)+pmRest(s)});
-    s.closes.forEach((c,i)=>{if((c.date||'').startsWith(ym))L.push({s,d:c.date,z:c.date,k:`${i+2}차 시공`,h:(t=>t?`<p class="pmr">${esc(glCut(t,120))}</p>`:'')([c.memo,i?'':finText(s)].filter(Boolean).join('\n'))})})}
-  const row=x=>`<div class="pm${x.z<t0?' off':''}"><button class="pmg" data-act="pmgo" data-i="${esc(x.s.id)}" data-v="${x.k==='시공'?'prep':'second'}"><span class="pmd">${esc(dt(x.d))}${x.z>x.d?' ~ '+esc(md(x.z)):''} ${esc(x.k)}${x.d>=t0?` <i>${x.d===t0?'오늘':Math.round((pd(x.d)-pd(t0))/864e5)+'일 뒤'}</i>`:''}</span><b class="pmn">${esc(evApt(x.s.info.address,x.s.name,x.s.info.phone))} ›</b></button>${x.h||'<p class="note">아직 적은 준비 품목이 없어요.</p>'}</div>`;
-  L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);const up=L.filter(x=>x.z>=t0),old=L.filter(x=>x.z<t0),fan=up.reduce((n,x)=>n+(x.k==='시공'&&(fanSrc(x.s)[0]||{}).q||0),0);
-  return`<div class="pmh"><button class="btn sm" data-act="pmm" data-i="-1" aria-label="이전 달">‹</button><h2>${pmM+1}월 준비할 것</h2><button class="btn sm" data-act="pmm" data-i="1" aria-label="다음 달">›</button></div>${fan?`<p class="note" style="text-align:center">남은 시공에 실링팬 모두 ${fan}대</p>`:''}${up.map(row).join('')}${old.length?`<h3>지난 시공</h3>${old.map(row).join('')}`:''}${L.length?'':`<p class="note" style="text-align:center">이 달에 잡힌 시공이 없어요.</p>`}`}
+    if(a&&a.slice(0,7)<=ym&&z.slice(0,7)>=ym)L.push({s,d:a,z,k:'시공',tm:s.sched.time||'',P:prList(s),fan:fanBox(s)});
+    s.closes.forEach((c,i)=>{if((c.date||'').startsWith(ym))L.push({s,d:c.date,z:c.date,k:`${i+2}차시공`,tm:c.time||'',P:finList(s).map(x=>({...x,g:'준비품목'})),memo:(c.memo||'').trim()})})}
+  const site=x=>`<div class="pm"><button class="pmg" data-act="pmgo" data-i="${esc(x.s.id)}" data-v="${x.k==='시공'?'prep':'second'}"><b class="pmn">${esc(evApt(x.s.info.address,x.s.name,x.s.info.phone))} ›</b><span class="pmk2">${esc([x.k,hm(x.tm),x.z>x.d?md(x.z)+'까지':''].filter(Boolean).join(' · '))}</span><span class="note">${prN(x.P)}</span></button>${x.memo?`<div class="prw"><b>할 일</b><p>${esc(x.memo)}</p></div>`:''}${x.fan||''}${pmGrp(x.s,x.P)}${x.P.length||x.fan||x.memo?'':'<p class="note">아직 적은 준비 품목이 없어요.</p>'}</div>`;
+  const days=A=>[...new Set(A.map(x=>x.d))].map(d=>{const n=Math.round((pd(d)-pd(t0))/864e5),x=pd(d),D=A.filter(y=>y.d===d);return`<section class="pmday"><h3 class="${n===0?'t':''}">${x.getMonth()+1}월 ${x.getDate()}일 <b>${'일월화수목금토'[x.getDay()]}요일</b><span>${n===0?'오늘':n===1?'내일':n>0?n+'일 뒤':''}</span></h3>${D.map(site).join('')}</section>`}).join('');
+  L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.tm||'99')<(b.tm||'99')?-1:1);const up=L.filter(x=>x.z>=t0),old=L.filter(x=>x.z<t0),fan=up.reduce((n,x)=>n+(x.k==='시공'&&(fanSrc(x.s)[0]||{}).q||0),0);
+  const w0=pmWk(t0),wk=[...new Set(up.map(x=>pmWk(x.d<t0?t0:x.d)))].map(w=>{const n=Math.round((pd(w)-pd(w0))/6048e5),e=pd(w);e.setDate(e.getDate()+6);return`<div class="pmw">${n===0?'이번 주':n===1?'다음 주':''} <span>${esc(md(w))} ~ ${esc(md(ymd(e)))}</span></div>${days(up.filter(x=>pmWk(x.d<t0?t0:x.d)===w))}`}).join('');
+  return`<div class="pmh"><button class="btn sm" data-act="pmm" data-i="-1" aria-label="이전 달">‹</button><h2>${pmM+1}월 준비할 것</h2><button class="btn sm" data-act="pmm" data-i="1" aria-label="다음 달">›</button></div>${RO()||!L.length?'':'<p class="note" style="text-align:center">챙긴 품목은 줄을 누르면 체크돼요</p>'}${fan?`<p class="note" style="text-align:center">남은 시공에 실링팬 모두 ${fan}대</p>`:''}${wk}${old.length?`<details class="pmold"${pmOld?' open':''}><summary>지난 시공 ${old.length}건</summary>${days(old)}</details>`:''}${L.length?'':`<p class="note" style="text-align:center">이 달에 잡힌 시공이 없어요.</p>`}`}
+let pmOld=false;
+document.addEventListener('toggle',e=>{if(e.target.className==='pmold')pmOld=e.target.open},true);
 const pmBtn=cls=>`<button class="btn ${cls} sm" data-act="pmon">준비</button>`;
 ['pmon','pmm','pmgo'].forEach(k=>LOOK.add(k));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
