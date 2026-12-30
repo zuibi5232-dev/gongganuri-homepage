@@ -35,14 +35,14 @@ window.GN=(()=>{
     tv3:{img:"img/tv/tv3.jpg",desc:"매립박스와 하단 간접조명, 선반을 조합한 시공입니다. 수평 선반과 은은한 빛으로 정돈된 거실을 연출합니다. 사운드바가 있다면 추천합니다.",spec:["TV 매립박스 제작 및 설치","전기 배선 및 UTP 통신선 포설","TV 벽면 하단 LED 간접조명","하단 선반 구조 제작 및 설치"]}
   };
   const DEFAULT={
-    ver:3,rev:20,
+    ver:3,rev:21,
     products:[
       P("w-sq","무몰딩 사각 우물조명","well-sq",650000),P("w-rd","무몰딩 라운드 우물조명","well-rd",750000),
       P("w-film","목공+필름 심플 우물조명","well-sq",600000),P("w-film-rd","목공+도배 라운드 우물조명","well-rd",850000),P("w-pvc","PVC 한방 라운드 우물조명","well-rd",490000),P("w-kitchen","주방 우물조명 (거실 동일 디자인)","well-sq",500000),P("w-kflat","우물천장 평탄화","well-sq",500000),
       P("spot","2인치 집중형 다운라이트","spot",25000,"개"),P("wide","2인치 확산형 다운라이트","wide",25000,"개"),P("multi","사각 멀티도트 일반형 (10구)","multi",80000,"개"),
       Object.assign(P("slim","2인치 슬림테 확산형 다운라이트","wide",25000,"개"),{pkgUse:true}),Object.assign(P("cob","2인치 COB 다운라이트","spot",25000,"개"),{pkgUse:true}),
       P("f-air","에어라트론 실링팬","fan",850000),P("f-radarc","루씨에어 레이더 커넥트","fan",600000),P("f-cessna","루씨에어 세스나 커넥트 CTC","fan",650000),P("f-kotara","루씨에어 코타라 CTC","fan",550000),P("f-radar3","루씨에어 레이더3 실링팬","fan",500000),
-      P("f-noble","로슬러 노블리프 실링팬","fan",380000),P("f-prime","로슬러 프라임3 실링팬","fan",280000),P("f-mook","비브르디 무크 실링팬","fan",250000),P("f-basic","비브르디 베이직 실링팬","fan",250000),P("f-egg","비브르디 에그 실링팬","fan",200000),P("f-own","고객 준비 실링팬 (설치만)","fan",0),
+      P("f-noble","로슬러 노블리프 실링팬","fan",380000),P("f-prime","로슬러 프라임3 실링팬","fan",280000),P("f-mook","비브르디 무크 실링팬","fan",230000),P("f-basic","비브르디 베이직 실링팬","fan",230000),P("f-egg","비브르디 에그 실링팬","fan",190000),P("f-own","고객 준비 실링팬 (설치만)","fan",0),
       P("cove","커튼박스 간접조명","bar",80000),P("shoe","신발장 간접조명 (센서형)","bar",80000),P("bath","화장실 간접조명 (센서형)","bar",70000),P("dress","드레스룸 간접조명 (센서형)","bar",350000),P("upper","싱크대 상부장 간접조명 (T3)","bar",80000),
       P("kwing","라인조명 날개형 · 주방 4m","line",750000),P("ktrim","라인조명 인쇼타입 · 주방 4m","line",1050000),P("hline","라인조명 인쇼타입 · 복도 8m 이하","line",1600000),
       Object.assign(P("tv1","일반형 TV 매립박스","tv",900000),TVX.tv1),Object.assign(P("tv2","간접조명형 TV 매립박스 (하부)","tv",1100000),TVX.tv2),Object.assign(P("tv3","간접조명+하단 선반형 TV 매립박스","tv",1200000),TVX.tv3)
@@ -232,6 +232,8 @@ window.GN=(()=>{
     if(!(v.rev>=19)){v.rev=19;const NM={"f-radarc":["레이더 커넥트","루씨에어 레이더 커넥트"],"f-cessna":["세스나 커넥트 CTC","루씨에어 세스나 커넥트 CTC"]};(v.products||[]).forEach(p=>{const n=NM[p.id];if(!n)return;if(p.name===n[0])p.name=n[1];if(!p.img||p.img==="img/lt/fan3.jpg")p.img="img/lt/"+FANIMG[p.id]+".jpg"})}
     /* rev 20: 세스나 커넥트 65만 (12-30 사용자) */
     if(!(v.rev>=20)){v.rev=20;(v.products||[]).forEach(p=>{if(p.id==="f-cessna"&&p.price===600000)p.price=650000})}
+    /* rev 21: 비브르디 무크·베이직 23만, 에그 19만 (12-30 사용자) */
+    if(!(v.rev>=21)){v.rev=21;const NP={"f-mook":[250000,230000],"f-basic":[250000,230000],"f-egg":[200000,190000]};(v.products||[]).forEach(p=>{const n=NP[p.id];if(n&&p.price===n[0])p.price=n[1]})}
     ["tiers","support","company","showroom","eventIntro","events","cases","paper"].forEach(k=>{if(v[k]==null)v[k]=clone(DEFAULT[k])});
     v.support=Object.assign(clone(DEFAULT.support),v.support);v.showroom=Object.assign(clone(DEFAULT.showroom),v.showroom);v.company=Object.assign(clone(DEFAULT.company),v.company);v.cases=Object.assign(clone(DEFAULT.cases),v.cases);
     v.packages.forEach((k,i)=>{if(!k.img){const d=DEFAULT.packages.find(x=>x.id===k.id);k.img=d?d.img:IMGS[i%IMGS.length]}});return v};
