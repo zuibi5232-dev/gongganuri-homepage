@@ -2145,7 +2145,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-post]'))cSub='p
   if(a==='evo'){e.preventDefault();evOpen(b.dataset.o,b.dataset.w,b.dataset.id)}else if(a==='evday')dayBack();else if(a==='evsave')evSave();
   else if(a==='evkd'&&EV){const v=b.dataset.k2,[k,i]=EV.ref.split('/'),o=S[k][i];if(!o)return;const same=v===evKind(o,EV.w,EV.id),no=same?'':evNo(o,EV.w,v);if(no){toast(no,4500);return}EV.nk=same?'':v;evkDraw()}
   else if(a==='evrm'&&EV){const v=b.dataset.k2;EV.rooms=TROOM.filter(x=>x===v?!EV.rooms.includes(v):EV.rooms.includes(x));evkDraw()}});
-/* ---------- 구매·준비 (2026-12-30 사용자 요청) ----------
+/* ---------- 구매 (2026-12-30 사용자 요청) ----------
+   화면 이름은 '구매'. 구글 일정 제목의 [구매·준비]는 위젯과 매일 알림이 찾는 표시라 그대로 둔다
    대표만 본다. 필요한 날짜와 내용만 적고, 적은 것은 창 맨 위에 날짜별로 보인다. 스케줄의 [준비] 옆 버튼으로 연다. 현장별 [준비]와는 따로다.
    저장: todos/buy-YYYY-MM(필요한 날짜의 달) = {id, kind:'buy', month, date:'그 달 마지막 날', items:[{id, d:'필요한 날짜', t:'내용', ok}]}
    달마다 구글 '민교 개인일정'의 마지막 날에 한 건으로 올라가고, 다른 프로젝트의 매일 알림이 그것을 읽는다. 제목·메모 모양을 바꾸지 말 것 */
@@ -2156,14 +2157,14 @@ const byGrp=L=>[...new Set(L.map(o=>o.d))].map(d=>[d,L.filter(o=>o.d===d)]);
 const byTtl=t=>{const n=(t.items||[]).filter(x=>!x.ok).length;return`[구매·준비] ${+t.month.slice(5)}월 · ${n?'남은 '+n+'개':'모두 챙김'}`};
 const byMemo=t=>byGrp((t.items||[]).map(x=>({x,d:byD(t,x)})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)).map(([d,L])=>rgD(d)+'\n'+L.map(o=>(o.x.ok?'☑ ':'☐ ')+o.x.t).join('\n')).join('\n\n');
 /* 스케줄 오른쪽 위 [준비] 옆 버튼. 달력에는 넣지 않는다(사용자 결정). 지났거나 오늘 필요한 것이 남아 있으면 개수를 보인다 */
-const byBtn=()=>{if(role!=='owner')return'';const n=byAll().filter(o=>!o.x.ok&&o.d<=today()).length;return`<button class="btn ghost" data-act="byopen">구매·준비${n?`<i class="bydot" aria-label="오늘까지 ${n}개 남음">${n}</i>`:''}</button>`};
+const byBtn=()=>{if(role!=='owner')return'';const n=byAll().filter(o=>!o.x.ok&&o.d<=today()).length;return`<button class="btn ghost" data-act="byopen">구매${n?`<i class="bydot" aria-label="오늘까지 ${n}개 남음">${n}</i>`:''}</button>`};
 const byRow=o=>`<div class="byr${o.x.ok?' on':''}" data-id="${esc(o.x.id)}" data-m="${o.m}"><input type="checkbox"${o.x.ok?' checked':''} aria-label="${esc(o.x.t)} 챙김"><button type="button" class="byn" data-act="byedit">${esc(o.x.t)}</button><button type="button" class="x" data-act="bydel" aria-label="삭제">×</button></div>`;
 const byDays=L=>byGrp(L).map(([d,A])=>{const n=Math.round((pd(d)-pd(today()))/864e5),x=pd(d);return`<section class="pmday"><h3 class="${n===0?'t':n<0&&A.some(o=>!o.x.ok)?'late':''}">${x.getMonth()+1}월 ${x.getDate()}일 <b>${'일월화수목금토'[x.getDay()]}요일</b><span>${n===0?'오늘':n===1?'내일':n>0?n+'일 뒤':-n+'일 지남'}</span></h3>${A.map(byRow).join('')}</section>`}).join('');
 let byOldOn=false,byId='';
 function byList(){const L=byAll(),t0=today(),old=L.filter(o=>o.d<t0&&o.x.ok),now=L.filter(o=>!(o.d<t0&&o.x.ok));
   return`${now.length?byDays(now):'<p class="note">아직 적은 것이 없어요. 아래에 필요한 날짜와 내용을 적어 주세요.</p>'}${old.length?`<details class="pmold byold"${byOldOn?' open':''}><summary>지난 날짜에 챙긴 것 ${old.length}개</summary>${byDays(old.reverse())}</details>`:''}`}
 const byForm=(d,t)=>`<h3>${byId?'고치기':'적기'}</h3>${rngI('필요한 날짜','byd','',d,'')}<label class="f w" style="margin-top:10px"><span>내용</span><input id="byt" class="byt" value="${esc(t||'')}" placeholder="예: 전선 2.5SQ 3롤 사기" autocomplete="off" enterkeyhint="done" maxlength="300"></label><div class="acts full"><button class="btn acc" data-act="bysave" data-savebtn>${byId?'고친 내용 저장':'추가'}</button>${byId?'<button class="btn" data-act="bycancel">고치기 취소</button>':'<button class="btn ink" data-act="close">닫기</button>'}</div>`;
-function bySheet(d){byId='';sheet(`<div class="bh"><h2>구매·준비</h2><button class="btn sm acc" data-act="bygo">+ 적기</button></div><div id="byl">${byList()}</div><div id="byf" class="byf">${byForm(d||today())}</div>`).dataset.buy='1'}
+function bySheet(d){byId='';sheet(`<div class="bh"><h2>구매</h2><button class="btn sm acc" data-act="bygo">+ 적기</button></div><div id="byl">${byList()}</div><div id="byf" class="byf">${byForm(d||today())}</div>`).dataset.buy='1'}
 /* 열어 둔 사이 다른 기기에서 고쳐도 목록이 바뀐다. 적던 칸은 그대로 둔다 */
 function byLive(){const q=document.querySelector('.sheet[data-buy]');if(!q)return false;document.getElementById('byl').innerHTML=byList();byDraw();return true}
 const byDraw=()=>{if(view!=='sched')return;const y=window.scrollY;rSched();window.scrollTo(0,y)};
@@ -2184,7 +2185,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="by"]
   else if(a==='bygo'){const t=document.getElementById('byt');document.getElementById('byf').scrollIntoView({block:'end'});t.focus({preventScroll:true})}
   else if(a==='bycancel'){byId='';byFormSet(today(),'')}
   else if(a==='byedit'&&x){byId=x.id;byFormSet(byD(o,x),x.t);const t=document.getElementById('byt');t.focus();t.scrollIntoView({block:'center'})}
-  else if(a==='bydel'&&x){o.items=o.items.filter(y=>y!==x);trashPut({type:'item',kind:'todos',objId:o.id,list:'items',item:{...clone(x),d:byD(o,x)},label:`구매·준비 ${x.t} · ${md(byD(o,x))}`});save('todos',o);if(byId===x.id){byId='';byFormSet(today(),'')}byLive();toast('지웠어요. 휴지통에서 되살릴 수 있어요')}});
+  else if(a==='bydel'&&x){o.items=o.items.filter(y=>y!==x);trashPut({type:'item',kind:'todos',objId:o.id,list:'items',item:{...clone(x),d:byD(o,x)},label:`구매 ${x.t} · ${md(byD(o,x))}`});save('todos',o);if(byId===x.id){byId='';byFormSet(today(),'')}byLive();toast('지웠어요. 휴지통에서 되살릴 수 있어요')}});
 /* ---------- 스케줄에서 간단히 등록: 종류 + 번호 + 시간 ----------
    날짜는 스케줄에서 고른 날. 없는 고객·현장은 자동으로 만들고, 주소는 문자에서 찾는다. 자세한 내용은 나중에 그 화면에서 넣는다 */
 const QKS=[['build','시공'],['close','2차시공'],['pt:도배','도배'],['thermo','온도조절기'],['ct:쇼룸','쇼룸상담'],['ct:현장','현장상담'],['as','A/S'],['pt:필름','필름'],['pt:목공','목공'],['pt:전기','전기'],['pt:기타','기타 업체']];
