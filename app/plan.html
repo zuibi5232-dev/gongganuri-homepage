@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b1a17">
+<title>도면 자동 견적</title>
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#fff;--ink:#1b1a17;--mut:#6b675e;--line:#e4e1da;--panel:#f6f4ef;--acc:#ffc21a;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+header{background:#1b1a17;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 0;position:sticky;top:0;z-index:5}
+header .r{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}h1{font-size:20px;margin:0;flex:1;font-weight:800}
+header .x{background:none;border:1px solid #4a4740;color:#fff;border-radius:10px;min-height:40px;padding:0 14px}
+nav{display:flex;max-width:760px;margin:10px auto 0}nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#a9a499;min-height:44px;font-weight:600;padding:0}
+nav button[aria-current=step]{color:#fff;border-color:var(--acc)}nav button:disabled{opacity:.45}
+main{max-width:760px;margin:0 auto;padding:16px}
+h2{font-size:19px;margin:0 0 4px}h3{font-size:16px;margin:0}p{margin:0 0 10px}.note{color:var(--mut);font-size:14px}
+.btn{min-height:48px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.acc{background:var(--acc);border-color:var(--acc)}.btn.ink{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.wide{width:100%}.btn.sm{min-height:44px;font-size:15px;padding:0 12px}.btn:disabled{opacity:.5}
+.drop{display:block;border:2px dashed #c9c4b8;border-radius:14px;padding:36px 16px;text-align:center;background:var(--panel);margin:12px 0;font-weight:700;cursor:pointer}.drop input{position:absolute;opacity:0;pointer-events:none}.drop:focus-within{border-color:var(--ink)}
+.stage{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin:10px 0}.stage svg{display:block;width:100%;height:auto;max-height:64vh;user-select:none;-webkit-user-select:none}
+.rm rect.b{fill:#ffc21a;fill-opacity:.14;stroke:#b98700;stroke-width:2;vector-effect:non-scaling-stroke}.rm.on rect.b{fill-opacity:.24;stroke:#1b1a17;stroke-width:3}
+.rm text{font-weight:800;fill:#1b1a17;paint-order:stroke;stroke:#fff;stroke-width:6px;text-anchor:middle}
+.h{fill:#1b1a17;stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}.chips button{flex:none;min-height:44px;border-radius:22px;border:1px solid var(--line);background:#fff;padding:0 14px;font-weight:600}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.row{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:48px;border-top:1px solid var(--line);padding:6px 0}.row:first-of-type{border-top:0}
+.row>span:first-child{flex:1}.row small{display:block;color:var(--mut)}
+select,input.in{min-height:44px;border:1px solid #c9c4b8;border-radius:10px;background:#fff;padding:0 10px;max-width:100%}.row select{max-width:58%}
+.f{display:block;margin:8px 0}.f>span{display:block;font-size:14px;color:var(--mut)}.f select,.f input{width:100%}
+.st{display:flex;align-items:center}.st button{width:44px;height:44px;border:1px solid #c9c4b8;background:#fff;border-radius:10px;font-size:20px}.st output{width:40px;text-align:center;font-weight:800}
+.ck{width:26px;height:26px;accent-color:#1b1a17}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.acts .btn{flex:1}
+.warn{background:#fff4d6;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}.warn p{margin:0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}.bar>div{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}.bar .s{flex:1;line-height:1.25}.bar .s b{font-size:20px;display:block;font-variant-numeric:tabular-nums}.bar .s small{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tfoot td{font-weight:800}
+.sheet{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:20}.sheet>div{background:#fff;width:100%;max-width:760px;border-radius:18px 18px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}.tys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#toast{position:fixed;left:16px;right:16px;bottom:100px;margin:auto;max-width:480px;background:#1b1a17;color:#fff;border-radius:12px;padding:12px 16px;z-index:30;text-align:center}
+#paper{display:none}
+@media print{@page{size:A4;margin:12mm}body{padding:0;font-size:12px}header,main,.bar,#toast,.sheet{display:none!important}#paper{display:block}#paper section+section{break-before:page}#paper h1{font-size:24px}#paper table{font-size:12px}#paper svg{width:100%;height:auto;max-height:205mm}#paper .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 14px}#paper li{margin:2px 0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="r"><h1>도면 자동 견적</h1><button class="x" id="close" hidden>닫기</button></div>
+<nav aria-label="단계"><button data-go="1">1 도면</button><button data-go="2">2 방</button><button data-go="3">3 조명</button><button data-go="4">4 견적</button></nav></header>
+<main id="app"></main>
+<div class="bar" id="bar" hidden><div><span class="s"><small id="bs"></small><b id="bt"></b></span><button class="btn acc" id="next">다음</button></div></div>
+<div id="toast" role="status" hidden></div>
+<div id="paper"></div>
+<script src="../site-config.js"></script>
+<script src="../quote-core.js"></script>
+<script src="plan-core.js"></script>
+<script src="plan.js"></script>
+</body>
+</html>
