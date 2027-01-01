@@ -1,5 +1,5 @@
 const C='gnapp-c7d404b7';
-const F=['./','cloud.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const F=['./','cloud.js','plan.html','plan-core.js','plan.js','../quote-core.js','../site-config.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(x=>new Request(x,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gnapp-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // 사진: 받아 둔 것이 있으면 그것을, 없으면 열려 있는 앱에 물어서 드라이브에서 받는다
