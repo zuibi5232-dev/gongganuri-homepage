@@ -2,11 +2,11 @@
    단가·패키지·조명 자리는 홈페이지 셀프 견적(quote-core.js)의 설정을 그대로 쓴다. */
 window.PLAN=(()=>{
   const G=window.GN;
-  /* 방 종류. t = 셀프 견적에서 본뜰 방, down = 다운라이트 기본 개수(초안) */
+  /* 방 종류. t = 셀프 견적에서 본뜰 방, down·kind = 다운라이트 기본 개수와 종류(대표님 완성 배치도 1장 기준, 거실·욕실은 초안) */
   const TYPES=[
-    {id:'living',n:'거실',t:'living',down:6},{id:'kitchen',n:'주방·식당',t:'kitchen',down:5,grid:1},
-    {id:'master',n:'안방',t:'master',down:4},{id:'bed1',n:'침실1',t:'bed1',down:4},{id:'bed2',n:'침실2',t:'bed2',down:4},{id:'bed3',n:'침실3',t:'bed1',down:4},
-    {id:'hall',n:'현관·복도',t:'hall',down:3,grid:1},{id:'bath1',n:'욕실1',t:'bath1',down:0},{id:'bath2',n:'욕실2',t:'bath2',down:0},
+    {id:'living',n:'거실',t:'living',down:6},{id:'kitchen',n:'주방·식당',t:'kitchen',down:3,grid:1,kind:'wide'},
+    {id:'master',n:'안방',t:'master',down:6,kind:'wide'},{id:'bed1',n:'침실1',t:'bed1',down:8,kind:'wide'},{id:'bed2',n:'침실2',t:'bed2',down:8,kind:'wide'},{id:'bed3',n:'침실3',t:'bed1',down:8,kind:'wide'},
+    {id:'hall',n:'현관·복도',t:'hall',down:3,grid:1,kind:'wide'},{id:'bath1',n:'욕실1',t:'bath1',down:0},{id:'bath2',n:'욕실2',t:'bath2',down:0},
     {id:'etc',n:'기타 공간',t:null,down:2,grid:1,many:1}
   ];
   const T=Object.fromEntries(TYPES.map(x=>[x.id,x]));
@@ -19,8 +19,8 @@ window.PLAN=(()=>{
     for(let i=0,j=0;j<L.length;i+=4,j++){const v=(data[i]*3+data[i+1]*6+data[i+2])/10|0;L[j]=v;h[v]++}
     let s=0,med=255;for(let v=0;v<256;v++){s+=h[v];if(s>=L.length/2){med=v;break}}
     const th=Math.min(115,med*.5),D=new Uint8Array(W*H);for(let j=0;j<L.length;j++)D[j]=L[j]<th?1:0;
-    /* 집 바깥 테두리: 검은 선이 어느 정도 모인 첫 줄과 마지막 줄 */
-    const R=new Uint32Array(H),K=new Uint32Array(W);for(let y=0,j=0;y<H;y++)for(let x=0;x<W;x++,j++)if(D[j]){R[y]++;K[x]++}
+    /* 집 바깥 테두리: 두꺼운 검은 선(벽)이 모인 첫 줄과 마지막 줄. 바깥의 얇은 치수선과 글자는 세지 않는다 */
+    const R=new Uint32Array(H),K=new Uint32Array(W);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const j=y*W+x;if(D[j]&&D[j-1]&&D[j+1]&&D[j-W]&&D[j+W]&&D[j-W-1]&&D[j+W+1]&&D[j-W+1]&&D[j+W-1]){R[y]++;K[x]++}}
     const f=(a,n)=>{let i=0,z=a.length-1;while(i<z&&a[i]<n)i++;while(z>i&&a[z]<n)z--;return[i,z]},[y0,y1]=f(R,W*.04),[x0,x1]=f(K,H*.04);
     return{D,W,H,B:x1-x0>W*.3&&y1-y0>H*.3?[x0,y0,x1,y1]:[0,0,W-1,H-1]}};
   const grow=(m,px,py,t0=3)=>{const{D,W,H,B}=m,at=(x,y)=>x<0||y<0||x>=W||y>=H?0:D[y*W+x];
@@ -45,16 +45,23 @@ window.PLAN=(()=>{
   const snap=(m,rect)=>{const g=grow(m,rect[0]+rect[2]/2,rect[1]+rect[3]/2);return!g.open&&iou(g.rect,rect)>.55?g.rect:rect};
 
   /* ── 자동 배치 ── 셀프 견적 도면의 자리를 방 크기에 맞춰 옮긴다. win = 창문 쪽(기본 아래) */
-  const mapPt=(room,[x,y])=>{const b=TB[T[room.type].t];let u=(x-b[0])/b[2],v=(y-b[1])/b[3];
+  const mapPt=(room,[x,y])=>{const b=TB[T[room.type].t];return inRoom(room,(x-b[0])/b[2],(y-b[1])/b[3])};
+  /* 방 안 비율(0~1) → 도면 좌표. 창문 쪽이 아래인 것으로 보고 돌린다 */
+  const inRoom=(room,u,v)=>{
     if(room.flip)u=1-u;
     if(room.win==='U'){u=1-u;v=1-v}else if(room.win==='L')[u,v]=[1-v,u];else if(room.win==='R')[u,v]=[v,1-u];
     const[X,Y,W,H]=room.rect;return[X+clamp(u,.02,.98)*W,Y+clamp(v,.02,.98)*H]};
+  /* 침실: 창문을 바라보고 양옆 벽 가까이, 모서리마다 2개씩. 가운데는 실링팬 자리로 비운다 */
+  const BED=[[.1,.2],[.9,.2],[.1,.84],[.9,.84],[.1,.33],[.9,.33],[.1,.71],[.9,.71]];
   /* 고른 간격: 끝은 간격의 반 */
   const grid=(rect,n)=>{const[X,Y,W,H]=rect;if(n<1)return[];let best=null;
     for(let c=1;c<=n;c++){const r=Math.ceil(n/c),dx=W/c,dy=H/r,s=Math.abs(Math.log(dx/dy))+(c*r-n)*.35;if(!best||s<best.s)best={c,r,s}}
     const out=[];for(let j=0;j<best.r;j++){const left=n-out.length,k=Math.min(best.c,left);for(let i=0;i<k;i++)out.push([X+W*(i+.5)/k,Y+H*(j+.5)/best.r])}return out};
   const KEEP={well:1,bar:1,line:1,tv:1};
   const place=(cfg,room,pl,prod,n)=>{const ty=T[room.type],cat=pl?G.catOfPl(cfg,pl):'down';
+    /* 주방은 식탁 자리(아래쪽)의 양옆 벽을 따라 놓는다. 가운데는 싱크대·식탁등 자리 */
+    if(cat==='down'&&room.type==='kitchen'&&n<=6){const[X,Y,W,H]=room.rect,rt=Math.ceil(n/2),lt=n-rt,col=(u,k)=>Array.from({length:k},(_,i)=>[X+W*u,Y+H*(.5+.45*(i+.5)/k)]);return[...col(.9,rt),...col(.1,lt)]}
+    if(cat==='down'&&/^(bed|master)/.test(room.type)&&n<=8)return BED.slice(0,n).map(([u,v])=>inRoom(room,u,v));
     if(cat==='down'&&(ty.grid||!pl))return grid(room.rect,n);
     let p=pl.pts.map(q=>mapPt(room,q));if(cat==='down'&&prod.unit==='개'&&n!=null)p=n<=p.length?p.slice(0,n):grid(room.rect,n);
     return p};
@@ -75,7 +82,7 @@ window.PLAN=(()=>{
     return{A:out,miss,pkg:k||null}};
   /* 처음 한 번: 패키지가 채우지 않는 방에 기본 다운라이트 */
   const defaults=(cfg,S,only)=>{const k=cfg.packages.find(p=>p.id===S.pkg),PL=Object.fromEntries(cfg.placements.map(p=>[p.id,p])),has=t=>!!k&&k.inc.some(s=>{const pl=PL[String(s).split('@')[0]];if(!pl||pl.room!==t)return false;const c=G.catOfPl(cfg,pl);return c==='down'||c==='multi'||c==='well'});
-    S.rooms.forEach(r=>{if(only&&r!==only)return;r.sel={down:'spot',n:has(T[r.type].t)?0:T[r.type].down,pick:{},sw:'',paper:''};
+    S.rooms.forEach(r=>{if(only&&r!==only)return;r.sel={down:T[r.type].kind||'spot',n:has(T[r.type].t)?0:T[r.type].down,pick:{},sw:'',paper:''};
       if(k&&k.fanReq&&r.type==='living')r.sel.pick['l-fan']='f-prime'})};
 
   /* ── 금액 ── 셀프 견적과 같은 셈법 (부가세 별도) */
