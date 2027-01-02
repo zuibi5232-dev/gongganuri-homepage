@@ -1,6 +1,6 @@
 /* 공간누리 공통 머리글·바닥글. 모든 페이지가 같은 메뉴를 씁니다 (연락처와 회사 정보는 예시) */
 (()=>{
-  const CO={ceo:"지민교",biz:"209-24-65455",extra:"TEAM.NEO 833-11-02796 / 경기-07224",addr:"경기도 화성시 동탄구 동탄영천로 131 코너원스마트타워 706호",hours:"평일 8:00~20:00"};
+  const CO={ceo:"지민교",biz:"209-24-65455",extra:"TEAM.NEO 833-11-02796 / 경기-07224",addr:"경기도 화성시 동탄구 동탄영천로 131 코너원스마트타워 706호",hours:"평일·토요일 8:00~20:00"};
   const SITE={name:"공간누리",tel:"010-3105-1164",kakao:"https://open.kakao.com/o/sME3cxph",youtube:"https://www.youtube.com/@%EA%B3%B5%EA%B0%84%EB%88%84%EB%A6%AC",hours:"평일·토요일 8:00~20:00",blog:"https://blog.naver.com/zuibi",insta:"#insta"};
   /* 관리자 화면에서 확정한 연락처가 있으면 그것을 씁니다 */
   try{let c=JSON.parse(localStorage.getItem("gn-config")||"null");const g=window.GN_PUB;if(g&&(!c||String(c.publishedAt||"")<=String(g.publishedAt||"")))c=g;if(c&&c.support){if(c.support.tel&&c.support.tel!=="02-000-0000")SITE.tel=c.support.tel;if(c.support.kakao&&c.support.kakao!=="#kakao")SITE.kakao=c.support.kakao;if(c.support.youtube)SITE.youtube=c.support.youtube;if(c.support.hours)SITE.hours=c.support.hours}if(c&&c.company)Object.keys(CO).forEach(k=>{if(c.company[k]!=null)CO[k]=c.company[k]});if(c&&c.cases&&c.cases.blog)SITE.blog=c.cases.blog}catch(e){}

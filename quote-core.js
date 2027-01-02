@@ -127,14 +127,14 @@ window.GN=(()=>{
   /* 고객센터 · 쇼룸 · 이벤트 · 시공사례 (관리자 화면에서 바꿈) */
   DEFAULT.support={tel:"010-3105-1164",kakao:"https://open.kakao.com/o/sME3cxph",youtube:"https://www.youtube.com/@%EA%B3%B5%EA%B0%84%EB%88%84%EB%A6%AC",relay:"",hours:"평일·토요일 8:00~20:00",as:"시공 후 1년 무상 점검",intro:"궁금한 점은 카카오톡이 가장 빠릅니다. 자주 묻는 질문도 확인해 보세요.",
     faq:[{q:"셀프 견적 금액이 최종 금액인가요?",a:"예상 금액입니다. 방문 실측 또는 상담을 거쳐 확정됩니다."},{q:"기존 회로를 그대로 쓰나요?",a:"셀프 견적은 기존 회로를 쓰는 기준입니다. 회로 추가가 필요하면 상담 때 안내합니다."},{q:"시공은 며칠 걸리나요?",a:"패키지 기준 보통 하루, 범위가 크면 이틀입니다."},{q:"살면서 시공할 수 있나요?",a:"가능합니다. 다만 먼지가 상당히 발생하여 보양 작업은 필수입니다."},{q:"부가세가 포함된 금액인가요?",a:"모든 금액은 부가세 별도입니다."}]};
-  DEFAULT.company={ceo:"지민교",biz:"209-24-65455",extra:"TEAM.NEO 833-11-02796 / 경기-07224",addr:"경기도 화성시 동탄구 동탄영천로 131 코너원스마트타워 706호",hours:"평일 8:00~20:00"};
+  DEFAULT.company={ceo:"지민교",biz:"209-24-65455",extra:"TEAM.NEO 833-11-02796 / 경기-07224",addr:"경기도 화성시 동탄구 동탄영천로 131 코너원스마트타워 706호",hours:"평일·토요일 8:00~20:00"};
   DEFAULT.showroom={addr:"경기도 화성시 동탄구 동탄영천로 131 코너원스마트타워 706호",map:"https://naver.me/52cMduFg",hours:"평일 10:00~18:00 · 토요일 예약제",parking:"주차 가능",note:"쇼룸은 예약제로 운영됩니다. 시공 전에 조명 색온도와 배치, 스위치를 직접 켜 보고 1:1로 상담받아 보세요."};
   /* 실링팬 제품 사진 (조명설계 페이지와 같은 사진) */
   const FANIMG={"f-air":"fan1","f-kotara":"fan2","f-radarc":"fan-radarc","f-cessna":"fan-cessna","f-radar3":"fan4","f-noble":"fan5","f-prime":"fan6","f-mook":"fan7","f-basic":"fan8","f-egg":"fan9"};DEFAULT.products.forEach(p=>{if(FANIMG[p.id])p.img="img/lt/"+FANIMG[p.id]+".jpg"});
   DEFAULT.eventIntro="공간누리에서 진행 중인 이벤트입니다. 참여하고 혜택도 받아 가세요.";
   DEFAULT.events=[
-    {id:"ev1",on:true,icon:"bouquet",title:"시공 후기 이벤트",period:"상시",img:"",sum:"시공 후 블로그나 카페에 후기를 남겨 주시면 감사 선물을 드립니다.",body:"참여 방법\n1. 시공 후 사진과 함께 후기를 작성해 주세요.\n2. 후기 주소를 카카오톡 채널로 보내 주세요.\n3. 확인 후 선물을 보내 드립니다.\n\n※ 이벤트 내용은 예시입니다. 관리자 화면에서 바꿔 주세요."},
-    {id:"ev2",on:true,icon:"gift",title:"신혼부부 할인",period:"상시",img:"",sum:"청첩장 또는 혼인 관계를 인증하시면 조명 패키지를 할인해 드립니다.",body:"대상: 결혼 예정이거나 결혼 1년 이내인 고객\n혜택: 조명 패키지 할인 (금액은 상담 때 안내)\n\n※ 이벤트 내용은 예시입니다. 관리자 화면에서 바꿔 주세요."}];
+    {id:"ev1",on:true,icon:"bouquet",title:"시공 후기 이벤트",period:"상시",img:"",sum:"시공 후 블로그나 카페에 후기를 남겨 주시면 감사 선물을 드립니다.",body:"참여 방법\n1. 시공 후 사진과 함께 후기를 작성해 주세요.\n2. 후기 주소를 카카오톡 채널로 보내 주세요.\n3. 확인 후 선물을 보내 드립니다."},
+    {id:"ev2",on:true,icon:"gift",title:"신혼부부 할인",period:"상시",img:"",sum:"청첩장 또는 혼인 관계를 인증하시면 조명 패키지를 할인해 드립니다.",body:"대상: 결혼 예정이거나 결혼 1년 이내인 고객\n혜택: 조명 패키지 할인 (금액은 상담 때 안내)"}];
   /* 이벤트 아이콘 (선 그림) */
   const EVICON={
     bouquet:{n:"꽃다발",svg:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="13" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="24" cy="7.5" r="4.5"/><circle cx="17" cy="13" r="1.6" fill="currentColor"/><circle cx="31" cy="12" r="1.6" fill="currentColor"/><circle cx="24" cy="7.5" r="1.4" fill="currentColor"/><path d="M18 18l5 10M30 17l-5 11M24 12v16"/><path d="M12 20c3 0 6 2 7 5M36 19c-3 0-6 2-7 5"/><path d="M14 26h20l-7 17h-6z"/><path d="M20 31c2 1.5 6 1.5 8 0"/></svg>'},
@@ -235,7 +235,10 @@ window.GN=(()=>{
     /* rev 21: 비브르디 무크·베이직 23만, 에그 19만 (12-30 사용자) */
     if(!(v.rev>=21)){v.rev=21;const NP={"f-mook":[250000,230000],"f-basic":[250000,230000],"f-egg":[200000,190000]};(v.products||[]).forEach(p=>{const n=NP[p.id];if(n&&p.price===n[0])p.price=n[1]})}
     ["tiers","support","company","showroom","eventIntro","events","cases","paper"].forEach(k=>{if(v[k]==null)v[k]=clone(DEFAULT[k])});
+    /* 손님 화면에 남아 있던 예시 안내 문구 제거 */
+    (v.events||[]).forEach(e=>{if(e.body)e.body=e.body.replace(/\s*※ 이벤트 내용은 예시입니다\. 관리자 화면에서 바꿔 주세요\.\s*$/,"")});
     v.support=Object.assign(clone(DEFAULT.support),v.support);v.showroom=Object.assign(clone(DEFAULT.showroom),v.showroom);v.company=Object.assign(clone(DEFAULT.company),v.company);v.cases=Object.assign(clone(DEFAULT.cases),v.cases);
+    if(v.company.hours==="평일 8:00~20:00")v.company.hours=DEFAULT.company.hours; /* 상담 시간 통일 (2027-01-02) */
     v.packages.forEach((k,i)=>{if(!k.img){const d=DEFAULT.packages.find(x=>x.id===k.id);k.img=d?d.img:IMGS[i%IMGS.length]}});return v};
   /* 방문자: 홈페이지에 공개된 설정(site-config.js). 관리자 브라우저: 방금 확정한 내용이 더 새로우면 그것 */
   const pub=()=>{const g=window.GN_PUB;return g&&g.ver===3&&g.products&&g.placements?clone(g):null};
