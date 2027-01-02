@@ -133,8 +133,8 @@ window.GN=(()=>{
   const FANIMG={"f-air":"fan1","f-kotara":"fan2","f-radarc":"fan-radarc","f-cessna":"fan-cessna","f-radar3":"fan4","f-noble":"fan5","f-prime":"fan6","f-mook":"fan7","f-basic":"fan8","f-egg":"fan9"};DEFAULT.products.forEach(p=>{if(FANIMG[p.id])p.img="img/lt/"+FANIMG[p.id]+".jpg"});
   DEFAULT.eventIntro="공간누리에서 진행 중인 이벤트입니다. 참여하고 혜택도 받아 가세요.";
   DEFAULT.events=[
-    {id:"ev1",on:true,icon:"bouquet",title:"시공 후기 이벤트",period:"상시",img:"",sum:"시공 후 블로그나 카페에 후기를 남겨 주시면 감사 선물을 드립니다.",body:"참여 방법\n1. 시공 후 사진과 함께 후기를 작성해 주세요.\n2. 후기 주소를 카카오톡 채널로 보내 주세요.\n3. 확인 후 선물을 보내 드립니다.\n\n※ 이벤트 내용은 예시입니다. 관리자 화면에서 바꿔 주세요."},
-    {id:"ev2",on:true,icon:"gift",title:"신혼부부 할인",period:"상시",img:"",sum:"청첩장 또는 혼인 관계를 인증하시면 조명 패키지를 할인해 드립니다.",body:"대상: 결혼 예정이거나 결혼 1년 이내인 고객\n혜택: 조명 패키지 할인 (금액은 상담 때 안내)\n\n※ 이벤트 내용은 예시입니다. 관리자 화면에서 바꿔 주세요."}];
+    {id:"ev1",on:true,icon:"bouquet",title:"시공 후기 이벤트",period:"상시",img:"",sum:"시공 후 블로그나 카페에 후기를 남겨 주시면 감사 선물을 드립니다.",body:"참여 방법\n1. 시공 후 사진과 함께 후기를 작성해 주세요.\n2. 후기 주소를 카카오톡 채널로 보내 주세요.\n3. 확인 후 선물을 보내 드립니다."},
+    {id:"ev2",on:true,icon:"gift",title:"신혼부부 할인",period:"상시",img:"",sum:"청첩장 또는 혼인 관계를 인증하시면 조명 패키지를 할인해 드립니다.",body:"대상: 결혼 예정이거나 결혼 1년 이내인 고객\n혜택: 조명 패키지 할인 (금액은 상담 때 안내)"}];
   /* 이벤트 아이콘 (선 그림) */
   const EVICON={
     bouquet:{n:"꽃다발",svg:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="13" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="24" cy="7.5" r="4.5"/><circle cx="17" cy="13" r="1.6" fill="currentColor"/><circle cx="31" cy="12" r="1.6" fill="currentColor"/><circle cx="24" cy="7.5" r="1.4" fill="currentColor"/><path d="M18 18l5 10M30 17l-5 11M24 12v16"/><path d="M12 20c3 0 6 2 7 5M36 19c-3 0-6 2-7 5"/><path d="M14 26h20l-7 17h-6z"/><path d="M20 31c2 1.5 6 1.5 8 0"/></svg>'},
@@ -235,6 +235,8 @@ window.GN=(()=>{
     /* rev 21: 비브르디 무크·베이직 23만, 에그 19만 (12-30 사용자) */
     if(!(v.rev>=21)){v.rev=21;const NP={"f-mook":[250000,230000],"f-basic":[250000,230000],"f-egg":[200000,190000]};(v.products||[]).forEach(p=>{const n=NP[p.id];if(n&&p.price===n[0])p.price=n[1]})}
     ["tiers","support","company","showroom","eventIntro","events","cases","paper"].forEach(k=>{if(v[k]==null)v[k]=clone(DEFAULT[k])});
+    /* 손님 화면에 남아 있던 예시 안내 문구 제거 */
+    (v.events||[]).forEach(e=>{if(e.body)e.body=e.body.replace(/\s*※ 이벤트 내용은 예시입니다\. 관리자 화면에서 바꿔 주세요\.\s*$/,"")});
     v.support=Object.assign(clone(DEFAULT.support),v.support);v.showroom=Object.assign(clone(DEFAULT.showroom),v.showroom);v.company=Object.assign(clone(DEFAULT.company),v.company);v.cases=Object.assign(clone(DEFAULT.cases),v.cases);
     v.packages.forEach((k,i)=>{if(!k.img){const d=DEFAULT.packages.find(x=>x.id===k.id);k.img=d?d.img:IMGS[i%IMGS.length]}});return v};
   /* 방문자: 홈페이지에 공개된 설정(site-config.js). 관리자 브라우저: 방금 확정한 내용이 더 새로우면 그것 */
